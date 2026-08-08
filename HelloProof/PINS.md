@@ -16,6 +16,6 @@ The demo runs entirely from this directory. Every external tool is pinned here. 
 Machine-specific paths baked into the sample:
 
 - `sample/HelloWorld.fidproj` references `/home/hhh/repos/Fidelity.Platform/...` by absolute path.
-- The Composer snapshot resolves MLIR pass plugins at `~/repos/mlir-plugins/build/` (or `$FIDELITY_MLIR_PLUGINS`).
+- The Composer snapshot resolves MLIR pass plugins at `~/repos/mlir-plugins/build/` (or `$FIDELITY_MLIR_PLUGINS`)
 
 Known-good full run: 2026-08-08. 13 design-time (PSG) + 18 build-time (lowering) obligations, all `unsat` at design time and through lowering, obligation identity preserved, all Alethe certificates emitted, `targets/rocq/MemoryMap.v` CHECKED under Rocq 9.1.1.

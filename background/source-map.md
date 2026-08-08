@@ -1,10 +1,5 @@
 # Source map
 
-Where every claim in the talk is backed. Paths are local unless marked external.
-Verified present 5 August 2026.
-
----
-
 ## Whitepapers — `~/repos/arxiv-papers/`
 
 | file | carries |

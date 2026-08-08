@@ -2,7 +2,7 @@
 
 **Researched 5 August 2026.** You asked me to test this rather than confirm it. One half
 holds strongly. The other half is, I think, **inverted**, and correcting it gives you a
-better claim than the one you started with.
+better claim than the original.
 
 ---
 
@@ -66,7 +66,7 @@ The IEEE-754 verification substrate is forty years deep and load-bearing:
 **Nothing comparable exists for posits.** And note where the formalization energy for
 *new* formats is actually going: [FLoPS](https://arxiv.org/pdf/2602.15965) formalizes
 **IEEE P3109** (the machine-learning arithmetic formats) in Lean. New-format proof work
-is happening; it is going to ML, not to posits and not toward certification.
+is happening. It is going to ML, not to posits and not toward certification.
 
 **Why that is decisive rather than merely inconvenient.** To certify a posit computation
 under DO-178C you cannot simply argue the numerics are better. You would have to first
@@ -110,8 +110,8 @@ So the accurate claim is not *"IEEE lacks accumulation practice and posits suppl
 **Why the corrected version is better for you.** The original claim is falsifiable by any
 numerical-analysis specialist in the room, and aerospace has them. The corrected one is
 not, it credits Kulisch properly, and it makes a sharper point: what posits fixed was not
-a mathematical gap but an *optionality* problem. Optional exactness does not get used;
-mandatory exactness does.
+a mathematical gap but an *optionality* problem. Optional exactness does not get used.
+Mandatory exactness does.
 
 ---
 

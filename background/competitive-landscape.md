@@ -1,7 +1,7 @@
 # Competitive landscape: candid
 
 **Researched 5 August 2026.** Everything here is dated on purpose. Re-check before the
-talk; this field moves and a stale claim is worse than no claim.
+talk. This field moves and a stale claim is worse than no claim.
 
 This is the between-us document. The public version of every conclusion here is softer.
 
@@ -52,7 +52,7 @@ written in GPU-shaped constructs. **The differentiation is hand-written in sourc
 Qualcomm. Mojo, MAX and Modular Cloud continue as products. Compiler targeted to go
 open source at 1.0, summer 2026.
 
-> **The strongest point you have here is not technical, it is historical.** Mojo launched
+> **The strongest point you have here is historical rather than technical.** Mojo launched
 > as a **superset of Python**: take your Python, make it fast. That claim is gone. It is
 > now a Python-*family* language whose headline use is GPU kernels, with CPython interop
 > rather than compatibility. Your 2023 post predicted exactly this: *"Working past that
@@ -67,7 +67,7 @@ on CPU and GPU. Worse for the FPGA differentiator: there is now
 
 **So "one MLIR frontend spanning CPU, GPU and FPGA" already exists in the literature.**
 Do not claim that span as unique. Claim the *absence of directives*: OpenMP requires
-annotating the code; HelloArty does not.
+annotating the code. HelloArty does not.
 
 ### 3. Julia
 
@@ -87,7 +87,7 @@ pattern and has been for a decade.
 ### 5. Named but dismissible
 
 Triton (MLIR, GPU-focused), IREE, XLA/StableHLO, torch-mlir, Polygeist, ClangIR. All
-MLIR, none general-purpose languages. Someone will say one of them; thirty seconds to
+MLIR, none general-purpose languages. Someone will say one of them. Thirty seconds to
 dismiss, so have the sentence ready: *"Those are compilers for a domain, not
 general-purpose languages. You can't write a Wayland client in Triton."*
 
@@ -115,7 +115,7 @@ stabilization targeted later this year. Two things follow:
 - **The defence.** Someone will say the new borrow checker fixes your complaint. It does
   not. Polonius resolves NLL problem case #3 and lending iterators: precision *within*
   the function-local frame. It does **not** make the analysis interprocedural. Alice
-  Ryhl's "just looking at a single function" limit, which your whole argument rests on,
+  Ryhl's "just looking at a single function" limit, which your argument rests on,
   is untouched.
 
 Also note: **Rust is your honest peer on "no runtime."** Do not spend that claim against
@@ -189,8 +189,7 @@ Note what makes that safe: **"the only one I know of."** Keep it exactly that wa
 true, it is unattackable, and if someone corrects you, you have learned something instead
 of lost the room.
 
-And notice what makes it *substantive* rather than a boast. It is not an independent
-claim, it is **forced by the thesis**:
+And it is *substantive* rather than a boast, because it is **forced by the thesis**:
 
 > If the compiler is free to place work anywhere (a CPU core, a GPU thread, a Mealy
 > machine on an FPGA), then a verification story tied to one target breaks the moment the
@@ -210,7 +209,7 @@ Act III's three substrates.
 > people use it for translation validation. Using it to discharge an application
 > language's own obligations is a third thing, and it's where we are."*
 
-### The DCont/INet point: the substance is fair, the phrasing is the whole risk
+### The DCont/INet point: the substance is fair, the phrasing is the risk
 
 Revised from an earlier note in this file, which was too blunt in dismissing it.
 
@@ -221,7 +220,7 @@ almost everywhere. A language whose concurrency vocabulary is "run these N indep
 things" has **no slot** for a dialect encoding suspended computation and net rewriting.
 That is a statement about a design's shape, and it is fair.
 
-**What is not fair is the version about people.** Modular has exceptional PL people;
+**What is not fair is the version about people.** Modular has exceptional PL people.
 Lattner has forgotten more about continuations than most of us will learn. "They wouldn't
 know what to do with it" is a sentence about *them*. "Their model has no place for it" is
 a sentence about *the design*. Identical technical content, opposite reception.
@@ -231,7 +230,7 @@ a sentence about *the design*. Identical technical content, opposite reception.
 | "Modular devs wouldn't know what to do with these" | "Those dialects only make sense inside a model that has continuations and non-trivial parallelism in it" |
 | "They only do embarrassingly parallel" | "Their parallelism is the kind you can write imperatively: independent work over elements. Ours has to carry suspension and rejoining" |
 
-You lose nothing by making the swap and you keep the entire argument.
+You lose nothing by making the swap and you keep the full argument.
 
 ### On not being upstreamed: this is a compliment to LLVM, not a weakness of yours
 

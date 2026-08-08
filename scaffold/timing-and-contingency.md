@@ -42,9 +42,9 @@ Pre-committed. When you are behind, you cut the next item without deliberating.
    > budget. That is deliberate: pick the three that fit the room you actually have.
    > The spine is **exposed the violation → refuse to guess → you declare the policy**.
    > "You still have to know your domain" and "FPGA is where you can SEE it" are the two
-   > you keep if the room is skeptical; the width/range and numeric-selection slides are
+   > you keep if the room is skeptical. The width/range and numeric-selection slides are
    > the two you keep if it is technical.
-3. **The eclipse detail slide** (Act III). The eclipse still happens on screen; you
+3. **The eclipse detail slide** (Act III). The eclipse still happens on screen. You
    simply stop narrating the occlusion percentages.
 4. **The PSG two-graph slide** (Act II). Painful, because it is the intellectual core of
    plank 2, but Act III demonstrates its consequence, and a demonstrated consequence
@@ -53,13 +53,13 @@ Pre-committed. When you are behind, you cut the next item without deliberating.
 6. **The negative-cost table** (Close). Only if you are truly against the wall: this is
    the intellectual payoff and losing it hurts.
 
-**Do not cut "FPGA is where you can SEE it."** It is what turns HelloArty from a reach
+**Do not cut "FPGA is where you can SEE it."** It turns HelloArty from a reach
 flex into the mechanism slide, and without it the FPGA demo reads as a novelty act.
 
 **Do not cut the ThreeBody softening claim.** It is a ninety-second slide and it is the
-single highest-yield ninety seconds in the talk: it is what makes the right people walk
+single highest-yield ninety seconds in the talk: it makes the right people walk
 up to you afterwards. If you are catastrophically behind, cut the *bridge* slide and keep
-the softening one; you can extend the invitation in a sentence without the slide.
+the softening one. You can extend the invitation in a sentence without the slide.
 
 **Never cut:** the thesis slide (Act I), the one-file slide (Act III), the
 struck-through planks (Close), or the final line.
@@ -88,7 +88,7 @@ about the LEDs.
 
 **Everything fails.**
 The talk still works. It is a Ship of Theseus story about replacing a compiler's every
-component; the demos are evidence, not the argument. Fall back to the four captures and
+component. The demos are evidence, not the argument. Fall back to the four captures and
 spend the recovered time on the round cone.
 
 ---

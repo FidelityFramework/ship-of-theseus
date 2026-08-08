@@ -42,8 +42,8 @@ So the real axis is not honest-versus-cheating. It is:
 | scientific simulation | near the exact end | must be |
 
 **And the framework's contribution is not moving anyone along the curve.** It is making the
-bound *derivable* rather than assumed, which serves both positions without asking either to
-change.
+bound *derivable* rather than assumed, which serves both positions without requiring either
+to change.
 
 ---
 

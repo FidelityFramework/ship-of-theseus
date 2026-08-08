@@ -36,7 +36,7 @@ design.* You draw that line yourself, before anyone asks.
 
 One clause. Not a disclaimer slide: those read as weakness. Just *"that tier is designed
 and I'm building it"* said in passing, at the moment it comes up. It costs two seconds
-and it buys the entire talk's credibility.
+and it buys the talk's credibility.
 
 > If you take one thing from this folder, take this. The demos are strong enough that
 > you do not need to borrow credibility from the roadmap.
@@ -48,7 +48,7 @@ and it buys the entire talk's credibility.
 Do **not** do a fact-refresh pass. Do a **postscript** pass.
 
 The 2023 post's value is that it made a falsifiable prediction and the prediction came
-true. Mojo launched as a Python superset; that claim is gone. Your post said the def/fn
+true. Mojo launched as a Python superset. That claim is gone. Your post said the def/fn
 split might force *"a re-tooling of the project's goals."* It did.
 
 Three edits, in priority order:

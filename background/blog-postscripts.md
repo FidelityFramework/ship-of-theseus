@@ -12,8 +12,8 @@ to your voice, and paste. Say the word and I'll apply them.
 
 ### Why this edit, and not a fact-refresh
 
-The post is dated 2023-07-04. Its value is **not** that it described Mojo accurately in
-2023: it is that it made a falsifiable prediction and the prediction came true. Chasing
+The post is dated 2023-07-04. Its value is that it made a falsifiable prediction and the
+prediction came true, **not** that it described Mojo accurately in 2023. Chasing
 facts (open source, GPU support, ownership) turns a prescient essay into a stale news
 digest. A dated postscript turns it into a track record.
 
@@ -25,7 +25,7 @@ digest. A dated postscript turns it into a track record.
    load-bearing for nothing).
 3. **Soften the "complementary explorations rather than competitors" close.** As written
    it contradicts anything competitive you say on stage, and someone will find it. Keep
-   the graciousness toward Lattner's work; move the disagreement onto the design axis
+   the graciousness toward Lattner's work. Move the disagreement onto the design axis
    where it is real. Suggested replacement for that one sentence:
 
    > *I read Mojo and Fidelity as two answers to the same question rather than two
@@ -205,4 +205,4 @@ structure is visible enough to prove is larger than Rust chose to claim.
   "Python is a coordination layer over someone else's C++" over the narrower ONNX
   metadata-loss argument.
 - Check `cold-half-of-concurrency.md`'s `draft: true` status before the talk, since Act II's
-  masthead material leans on it.
+  masthead material leans on that post.

@@ -55,7 +55,7 @@ you are looking at today is the **control condition**.
 
 > **Speaker note.** This is the strongest available answer to §1 and §2 together, because it
 > converts "the language isn't finished" from a hedge into an experiment with a baseline. Do
-> not oversell it: no dates, no predicted numbers. *"I'd want to know"* is the whole tone.
+> not oversell it: no dates, no predicted numbers. *"I'd want to know"* is the tone.
 
 ---
 
@@ -89,8 +89,8 @@ The sharpest version of the above, and it deserves a real answer rather than a d
 Four beats. Full treatment is in `qa-preparation.md`; the compressed form:
 
 1. **Credit, and make it current.** Real-time rendering is the most disciplined performance
-   engineering in software. Triangle count stopped being the interesting number years ago;
-   shading, bandwidth and temporal stability are the hard problems now, and they are not
+   engineering in software. Triangle count stopped being the interesting number years ago.
+   Shading, bandwidth and temporal stability are the hard problems now, and they are not
    easier than yours.
 2. **Disqualify the demo before they do.** HelloWayland is not an engine and not a
    proto-engine. No input, no audio, no physics, no scene graph, no asset pipeline, no
@@ -182,7 +182,7 @@ Do **not** claim index-parameterized dispatch as novel. Kokkos has done it for a
 > that isn't mine either. What I own is the path from Clef down to where those backends pick
 > it up, plus the decision about what gets placed where."*
 
-Claiming less is what makes the rest believable.
+Claiming less makes the rest believable.
 
 ---
 

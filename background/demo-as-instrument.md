@@ -14,7 +14,7 @@ built.
 
 The natural reading is that this is a gap to be apologised for. **It is better understood as a
 notch point**: a mark cut at a known height, so the next cut can be measured against it.
-Not a thesis about what the language is; a record of where it stood when this was made.
+A record of where the language stood when this was made, not a thesis about the language itself.
 
 ---
 
@@ -66,7 +66,7 @@ Three reasons, in order of value:
 
 1. **It converts a status into an experiment.** "The language isn't finished" is a hedge.
    "Here is the control condition and here is what I'll measure" is a method.
-2. **It is falsifiable, and that is the point.** If the functional rewrite is longer or
+2. **It is falsifiable.** If the functional rewrite is longer or
    slower, that is a real finding about where the negative-cost claim stops holding. The
    claim has always been bounded (*these* abstractions were negative-cost because they were
    the true structure) and finding the boundary is more useful than asserting it does not

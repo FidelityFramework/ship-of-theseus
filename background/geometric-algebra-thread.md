@@ -29,7 +29,7 @@ Your fix is not numerical. It is **structural, at design time**:
 > compiled computation*, not small in it. The arithmetic cannot corrupt what it never
 > performs.
 
-That last sentence is the whole thesis, and it is what HelloWayland demonstrates in
+That last sentence is the thesis, and it is what HelloWayland demonstrates in
 miniature.
 
 ---
@@ -77,7 +77,7 @@ point the other way. Fine. GA gives you a second lever on the same problem:
   on *the floats you are already allowed to use*.
 - And aerospace already trusts a special case of this: **quaternions are the even
   subalgebra of Cl(3,0)**: attitude quaternions *are* rotors. You are not asking that room
-  to adopt an exotic algebra; you are pointing out that the thing they already fly is a
+  to adopt an exotic algebra. You are pointing out that the thing they already fly is a
   fragment of it.
 
 That is a much easier conversation than posits, and it is available today.
@@ -112,7 +112,7 @@ and it is the natural culmination of the placement thesis rather than a separate
 
 On a von Neumann machine, exploiting structural zeros means **skipping work at runtime**:
 branches, predication, irregular memory access. All of that is expensive and most of it
-defeats the point; this is a large part of why sparse kernels so often underperform their
+defeats the point. This is a large part of why sparse kernels so often underperform their
 FLOP counts.
 
 On a spatial fabric it is a different operation entirely:
@@ -126,7 +126,7 @@ That is the strongest possible realization of the claim from earlier in this doc
 enforced by a compiler. On a fabric it is literally an unpopulated tile.
 
 And it makes grade inference a **placement** input: the algebra determines the
-configuration, at compile time, which is precisely the thesis the whole talk is built on.
+configuration, at compile time, which is precisely the thesis on which the talk is built.
 
 ### The chain that makes it credible rather than wishful
 
@@ -186,7 +186,7 @@ implying it is done.
 
 ## How much of this belongs in the talk
 
-**Very little, and that is deliberate.** The GA material is the deepest water in the whole
+**Very little, and that is deliberate.** The GA material is the deepest water in the
 corpus and the talk has no room to teach it.
 
 What earns its place is one sentence on the **negative-cost table** in the close, naming

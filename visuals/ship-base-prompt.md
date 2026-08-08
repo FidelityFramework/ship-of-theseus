@@ -92,7 +92,7 @@ Most technical; the guidelines can read as clutter. Try it, but expect A to win.
 ## Practical notes
 
 - **Transparent background** matters more than it sounds. On a plate the ship reads as
-  clip-art; floating on black it reads as a diagram.
+  clip-art. Floating on black it reads as a diagram.
 - If transparency is not available, generate on **pure black** and screen-blend it in the
   deck.
 - **Draw the waterline yourself** as a deck-native line if the generated one is wobbly or
@@ -100,5 +100,5 @@ Most technical; the guidelines can read as clutter. Try it, but expect A to win.
   the picture.
 - Ask for **higher resolution than you need** and downscale. Line art degrades badly when
   scaled up and cleans up nicely when scaled down.
-- **Keep the source file.** Every frame reuses this one asset; if it is lost the sequence
+- **Keep the source file.** Every frame reuses this one asset. If it is lost the sequence
   cannot be rebuilt consistently.

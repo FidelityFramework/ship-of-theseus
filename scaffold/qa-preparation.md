@@ -12,7 +12,7 @@ that is the part that determines whether you sound prepared or cornered.
 **Mojo and MAX are not in the talk.** You are not putting anyone on blast. But you have a
 published post about Mojo, and someone who has read it will draw it out, probably warmly,
 possibly not. Because you speak extemporaneously, the risk is not that you lack a
-position; it is that you have to *construct* a nuanced one live, in front of people, and
+position. It is that you have to *construct* a nuanced one live, in front of people, and
 construction is where the shoelaces are.
 
 So do not memorize sentences. Memorize **three beats, each with one job.** If you lose
@@ -50,12 +50,12 @@ every new capability costs another syntactic fork.
 
 This axis is safe for you specifically because **you are multi-paradigm**. The renderer
 that crossed to the GPU is imperative: mutable accumulators, `while` loops, raw indexing.
-So "you're a functional purist who dislikes mutation" cannot land. Any other axis is
-weaker; stay on this one even if invited elsewhere.
+So nobody can make "you're a functional purist who dislikes mutation" stick. Any other
+axis is weaker. Stay on this one even if invited elsewhere.
 
 ### If pushed: the escalation ladder
 
-Take these in order. Do not skip ahead; each rung is only needed if the last did not settle it.
+Take these in order. Do not skip ahead. Each rung is only needed if the last did not settle it.
 
 1. **The prediction.** *"I wrote that piece in 2023 and the thing I called was that the
    split might force a re-tooling of the project's goals. Mojo launched as a superset of
@@ -70,7 +70,7 @@ Take these in order. Do not skip ahead; each rung is only needed if the last did
 
 ### If MAX comes up
 
-Lead with the hedge; it is what makes the observation generous rather than a gotcha.
+Lead with the hedge. It makes the observation generous rather than a gotcha.
 
 > *"Without knowing the code, I read MAX as something actor-shaped: it owns state, it
 > mediates devices, it answers requests. I'd hesitate to call it a runtime in the
@@ -102,7 +102,7 @@ than leaving that hanging, which protects your own precise use of "actor."
 
 ### If the question is specifically about MLIR: "aren't you both just MLIR projects?"
 
-This is where the dialect point belongs. Do not lead with it; it is too much machinery for
+This is where the dialect point belongs. Do not lead with it. It is too much machinery for
 an opening answer.
 
 > *"MLIR isn't one thing: it's a dialect framework, and the dialects are where the
@@ -165,7 +165,7 @@ If there is room, the deeper compliment (this is the substance, not the office):
 Two guardrails on that:
 
 - **You never need to name who holds the office.** The argument is about retained
-  judgment; a personnel detail adds nothing and invites a reading you did not intend.
+  judgment. A personnel detail adds nothing and invites a reading you did not intend.
 - **Frame it as your read** (*"from the outside it looks like…"*) because it is a claim
   about someone else's institutional history. Avoid anything resembling *"they nearly
   wrecked it."* That invites a correction from someone with standing to make it, over a
@@ -216,7 +216,7 @@ checking, where "liveness" means dataflow liveness, not the progress properties
 
 ### "Is any of this open source? Can I use it?"
 
-Answer plainly and do not oversell readiness. Open core is the model; say what is
+Answer plainly and do not oversell readiness. Open core is the model. Say what is
 usable today and what is not. The room forgives "not yet" and punishes "sort of."
 
 ---
@@ -244,7 +244,7 @@ waiting for it.
 > that isn't mine either. The thing I actually own is the path from Clef down to the point
 > where those backends pick it up."*
 
-Claiming less is what makes the rest believable. And it converts the doubt into the
+Claiming less makes the rest believable. And it converts the doubt into the
 strongest compliment you pay MLIR all hour: **modularity is leverage, not aesthetics.**
 
 Follow-up (*"so what's genuinely yours?"*):
@@ -279,7 +279,7 @@ you cannot make on someone else's behalf.
 > under those constraints actually build, and that's informed the direction here. But
 > this is SpeakEZ's work, not theirs."*
 
-See `background/candid-notes.md` §8. The risk is not misstatement, it is the inference
+See `background/candid-notes.md` §8. The risk is not misstatement. It is the inference
 the room draws if you leave the boundary unstated.
 
 ### "Why fixed-point? Why no floats?"
@@ -302,7 +302,7 @@ That last clause closes a loop from last year's talk. Use it.
 - *"What does the compiler do when it can't prove the placement?"*: downgrade to
   supervised execution with a visible label. Strong answer, shows the design is honest.
 - *"Why is the shadow budget the same on both substrates?"*: because a shorter march is
-  not a cheaper rendering of the same picture, it is a different picture. Converged at
+  a different picture, not a cheaper rendering of the same one. Converged at
   12 steps, shipped at 16, measured against a 64-step reference.
 
 ---

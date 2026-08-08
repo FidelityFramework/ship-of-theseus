@@ -22,15 +22,15 @@ answers a different question the audience has.
 | **The rudder** | the handle you grab, and the blade you don't | **handle same** (`MailboxProcessor`'s shape), **blade new** (the braid: DCont + INet) |
 
 The rudder is the best single image in the talk. Users reach for the same tiller they
-know from F#. What it is connected to is nothing like F#, and that difference is
-precisely what lets one tiller steer a CPU, a GPU and an FPGA.
+know from F#. What it is connected to is nothing like F#, and that difference
+lets one tiller steer a CPU, a GPU and an FPGA.
 
 ---
 
 ## The spine, and what the title is NOT about
 
-**The Ship of Theseus here is not really about the paradox.** That is the trap, and it is
-worth being deliberate about avoiding it.
+**The Ship of Theseus here is not really about the paradox.** That is the trap, and
+avoiding it takes deliberate effort.
 
 The paradox (*is it still the same ship?*) is the question you ask **standing on the
 dock, about a boat that has not left dry dock.** It is philosophy about an object at rest.
@@ -49,7 +49,7 @@ GPU, NPU and FPGA, BAREWire over eBPF.
 
 **How to use the paradox anyway.** Plant it in Act I, because the title promises it and the
 room expects it. Then in the close, **decline to answer it**: that refusal *is* the
-answer, and it is what turns a retrospective into a launch.
+answer, and it turns a retrospective into a launch.
 
 ### The engineering lesson that rhymes
 

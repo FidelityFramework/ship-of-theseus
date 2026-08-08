@@ -44,13 +44,13 @@ Both are verbatim backports of code that exists in clef main:
 
 2. `Project/FidprojLoader.fs` + `Project/ProjectChecker.fs`: fall back to the project's
    own `[platform]` section when there is no platform dependency. Only needed for the
-   standalone kernel fidproj; without it you get the misleading *"No platform context
+   standalone kernel fidproj. Without it you get the misleading *"No platform context
    available from CCS"*.
 
 ### The MLIR plugins
 
 The committed March `.so` files no longer load against current system LLVM. Rebuild from
-`~/repos/mlir-plugins` (it has a configured `build/`; `cmake --build build` re-links both
+`~/repos/mlir-plugins` (it has a configured `build/`, and `cmake --build build` re-links both
 in about a minute), then expose a **flat** directory containing both
 `flat-closure-lowering.so` and `reconcile-ffi-externs.so`.
 
@@ -113,7 +113,7 @@ cd ~/repos/HelloWayland
 
 ### Window placement
 
-Both windows side by side, same size. Under Hyprland they tile; verify positions with
+Both windows side by side, same size. Under Hyprland they tile. Verify positions with
 `hyprctl -j clients`. Rehearse the exact placement: fumbling window management on stage
 is the most avoidable way to lose ninety seconds.
 

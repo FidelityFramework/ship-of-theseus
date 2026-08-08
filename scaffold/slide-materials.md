@@ -13,10 +13,10 @@ Legend: **[have]** exists · **[make]** needs producing · **[find]** exists som
 | --- | --- | --- |
 | Cold open | Arty board on capture feed | **[make]** rehearse feed |
 | Title | Title card | **[make]** |
-| The paradox | Ship illustration (plain, not clip-art) | **[make]** → `visuals/ship-base-prompt.md`. Generate **once**; all labels are deck text |
+| The paradox | Ship illustration (plain, not clip-art) | **[make]** → `visuals/ship-base-prompt.md`. Generate **once**. All labels are deck text |
 | Last year's ship | Four-box diagram: F# / FCS / F\* / MLIR→LLVM | **[make]** |
 | The thesis | Text only, large | - |
-| Long shared edge | Lineage diagram: OCaml → F# → Clef, with Erlang and Haskell edges | **[find]** last year's deck had a version of this; update it |
+| Long shared edge | Lineage diagram: OCaml → F# → Clef, with Erlang and Haskell edges | **[find]** last year's deck had a version of this. Update it |
 | Units | Side-by-side: F# UoM compiled away vs .NET runtime state machine | **[find]** last year's Wilderness Labs slide |
 
 **Note on the lineage diagram.** Last year you tracked name-drops cumulatively through
@@ -85,7 +85,7 @@ one. Say that before someone else does.
 | Round cone | Before/after: sphere chain vs cone envelope, with the beading visible | **[make]**: worth real effort |
 | Negative cost | Five-row table | **[have]** `docs/shadow-and-substrate.md` + `form-and-integrity.md` |
 | What is next | Text, status-marked | - |
-| **Atlas, full-bleed** | force-directed corpus map, the hero image of the tag | **[have]** capture at presentation resolution; this reads from the back row |
+| **Atlas, full-bleed** | force-directed corpus map, the hero image of the tag | **[have]** capture at presentation resolution. This reads from the back row |
 | Smart search | the AI-summary panel with results and the `258 ms` timing | **[have]** capture as the fallback for the optional live demo |
 | Contact + QR | Three QR codes | **[make]** |
 

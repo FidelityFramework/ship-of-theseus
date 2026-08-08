@@ -139,7 +139,7 @@ Caption:
 > **The planks were replaced so she could sail.**
 
 > **Speaker note.** This is the whole talk in one image change, and it is why the hull was
-> never animated before now: six frames of *nothing moving* is what makes this land.
+> never animated before now: six frames of *nothing moving* make the payoff land.
 >
 > *"Here's the thing about the Ship of Theseus. Everyone remembers the paradox and forgets
 > why the ship was preserved in the first place: because it kept being sailed. Planks get
@@ -162,9 +162,9 @@ replaced), 7 (she leaves the dock). You lose the plank-by-plank pacing and the h
 reveal, and you keep the argument. Build it as eight and know the three-frame path exists.
 
 **Frame 7 is the one that never gets cut.** Without it the sequence resolves into the
-paradox, which is exactly the reading the talk is arguing against.
+paradox, which is exactly the reading the talk rejects.
 
 ## Reuse in the close
 
 Frame 6 is the natural companion to the struck-through anatomy table in `04-close.md`.
-Show the table, then the ship. The table is the accounting; the ship is the point.
+Show the table, then the ship. The table is the accounting. The ship is the point.

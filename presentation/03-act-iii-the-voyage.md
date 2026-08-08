@@ -15,7 +15,7 @@ Two demos, one claim. Do not let them look like two features.
 > further out, into synthesized hardware.
 
 > **Speaker note.** Say it before you show it. An audience that knows what to look for
-> sees it; an audience watching a spinning logo sees a spinning logo.
+> sees it. An audience watching a spinning logo sees a spinning logo.
 
 ---
 
@@ -49,7 +49,7 @@ no device intrinsic.
 
 **The two binaries differ by one line in a source list.**
 
-> **Speaker note.** This is the money slide of the whole talk. Show the two `.fidproj`
+> **Speaker note.** This is the money slide of the talk. Show the two `.fidproj`
 > files if the room is technical enough to want it. The contrast to name (*without
 > naming vendors unkindly*) is that everywhere else, the programmer writes the
 > placement: a kernel decorator, a device context, a `#pragma omp target`, a
@@ -127,7 +127,7 @@ Switch back to the board. It has been breathing this whole time.
 
 - Digilent Arty A7-100T
 - Four green LEDs, sinusoidal chasing wave; RGB following a selected colour
-- Switches choose colour and master power; buttons latch the cadence
+- Switches choose colour and master power. Buttons latch the cadence
 
 > **Speaker note.** Now answer the question you opened with. *"No Verilog. No VHDL. No
 > hardware-specific syntax in the source until the backend. The compiler infers the bit
@@ -183,7 +183,7 @@ is, plausibly, **as light as the varying burdens of domain specificity can be**.
 > shouldn't also have to learn a second language and a second toolchain to express it."*
 >
 > It pairs with the sovereignty rule from numeric selection: a developer who names a
-> precision and a range gets exactly that. The compiler assists; it does not pretend to
+> precision and a range gets exactly that. The compiler assists. It does not pretend to
 > know your domain.
 
 ---
@@ -197,7 +197,7 @@ The sharp part is *what* the inference reads:
 
 > **The dimensional range is the input, not the dimension.** Knowing a value carries
 > *metres* does not distinguish nanometres from astronomical units. Dimension establishes
-> the **kind**; the concrete range establishes the **representation**.
+> the **kind**. The concrete range establishes the **representation**.
 
 > **Speaker note.** Bring Act I's units thread home: *"This is why the type universe had
 > to change. A syntactic `int` can't tell you a width. A native type carrying range and
@@ -246,8 +246,9 @@ logic and 40% routing, and routing is unknowable before physical placement.
 
 > **So it declines to estimate.** Building a delay model would mean modelling a downstream
 > tool's optimization decisions: the same mistake as leaning on `-O3` and calling the
-> result your semantics. Guessing wrong here is not "slightly off," it is *qualitatively*
-> wrong: warning on paths Vivado closes fine, or missing paths it cannot close at all.
+> result your semantics. Guessing wrong here is *qualitatively* wrong rather than
+> "slightly off": warning on paths Vivado closes fine, or missing paths it cannot
+> close at all.
 
 **The division of authority:**
 
@@ -347,7 +348,7 @@ mechanism produces something you can count.
 > area and an hour of synthesis."*
 >
 > Keep the demo deliberately tame. Switches and buttons make an LED chase credible and
-> tangible; a flashier design would pull attention onto the hardware and away from the
+> tangible. A flashier design would pull attention onto the hardware and away from the
 > claim.
 
 ---
@@ -362,8 +363,8 @@ selection**, chooses whether a real is carried as a **posit**, an **IEEE-754 flo
 > a target type name**, and an unanalyzable range is a reported error, never a silent
 > default.
 
-Which matters because the representation set is **per-target**. The range does not change;
-the menu does. That is what makes a tailored, built-for-substrate outcome possible on an
+Which matters because the representation set is **per-target**. The range does not change.
+The menu does. That makes a tailored, built-for-substrate outcome possible on an
 NPU or a CGRA **without burdening the developer**, beyond getting the right
 `Fidelity.Platform` quotations in for that target.
 
@@ -378,7 +379,7 @@ NPU or a CGRA **without burdening the developer**, beyond getting the right
 > And the ownership line: *"A developer who names a precision and a range gets exactly
 > that. Explicit selection is sovereign over inference."*
 >
-> Status clause, in passing: numeric selection is specified; width inference is what you
+> Status clause, in passing: numeric selection is specified. Width inference is what you
 > are watching run. Do not let the spec borrow credibility from the bitstream.
 
 ---

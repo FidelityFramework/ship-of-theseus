@@ -9,7 +9,7 @@ The Act II anatomy diagram, and the slide sequence that replaces its planks.
 **Do not generate one image per frame.** Image models do not reproduce a subject
 consistently across generations. Five prompts differing only in their labels will give you
 five subtly different ships (a different sheer line, a different number of planks, a
-different rudder), and the moment the hull changes shape between slides, the entire
+different rudder), and the moment the hull changes shape between slides, the
 metaphor collapses. The audience is being asked to notice that *the ship did not change*.
 
 So:
@@ -27,7 +27,7 @@ editable up to the morning of the talk, and you never re-roll the dice on a mode
 
 ## The visual gag *is* the thesis
 
-Worth being deliberate about, because it is the reason this diagram earns a sequence
+It is the reason this diagram earns a sequence
 rather than a single slide.
 
 The drawing never changes. Only the names do. By the last frame every label has been
@@ -60,5 +60,5 @@ close lands twice as hard.
   the ship sits on your dark background without a plate behind it.
 - **Transitions** cross-fade text only, ~400 ms. Do not animate the ship: any motion
   undercuts the "it did not change" point.
-- **The rudder handle label never fades.** That is the punchline of the close; it should
+- **The rudder handle label never fades.** That is the punchline of the close. It should
   be the one piece of text that is on screen unchanged from frame 0 to frame 5.

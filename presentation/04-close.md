@@ -122,8 +122,8 @@ talk has a home:
 | BAREWire across a boundary | eBPF transport, off the host |
 | the whole program in one language | 2D presentation, and perhaps 3D |
 
-> **Speaker note.** Keep this to ninety seconds. Its job is **not** to explain ThreeBody:
-> it is to let the right people recognise their own problem and come find you afterward.
+> **Speaker note.** Keep this to ninety seconds. Its job is to let the right people
+> recognise their own problem and come find you afterward, **not** to explain ThreeBody.
 > Say plainly that it is the third horizon and not a demo: *"None of this is running yet.
 > This is where it's pointed."*
 
@@ -259,7 +259,7 @@ Peel back one layer, or six. Follow the thread you care about and ignore the res
 >
 > *"And yes, it's a graph. I've apparently got a type."*
 >
-> That lands because the room has just spent forty minutes on a compiler whose whole
+> That lands because the room has just spent forty minutes on a compiler whose
 > argument is that the interesting properties are the ones that span boundaries, and the
 > corpus is navigated exactly the same way. Do not belabour it. Say it, let them smile,
 > move to contact.
@@ -276,7 +276,7 @@ source documents named beneath it.
 
 > **Speaker note.** Two rules. **Rehearse the exact query.** Do not improvise one on
 > stage. And **have a screenshot in position as the fallback**, same as every other demo
-> in this deck; a search box that hangs is a worse ending than a still image.
+> in this deck. A search box that hangs is a worse ending than a still image.
 >
 > If you are behind, cut this without hesitation. The Atlas image alone carries the point.
 
@@ -290,7 +290,7 @@ Houston Haynes · SpeakEZ Technologies · Asheville, NC
 QR codes: Clef site · Fixed-Point Scaffolding preprint · these demos' repos
 
 > **Speaker note.** If you are at 0:55, take questions. If you are at 0:58, thank them
-> and stop. Ending early is a gift nobody complains about; ending late is the thing you
+> and stop. Ending early is a gift nobody complains about. Ending late is the thing you
 > did last year.
 
 ---

@@ -60,8 +60,10 @@ The sample is the "enter your name" program from last year's talk: currying, par
 
 ## Deliberate Scope
 
-The obligations are tailored to a specific scope here: string storage discipline, layout disjointness, input-buffer bounds, all in decidable QF_LIA and QF_BV fragments, all running over the compiler's real artifacts. This is the Tier 2 slice of the Fidelity Framework's "proofs for free" architecture, one facet of a larger design.
+The obligations are tailored to a specific scope here: string storage discipline, layout disjointness, input-buffer bounds, all in decidable QF_LIA and QF_BV fragments, all directly using compiler artifacts. This is the Tier 2 slice of the Fidelity Framework's "proofs for free" architecture, one facet of a larger design.
 
-Three things are demonstrated. Memory-safety evidence arrives with zero developer annotations: the program above carries no assertion and no contract in the source code, and every obligation was generated **by the toolchain**. The framework holds together across design time and build time: the same obligations, under the same names, discharged at both stages of the lowering pipeline. And as a bonus, the Rocq check runs as a separate step on the provided `.v` file, which is the hat-tip toward certification: evidence in a form a third party can substantiate with independent tools.
+Three things are demonstrated in 'tier 2' here. Memory-safety evidence arrives with zero developer annotations: the program above carries no assertion and no contract in the source code, and every obligation was generated **by the toolchain**. The framework holds together across design time and build time: the same obligations, under the same names, discharged at both stages of the lowering pipeline. 
 
-The demo is a bit over-instrumented at the moment, but should be read as part of an intentional architecture that will make for a smooth, transparent process.
+And as a bonus, the Rocq check runs as a separate step directly against the binary 'ELF' using the generated `.v` file. While it's *not* directly part of the Fidelity Framework toolchain pers we, it is the hat-tip toward certification: evidence in a form that a third party can substantiate with independent tools.
+
+In the developer's course of business, the output and tool ceremony wouldn't normally be this verbose. The demo is a bit over-instrumented by design. The output should be viewed as part of an intentional architecture that will make for a smooth, transparent process. The proof mechanism that runs during design-time should be relatively quiet and take its place in the LSP and related tooling and surface compiler diagnostics along with other Clef Compiler Services such as type checking and width inference.

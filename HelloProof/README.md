@@ -24,7 +24,7 @@ let main argv =
 
 The sample is the "enter your name" program from last year's talk: currying, partial application, string interpolation, console input. Same sailor, new ship.
 
-![One run of run.sh: the compile, the interaction, 13 design-time and 18 build-time obligations all unsat, obligation identity preserved, and MemoryMap.v checked by Rocq](images/screenshot-2026-08-08_10-22-40.png)
+![One run of run.sh: the compile, the interaction, 13 design-time and 18 build-time obligations all unsat, obligation identity preserved, and MemoryMap.v checked by Rocq](images/screenshot.png)
 
 ## The Six Stages
 

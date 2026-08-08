@@ -10,9 +10,9 @@ let helloGreeter = greet "Hello"
 
 The literal `"Hello"` at column 25 is five bytes of UTF-8. The compiler's ProofObligations nanopass observed it in the Program Semantic Graph (PSG) and recorded three obligations, each carrying that source position. Here they are in the ledger, [`../sample/targets/intermediates/06a_obligations.json`](../sample/targets/intermediates/06a_obligations.json):
 
-- `storage_hello`: storage for `"Hello"` is exactly its logical length 5 plus one terminator byte (6 = 5 + 1)
-- `view_hello`: the view handed to `write()` is exactly 5 bytes and strictly inside the 6-byte storage (the terminator is never written)
-- `sentinel_hello`: the final storage byte is the 0x00 terminator
+- `storage_hello`: storage for `"Hello"` is exactly its logical length 5 plus one terminator byte (6 = 5 + 1). CWE-131.
+- `view_hello`: the view handed to `write()` is exactly 5 bytes and strictly inside the 6-byte storage (the terminator is never written). CWE-787.
+- `sentinel_hello`: the final storage byte is the 0x00 terminator. CWE-170.
 
 ## Why a Terminator at All
 

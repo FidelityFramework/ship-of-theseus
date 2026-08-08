@@ -134,6 +134,7 @@ type Obligation =
       Logic: string        // QF_LIA | QF_BV
       Statement: string    // human-readable, for the ledger and the slide
       Source: string       // where it was born (file:line:col, or the compiler stage)
+      Refs: string list    // external rule cross-references (CWE ids)
       Smt: string list     // SMT-LIB body: declarations + definition + negated anchor
       Mlir: string list }  // the same formula as `smt` dialect ops (region body)
 
@@ -200,6 +201,7 @@ let obligations =
                 Kind = "storage-reservation"; Logic = "QF_LIA"
                 Statement = sprintf "storage for %s is exactly its logical length %d plus one terminator byte (%d = %d + 1)" (describe g) L S L
                 Source = mlirAt g.Line (sprintf "@%s" g.Name)
+                Refs = ["CWE-131"]
                 Smt = [ sprintf "(assert (= storage_%s (= %d (+ %d 1))))" name S L
                         sprintf "(assert (not storage_%s))" name ]
                 Mlir = [ sprintf "%%s = smt.int.constant %d" S
@@ -220,6 +222,7 @@ let obligations =
                   Kind = "view-containment"; Logic = "QF_LIA"
                   Statement = sprintf "the view handed to write() for %s is exactly %d bytes and strictly inside its %d-byte storage (the terminator is never written)" (describe g) viewSize S
                   Source = mlirAt castLine "reinterpret_cast"
+                  Refs = ["CWE-787"]
                   Smt = [ sprintf "(assert (= view_%s (and (= %d %d) (< %d %d))))" name viewSize L viewSize S
                           sprintf "(assert (not view_%s))" name ]
                   Mlir = [ sprintf "%%v = smt.int.constant %d" viewSize
@@ -239,6 +242,7 @@ let obligations =
                 Kind = "terminator-sentinel"; Logic = "QF_BV"
                 Statement = sprintf "the final storage byte of %s is the 0x00 terminator (byte value 0x%02x)" (describe g) last
                 Source = mlirAt g.Line (sprintf "@%s" g.Name)
+                Refs = ["CWE-170"]
                 Smt = [ sprintf "(assert (= sentinel_%s (= #x%02x #x00)))" name last
                         sprintf "(assert (not sentinel_%s))" name ]
                 Mlir = [ sprintf "%%b = smt.bv.constant #smt.bv<%d> : !smt.bv<8>" last
@@ -283,6 +287,7 @@ let obligations =
               Kind = "memory-map-disjointness"; Logic = "QF_LIA"
               Statement = sprintf "the %d emitted string globals, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly %d bytes" globals.Length span
               Source = sprintf "07_output.mlir lines %s" (globals |> List.sortBy (fun g -> g.Order) |> List.map (fun g -> string g.Line) |> String.concat ",")
+              Refs = ["CWE-787"; "CWE-125"]
               Smt = [ for b in bases -> sprintf "(declare-const %s Int)" b ]
                     @ [ sprintf "(assert (>= %s 0))" bases[0] ]
                     @ adjacency
@@ -315,6 +320,7 @@ let obligations =
                 Kind = "input-buffer-bound"; Logic = "QF_LIA"
                 Statement = sprintf "the read() syscall is limited to %d bytes into a buffer allocated with exactly %d bytes: the kernel can never write past the buffer" readLen bufSize
                 Source = mlirAt readLine "readln @read call"
+                Refs = ["CWE-120"]
                 Smt = [ sprintf "(assert (= read_bound (<= %d %d)))" readLen bufSize
                         "(assert (not read_bound))" ]
                 Mlir = [ sprintf "%%l = smt.int.constant %d" readLen
@@ -329,6 +335,7 @@ let obligations =
                 Kind = "input-copy-bound"; Logic = "QF_LIA"
                 Statement = sprintf "for ANY successful read of r bytes (1 <= r <= %d), the trimmed copy allocates r-1 bytes, which stays within the %d-byte input bound: a symbolic theorem over all runs, not a constant check" readLen readLen
                 Source = mlirAt copyLine "readln copy size"
+                Refs = ["CWE-120"; "CWE-787"]
                 Smt = [ "(declare-const r Int)"
                         "(assert (>= r 1))"
                         sprintf "(assert (<= r %d))" readLen
@@ -370,7 +377,8 @@ let ledger =
            obligations =
              [ for ob in obligations ->
                  {| id = ob.Id; kind = ob.Kind; logic = ob.Logic
-                    statement = ob.Statement; source = ob.Source |} ]
+                    statement = ob.Statement; source = ob.Source
+                    refs = ob.Refs |} ]
            elfModel = elf |}
     let json = JsonSerializer.Serialize(doc, opts)
     File.WriteAllText(Path.Combine(outDir, "ledger.json"), json)
@@ -447,7 +455,7 @@ let certResults =
 // The ProofObligations nanopass in Composer births these; SMTTransfer emits the
 // build-time form. The harness only DISPATCHES: nothing here is synthesized.
 
-type CompilerOb = { Id: string; Statement: string; Source: string; Logic: string }
+type CompilerOb = { Id: string; Statement: string; Source: string; Logic: string; Refs: string list }
 
 let compilerLedgerPath = Path.Combine(interDir, "06a_obligations.json")
 let compilerSmtPath = Path.Combine(interDir, "06b_obligations.smt2")
@@ -460,7 +468,11 @@ let compilerObs =
         { Id = ob.GetProperty("id").GetString()
           Statement = ob.GetProperty("statement").GetString()
           Source = ob.GetProperty("source").GetString()
-          Logic = ob.GetProperty("logic").GetString() } ]
+          Logic = ob.GetProperty("logic").GetString()
+          Refs =
+            match ob.TryGetProperty("refs") with
+            | true, r -> [ for x in r.EnumerateArray() -> x.GetString() ]
+            | _ -> [] } ]
 
 let compilerDesignVerdicts =
     if compilerObs.IsEmpty then [||] else
@@ -671,26 +683,32 @@ let shorten (s: string) n = if String.length s > n then s[.. n - 3] + "..." else
 let rel (s: string) = if s.StartsWith root then Path.GetRelativePath(root, s) else s
 let mark v = if v = "unsat" then c Color.Green (pad 11 "unsat ✓") else c Color.Red (pad 11 (v + " ✗"))
 let markCert cert = if cert = "FAILED" then c Color.Red cert else dim cert
+let cwe (refs: string list) =
+    match refs with
+    | [] -> pad 12 ""
+    | first :: rest ->
+        let tail = rest |> List.map (fun r -> r.Replace("CWE-", ""))
+        pad 12 (String.Join("/", first :: tail))
 
 printfn ""
 printfn "%s" (banner (sprintf "══ DESIGN-TIME OBLIGATIONS — Program Semantic Graph (PSG) (%d) ══" compilerObs.Length))
-printfn "%s %s %s %s" (bold (pad 28 "obligation")) (bold (pad 40 "born at")) (bold (pad 11 "PSG")) (bold "cert")
-printfn "%s" (dim (String.replicate 88 "─"))
+printfn "%s %s %s %s %s" (bold (pad 28 "obligation")) (bold (pad 40 "born at")) (bold (pad 12 "CWE")) (bold (pad 11 "PSG")) (bold "cert")
+printfn "%s" (dim (String.replicate 100 "─"))
 for i, ob in List.indexed compilerObs do
     let d = if i < compilerDesignVerdicts.Length then compilerDesignVerdicts[i] else "?"
     let cert = compilerCerts |> List.tryFind (fun (id, _) -> id = ob.Id) |> Option.map snd |> Option.defaultValue "?"
-    printfn "%s %s %s %s" (pad 28 (shorten ob.Id 28)) (dim (pad 40 (shorten (rel ob.Source) 40))) (mark d) (markCert cert)
+    printfn "%s %s %s %s %s" (pad 28 (shorten ob.Id 28)) (dim (pad 40 (shorten (rel ob.Source) 40))) (c (Ansi 187uy) (cwe ob.Refs)) (mark d) (markCert cert)
 printfn "obligation identity (design-time SMT-LIB ≡ SMT-dialect export): %s"
     (if anchorsPreserved then orange "PRESERVED" else c Color.Red "BROKEN")
 
 printfn ""
 printfn "%s" (banner (sprintf "══ BUILD-TIME PROOF — lowering analysis: emitted MLIR + linked ELF (%d) ══" obligations.Length))
-printfn "%s %s %s %s" (bold (pad 28 "obligation")) (bold (pad 40 "born at")) (bold (pad 11 "MLIR")) (bold "cert")
-printfn "%s" (dim (String.replicate 88 "─"))
+printfn "%s %s %s %s %s" (bold (pad 28 "obligation")) (bold (pad 40 "born at")) (bold (pad 12 "CWE")) (bold (pad 11 "MLIR")) (bold "cert")
+printfn "%s" (dim (String.replicate 100 "─"))
 for i, ob in List.indexed obligations do
     let b = if i < buildVerdicts.Length then buildVerdicts[i] else "?"
     let cert = certResults |> List.find (fun (id, _) -> id = ob.Id) |> snd
-    printfn "%s %s %s %s" (pad 28 (shorten ob.Id 28)) (dim (pad 40 (shorten ob.Source 40))) (mark b) (markCert cert)
+    printfn "%s %s %s %s %s" (pad 28 (shorten ob.Id 28)) (dim (pad 40 (shorten ob.Source 40))) (c (Ansi 187uy) (cwe ob.Refs)) (mark b) (markCert cert)
 
 printfn ""
 printfn "%s" (banner "══ ROCQ CODA — obligations reproved in the ELF binary ══")

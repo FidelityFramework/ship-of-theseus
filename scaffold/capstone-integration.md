@@ -57,6 +57,18 @@ Funding: 1:00 from Act I (cut-list #1, and the unbuilt lineage-diagram asset at 
 - slide-materials.md:37: the obligations-in-band row points at a file that does not exist in this repo; replace with the real 09_obligations.mlir citation, status [have]. Add five capstone asset rows to the Close table ([make]: video, four stills). APPLY.
 - qa-preparation.md: rewrite the "how much actually runs" answer to lead with "thirty-one obligations, end to end, in about seven seconds, and you watched it", keeping the wait-for honesty clause verbatim. Add entries for unsat-is-good (crib sheet), who-checks-the-checker (trusted base ch.6), and the hoped-for question "what happens when a proof fails?" (sat arrives with a counterexample. The demo is falsifiable by a one-character edit). APPLY.
 
+## Targets Beyond CPU (Q&A ammunition)
+
+The generalization answer, grounded. Obligation birth is in CCS/PSG before targeting. The re-discharge is Alex in the Composer MiddleEnd, a parallel residual, also target-independent. Per target the work is one obligation vocabulary and one artifact extractor.
+
+- GPU: an AMD code object is an ELF file. `readelf` works on the `.hsaco` today, and the metadata note carries kernarg layout, LDS, scratch, and register counts, which is a memory map. Nearest obligation family: the host/device kernarg ABI contract, pure QF_LIA, both sides from our own compiler. Thread-index bounds are the GPUVerify-class step after that (literature real, integration unbuilt).
+- eBPF: BPF object files are ELF (map definitions, BTF, program sections). The kernel verifier is an independent adversarial checker shipping in every Linux kernel, so the reproof leg composes with a gate we do not control: the strongest third-party-substantiation story of any target. Windows eBPF uses the same ELF objects.
+- MCU: freestanding ELF with the richest map vocabulary: FLASH/RAM regions from the linker script, vector table at a fixed address, the .data LMA/VMA copy-down, .bss and stack tiling RAM. All QF_LIA over section addresses, and the certification audience (DO-178C, IEC 62304) sits exactly here. The Composer MCU path already emits this artifact class.
+- NPU: the `aie` dialect carries buffer addresses and DMA descriptor sizes explicitly, so per-tile disjointness and tiling obligations at the MLIR level are near. Container parsing (xclbin/PDI) is far.
+- FPGA: `ArtifactVerification.fs` (SV ports vs XDC pins) and `IntervalAnalysis` already run. Restating them as ledger obligations reproved from the SV and XDC text is near. Timing stays a qualified-tool verdict (STA) recorded in the trusted base, the DO-254 posture. Bitstream-level models via prjxray-class databases are far.
+
+The trusted-base framing carries over unchanged: per target, the extractor is the piece that joins the TCB, and the piece a certification lab would swap for its own.
+
 ## Sequencing
 
 The prose sweep and gate over these same files are in flight. APPLY items land after the gate settles, in one pass, for your review as a single diff. The capture (runbook Part 7) happens after the deck absorbs the slide changes, so the recorded terminal matches what the slides promise.

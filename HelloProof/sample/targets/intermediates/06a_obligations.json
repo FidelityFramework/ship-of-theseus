@@ -5,6 +5,9 @@
       "id": "storage_comma_space",
       "kind": "storage-reservation",
       "logic": "QF_LIA",
+      "refs": [
+        "CWE-131"
+      ],
       "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:33",
       "statement": "storage for \u0022, \u0022 is exactly its logical length 2 plus one terminator byte (3 = 2 \u002B 1)"
     },
@@ -12,6 +15,9 @@
       "id": "view_comma_space",
       "kind": "view-containment",
       "logic": "QF_LIA",
+      "refs": [
+        "CWE-787"
+      ],
       "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:33",
       "statement": "the view handed to write() for \u0022, \u0022 is exactly 2 bytes and strictly inside its 3-byte storage (the terminator is never written)"
     },
@@ -19,6 +25,9 @@
       "id": "sentinel_comma_space",
       "kind": "terminator-sentinel",
       "logic": "QF_BV",
+      "refs": [
+        "CWE-170"
+      ],
       "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:33",
       "statement": "the final storage byte of \u0022, \u0022 is the 0x00 terminator"
     },
@@ -26,6 +35,9 @@
       "id": "storage_bang",
       "kind": "storage-reservation",
       "logic": "QF_LIA",
+      "refs": [
+        "CWE-131"
+      ],
       "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:41",
       "statement": "storage for \u0022!\u0022 is exactly its logical length 1 plus one terminator byte (2 = 1 \u002B 1)"
     },
@@ -33,6 +45,9 @@
       "id": "view_bang",
       "kind": "view-containment",
       "logic": "QF_LIA",
+      "refs": [
+        "CWE-787"
+      ],
       "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:41",
       "statement": "the view handed to write() for \u0022!\u0022 is exactly 1 bytes and strictly inside its 2-byte storage (the terminator is never written)"
     },
@@ -40,6 +55,9 @@
       "id": "sentinel_bang",
       "kind": "terminator-sentinel",
       "logic": "QF_BV",
+      "refs": [
+        "CWE-170"
+      ],
       "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:41",
       "statement": "the final storage byte of \u0022!\u0022 is the 0x00 terminator"
     },
@@ -47,6 +65,9 @@
       "id": "storage_hello",
       "kind": "storage-reservation",
       "logic": "QF_LIA",
+      "refs": [
+        "CWE-131"
+      ],
       "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:15:25",
       "statement": "storage for \u0022Hello\u0022 is exactly its logical length 5 plus one terminator byte (6 = 5 \u002B 1)"
     },
@@ -54,6 +75,9 @@
       "id": "view_hello",
       "kind": "view-containment",
       "logic": "QF_LIA",
+      "refs": [
+        "CWE-787"
+      ],
       "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:15:25",
       "statement": "the view handed to write() for \u0022Hello\u0022 is exactly 5 bytes and strictly inside its 6-byte storage (the terminator is never written)"
     },
@@ -61,6 +85,9 @@
       "id": "sentinel_hello",
       "kind": "terminator-sentinel",
       "logic": "QF_BV",
+      "refs": [
+        "CWE-170"
+      ],
       "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:15:25",
       "statement": "the final storage byte of \u0022Hello\u0022 is the 0x00 terminator"
     },
@@ -68,6 +95,9 @@
       "id": "storage_enter_your_name",
       "kind": "storage-reservation",
       "logic": "QF_LIA",
+      "refs": [
+        "CWE-131"
+      ],
       "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:19:18",
       "statement": "storage for \u0022Enter your name: \u0022 is exactly its logical length 17 plus one terminator byte (18 = 17 \u002B 1)"
     },
@@ -75,6 +105,9 @@
       "id": "view_enter_your_name",
       "kind": "view-containment",
       "logic": "QF_LIA",
+      "refs": [
+        "CWE-787"
+      ],
       "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:19:18",
       "statement": "the view handed to write() for \u0022Enter your name: \u0022 is exactly 17 bytes and strictly inside its 18-byte storage (the terminator is never written)"
     },
@@ -82,6 +115,9 @@
       "id": "sentinel_enter_your_name",
       "kind": "terminator-sentinel",
       "logic": "QF_BV",
+      "refs": [
+        "CWE-170"
+      ],
       "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:19:18",
       "statement": "the final storage byte of \u0022Enter your name: \u0022 is the 0x00 terminator"
     },
@@ -89,6 +125,10 @@
       "id": "layout_user_strings",
       "kind": "memory-map-disjointness",
       "logic": "QF_LIA",
+      "refs": [
+        "CWE-787",
+        "CWE-125"
+      ],
       "source": "HelloWorld.clef (all reachable string literals)",
       "statement": "the 4 user string storages, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly 29 bytes"
     }

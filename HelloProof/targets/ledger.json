@@ -49,6 +49,9 @@
       "id": "storage_newline",
       "kind": "storage-reservation",
       "logic": "QF_LIA",
+      "refs": [
+        "CWE-131"
+      ],
       "source": "07_output.mlir:38 (@str_252472541)",
       "statement": "storage for \u0022\\n\u0022 is exactly its logical length 1 plus one terminator byte (2 = 1 \u002B 1)"
     },
@@ -56,6 +59,9 @@
       "id": "view_newline",
       "kind": "view-containment",
       "logic": "QF_LIA",
+      "refs": [
+        "CWE-787"
+      ],
       "source": "07_output.mlir:43 (reinterpret_cast)",
       "statement": "the view handed to write() for \u0022\\n\u0022 is exactly 1 bytes and strictly inside its 2-byte storage (the terminator is never written)"
     },
@@ -63,6 +69,9 @@
       "id": "sentinel_newline",
       "kind": "terminator-sentinel",
       "logic": "QF_BV",
+      "refs": [
+        "CWE-170"
+      ],
       "source": "07_output.mlir:38 (@str_252472541)",
       "statement": "the final storage byte of \u0022\\n\u0022 is the 0x00 terminator (byte value 0x00)"
     },
@@ -70,6 +79,9 @@
       "id": "storage_comma_space",
       "kind": "storage-reservation",
       "logic": "QF_LIA",
+      "refs": [
+        "CWE-131"
+      ],
       "source": "07_output.mlir:54 (@str_2312110321)",
       "statement": "storage for \u0022, \u0022 is exactly its logical length 2 plus one terminator byte (3 = 2 \u002B 1)"
     },
@@ -77,6 +89,9 @@
       "id": "view_comma_space",
       "kind": "view-containment",
       "logic": "QF_LIA",
+      "refs": [
+        "CWE-787"
+      ],
       "source": "07_output.mlir:58 (reinterpret_cast)",
       "statement": "the view handed to write() for \u0022, \u0022 is exactly 2 bytes and strictly inside its 3-byte storage (the terminator is never written)"
     },
@@ -84,6 +99,9 @@
       "id": "sentinel_comma_space",
       "kind": "terminator-sentinel",
       "logic": "QF_BV",
+      "refs": [
+        "CWE-170"
+      ],
       "source": "07_output.mlir:54 (@str_2312110321)",
       "statement": "the final storage byte of \u0022, \u0022 is the 0x00 terminator (byte value 0x00)"
     },
@@ -91,6 +109,9 @@
       "id": "storage_bang",
       "kind": "storage-reservation",
       "logic": "QF_LIA",
+      "refs": [
+        "CWE-131"
+      ],
       "source": "07_output.mlir:55 (@str_604802540)",
       "statement": "storage for \u0022!\u0022 is exactly its logical length 1 plus one terminator byte (2 = 1 \u002B 1)"
     },
@@ -98,6 +119,9 @@
       "id": "view_bang",
       "kind": "view-containment",
       "logic": "QF_LIA",
+      "refs": [
+        "CWE-787"
+      ],
       "source": "07_output.mlir:97 (reinterpret_cast)",
       "statement": "the view handed to write() for \u0022!\u0022 is exactly 1 bytes and strictly inside its 2-byte storage (the terminator is never written)"
     },
@@ -105,6 +129,9 @@
       "id": "sentinel_bang",
       "kind": "terminator-sentinel",
       "logic": "QF_BV",
+      "refs": [
+        "CWE-170"
+      ],
       "source": "07_output.mlir:55 (@str_604802540)",
       "statement": "the final storage byte of \u0022!\u0022 is the 0x00 terminator (byte value 0x00)"
     },
@@ -112,6 +139,9 @@
       "id": "storage_hello",
       "kind": "storage-reservation",
       "logic": "QF_LIA",
+      "refs": [
+        "CWE-131"
+      ],
       "source": "07_output.mlir:120 (@str_4116459851)",
       "statement": "storage for \u0022Hello\u0022 is exactly its logical length 5 plus one terminator byte (6 = 5 \u002B 1)"
     },
@@ -119,6 +149,9 @@
       "id": "view_hello",
       "kind": "view-containment",
       "logic": "QF_LIA",
+      "refs": [
+        "CWE-787"
+      ],
       "source": "07_output.mlir:130 (reinterpret_cast)",
       "statement": "the view handed to write() for \u0022Hello\u0022 is exactly 5 bytes and strictly inside its 6-byte storage (the terminator is never written)"
     },
@@ -126,6 +159,9 @@
       "id": "sentinel_hello",
       "kind": "terminator-sentinel",
       "logic": "QF_BV",
+      "refs": [
+        "CWE-170"
+      ],
       "source": "07_output.mlir:120 (@str_4116459851)",
       "statement": "the final storage byte of \u0022Hello\u0022 is the 0x00 terminator (byte value 0x00)"
     },
@@ -133,6 +169,9 @@
       "id": "storage_enter_your_name",
       "kind": "storage-reservation",
       "logic": "QF_LIA",
+      "refs": [
+        "CWE-131"
+      ],
       "source": "07_output.mlir:121 (@str_231668709)",
       "statement": "storage for \u0022Enter your name: \u0022 is exactly its logical length 17 plus one terminator byte (18 = 17 \u002B 1)"
     },
@@ -140,6 +179,9 @@
       "id": "view_enter_your_name",
       "kind": "view-containment",
       "logic": "QF_LIA",
+      "refs": [
+        "CWE-787"
+      ],
       "source": "07_output.mlir:124 (reinterpret_cast)",
       "statement": "the view handed to write() for \u0022Enter your name: \u0022 is exactly 17 bytes and strictly inside its 18-byte storage (the terminator is never written)"
     },
@@ -147,6 +189,9 @@
       "id": "sentinel_enter_your_name",
       "kind": "terminator-sentinel",
       "logic": "QF_BV",
+      "refs": [
+        "CWE-170"
+      ],
       "source": "07_output.mlir:121 (@str_231668709)",
       "statement": "the final storage byte of \u0022Enter your name: \u0022 is the 0x00 terminator (byte value 0x00)"
     },
@@ -154,6 +199,10 @@
       "id": "rodata_map",
       "kind": "memory-map-disjointness",
       "logic": "QF_LIA",
+      "refs": [
+        "CWE-787",
+        "CWE-125"
+      ],
       "source": "07_output.mlir lines 38,54,55,120,121",
       "statement": "the 5 emitted string globals, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly 31 bytes"
     },
@@ -161,6 +210,9 @@
       "id": "read_bound",
       "kind": "input-buffer-bound",
       "logic": "QF_LIA",
+      "refs": [
+        "CWE-120"
+      ],
       "source": "07_output.mlir:12 (readln @read call)",
       "statement": "the read() syscall is limited to 1024 bytes into a buffer allocated with exactly 1024 bytes: the kernel can never write past the buffer"
     },
@@ -168,6 +220,10 @@
       "id": "read_copy_bound",
       "kind": "input-copy-bound",
       "logic": "QF_LIA",
+      "refs": [
+        "CWE-120",
+        "CWE-787"
+      ],
       "source": "07_output.mlir:15 (readln copy size)",
       "statement": "for ANY successful read of r bytes (1 \u003C= r \u003C= 1024), the trimmed copy allocates r-1 bytes, which stays within the 1024-byte input bound: a symbolic theorem over all runs, not a constant check"
     }

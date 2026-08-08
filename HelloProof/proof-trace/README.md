@@ -13,7 +13,7 @@ A production repository would `.gitignore` the `targets/` directories. This one 
 | artifact | role in the walk |
 | --- | --- |
 | [`../sample/HelloWorld.clef`](../sample/HelloWorld.clef) | the program |
-| [`../sample/targets/intermediates/06a_obligations.json`](../sample/targets/intermediates/06a_obligations.json) | the compiler's obligation ledger |
+| [`../sample/targets/intermediates/06a_obligations.json`](../sample/targets/intermediates/06a_obligations.json) | the compiler's obligation ledger, with CWE cross-references |
 | [`../sample/targets/intermediates/06b_obligations.smt2`](../sample/targets/intermediates/06b_obligations.smt2) | design-time form, solver-ready |
 | [`../sample/targets/intermediates/09_obligations.mlir`](../sample/targets/intermediates/09_obligations.mlir) | build-time form, `smt` dialect IR |
 | [`../sample/targets/intermediates/07_output.mlir`](../sample/targets/intermediates/07_output.mlir) | the lowered program the backend consumed |
@@ -31,6 +31,7 @@ A production repository would `.gitignore` the `targets/` directories. This one 
 4. [The Input Bounds](04-the-input-bounds.md). The two obligations on the interactive path, including a theorem quantified over every successful read, and the precise boundary of what it proves.
 5. [Memory Safety](05-memory-safety.md). What the language excludes by construction, what the obligations verify about the artifacts, what the hardware enforces at runtime, and what is not claimed.
 6. [The Trusted Base](06-the-trusted-base.md). What you trust at each stage of the trail, what the certificates change, and where the formalization deepens from here.
+7. [The Compliance View](07-the-compliance-view.md). The obligations pivoted by CWE, and how row-level proofs aggregate into class-level substantiation with the edges stated.
 
 ## Checking the Claims
 

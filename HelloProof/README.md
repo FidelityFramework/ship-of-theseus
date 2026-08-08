@@ -55,14 +55,14 @@ The sample is the "enter your name" program from last year's talk: currying, par
 | artifact | contents |
 | --- | --- |
 | `sample/HelloWorld.clef` | the program, 25 lines of Clef |
-| `sample/targets/intermediates/06a_obligations.json` | the ledger: id, statement, source position, logic fragment |
+| `sample/targets/intermediates/06a_obligations.json` | the ledger: id, statement, source position, logic fragment, CWE cross-references |
 | `sample/targets/intermediates/06b_obligations.smt2` | design-time form, compiler-emitted SMT-LIB |
 | `sample/targets/intermediates/09_obligations.mlir` | build-time form, compiler-emitted `smt` dialect IR |
 | `targets/exported_compiler.smt2` | the build-time form after `mlir-translate --export-smtlib` |
 | `targets/ledger.json` | harness ledger plus the ELF model: extents, addresses, owners |
 | `targets/certs/design-time/`, `targets/certs/build-time/` | per-obligation Alethe certificates |
 | `targets/rocq/MemoryMap.v` | the ELF memory map as Rocq definitions, obligations reproved under Rocq 9.1 |
-| [`proof-trace/`](proof-trace/) | the guided walk: a crib sheet and six chapters, every claim anchored to these artifacts |
+| [`proof-trace/`](proof-trace/) | the guided walk: a crib sheet and seven chapters, every claim anchored to these artifacts |
 
 `PINS.md` records the toolchain. The harness is the single file `src/Prover.fsx`, readable top to bottom.
 

@@ -1,6 +1,6 @@
 # The Crib Sheet
 
-Formal methods has a focused vocabulary that reads as more indirect than the ideas underneath it. This entry defines the terms these chapters use and unpacks concepts to trips up early readers.
+Formal methods has a focused vocabulary that reads as more indirect than the ideas underneath it. This entry defines the terms these chapters use and unpacks concepts that trip up early readers.
 
 ## Why "unsat" is good news
 
@@ -17,10 +17,11 @@ In the case of using negation, a verdict of `sat` would be the alarming one. It 
 - **QF_LIA, QF_BV.** The two question dialects used here. The names decode as quantifier-free linear integer arithmetic (ordinary whole-number sums and comparisons) and quantifier-free bit-vectors (the same over fixed-width machine integers). Both are decidable.
 - **Premise, and proofs "for all".** A query can contain a symbolic variable constrained by premises, the way `read_copy_bound` constrains `r` to the range 1 through 1024. One `unsat` then covers every value in the range at once, with no enumeration.
 - **Certificate, proof object.** The worked derivation behind a verdict, step by step, checkable by an independent program much smaller than the solver. Committed here under [`../targets/certs/`](../targets/certs/).
+- **CWE.** The Common Weakness Enumeration, a public catalog of software weakness classes maintained by MITRE. Each obligation's ledger entry carries the CWE ids it bears on, so security reviewers can pivot the proofs by the vocabulary their assessments already use. [Chapter 7](07-the-compliance-view.md) does the pivot.
 - **Lemma.** A proved statement, usually small, usually in service of a larger one. [`MemoryMap.v`](../targets/rocq/MemoryMap.v) is a file of lemmas about this binary's memory map.
 - **Proof assistant, Rocq, kernel.** A program in which proofs are written so a machine can check every step. The kernel is its deliberately small core, and every accepted proof passes through it. [Chapter 6](06-the-trusted-base.md) explains why small matters there.
 - **Sound.** Never reports a false verdict: when the solver says an obligation holds, it holds.
 - **Complete.** Never fails to reach a verdict: every question in these fragments gets an answer. Together with soundness, a stronger promise than most tooling can make.
 - **Trusted base.** The components you are relying on without proof. The name gets read backward constantly. "Trusted" sounds like an endorsement, and it means the opposite: a component sits in the trusted base because nothing checks it. The engineering goal is always to make the list shorter and its members smaller. A proof concentrates trust rather than eliminating it, into few enough places that each can be examined, and [Chapter 6](06-the-trusted-base.md) is that inventory for this repository.
 
-That is the vocabulary in full. The six chapters use it without further ceremony.
+That is the vocabulary in full. The seven chapters use it without further ceremony.

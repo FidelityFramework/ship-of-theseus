@@ -1,0 +1,5 @@
+(set-logic QF_LIA)
+(declare-const view_newline Bool)
+(assert (= view_newline (and (= 1 1) (< 1 2))))
+(assert (not view_newline))
+(check-sat)

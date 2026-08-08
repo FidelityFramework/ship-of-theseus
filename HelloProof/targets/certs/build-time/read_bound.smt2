@@ -1,0 +1,5 @@
+(set-logic QF_LIA)
+(declare-const read_bound Bool)
+(assert (= read_bound (<= 1024 1024)))
+(assert (not read_bound))
+(check-sat)

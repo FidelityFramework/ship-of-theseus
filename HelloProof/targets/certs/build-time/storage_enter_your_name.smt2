@@ -1,0 +1,5 @@
+(set-logic QF_LIA)
+(declare-const storage_enter_your_name Bool)
+(assert (= storage_enter_your_name (= 18 (+ 17 1))))
+(assert (not storage_enter_your_name))
+(check-sat)

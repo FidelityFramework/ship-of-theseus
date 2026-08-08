@@ -1,0 +1,272 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "Composer/0.0.2": {
+        "dependencies": {
+          "Argu": "6.1.1",
+          "Clef.Compiler.Service": "0.1.0",
+          "FSharp.Core": "10.0.101",
+          "FSharp.SystemTextJson": "1.2.42",
+          "IcedTasks": "0.11.7",
+          "Thuja": "1.0.0",
+          "XParsec": "0.3.0"
+        },
+        "runtime": {
+          "Composer.dll": {}
+        }
+      },
+      "Argu/6.1.1": {
+        "dependencies": {
+          "FSharp.Core": "10.0.101",
+          "System.Configuration.ConfigurationManager": "4.4.0"
+        },
+        "runtime": {
+          "lib/netstandard2.0/Argu.dll": {
+            "assemblyVersion": "6.1.1.0",
+            "fileVersion": "6.1.1.0"
+          }
+        }
+      },
+      "FSharp.Core/10.0.101": {
+        "runtime": {
+          "lib/netstandard2.1/FSharp.Core.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.1.125.57005"
+          }
+        },
+        "resources": {
+          "lib/netstandard2.1/cs/FSharp.Core.resources.dll": {
+            "locale": "cs"
+          },
+          "lib/netstandard2.1/de/FSharp.Core.resources.dll": {
+            "locale": "de"
+          },
+          "lib/netstandard2.1/es/FSharp.Core.resources.dll": {
+            "locale": "es"
+          },
+          "lib/netstandard2.1/fr/FSharp.Core.resources.dll": {
+            "locale": "fr"
+          },
+          "lib/netstandard2.1/it/FSharp.Core.resources.dll": {
+            "locale": "it"
+          },
+          "lib/netstandard2.1/ja/FSharp.Core.resources.dll": {
+            "locale": "ja"
+          },
+          "lib/netstandard2.1/ko/FSharp.Core.resources.dll": {
+            "locale": "ko"
+          },
+          "lib/netstandard2.1/pl/FSharp.Core.resources.dll": {
+            "locale": "pl"
+          },
+          "lib/netstandard2.1/pt-BR/FSharp.Core.resources.dll": {
+            "locale": "pt-BR"
+          },
+          "lib/netstandard2.1/ru/FSharp.Core.resources.dll": {
+            "locale": "ru"
+          },
+          "lib/netstandard2.1/tr/FSharp.Core.resources.dll": {
+            "locale": "tr"
+          },
+          "lib/netstandard2.1/zh-Hans/FSharp.Core.resources.dll": {
+            "locale": "zh-Hans"
+          },
+          "lib/netstandard2.1/zh-Hant/FSharp.Core.resources.dll": {
+            "locale": "zh-Hant"
+          }
+        }
+      },
+      "FSharp.Json/0.4.1": {
+        "dependencies": {
+          "FSharp.Core": "10.0.101"
+        },
+        "runtime": {
+          "lib/netstandard2.0/FSharp.Json.dll": {
+            "assemblyVersion": "0.4.1.0",
+            "fileVersion": "0.4.1.0"
+          }
+        }
+      },
+      "FSharp.SystemTextJson/1.2.42": {
+        "dependencies": {
+          "FSharp.Core": "10.0.101"
+        },
+        "runtime": {
+          "lib/netstandard2.0/FSharp.SystemTextJson.dll": {
+            "assemblyVersion": "1.2.0.0",
+            "fileVersion": "1.2.42.21492"
+          }
+        }
+      },
+      "IcedTasks/0.11.7": {
+        "dependencies": {
+          "FSharp.Core": "10.0.101"
+        },
+        "runtime": {
+          "lib/net6.0/IcedTasks.dll": {
+            "assemblyVersion": "0.11.7.0",
+            "fileVersion": "0.11.7.0"
+          }
+        }
+      },
+      "System.Configuration.ConfigurationManager/4.4.0": {
+        "dependencies": {
+          "System.Security.Cryptography.ProtectedData": "4.4.0"
+        },
+        "runtime": {
+          "lib/netstandard2.0/System.Configuration.ConfigurationManager.dll": {
+            "assemblyVersion": "4.0.0.0",
+            "fileVersion": "4.6.25519.3"
+          }
+        }
+      },
+      "System.Security.Cryptography.ProtectedData/4.4.0": {
+        "runtime": {
+          "lib/netstandard2.0/System.Security.Cryptography.ProtectedData.dll": {
+            "assemblyVersion": "4.0.2.0",
+            "fileVersion": "4.6.25519.3"
+          }
+        },
+        "runtimeTargets": {
+          "runtimes/win/lib/netstandard2.0/System.Security.Cryptography.ProtectedData.dll": {
+            "rid": "win",
+            "assetType": "runtime",
+            "assemblyVersion": "4.0.2.0",
+            "fileVersion": "4.6.25519.3"
+          }
+        }
+      },
+      "XParsec/0.3.0": {
+        "dependencies": {
+          "FSharp.Core": "10.0.101"
+        },
+        "runtime": {
+          "lib/net8.0/XParsec.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0"
+          }
+        }
+      },
+      "Clef.Compiler.Service/0.1.0": {
+        "dependencies": {
+          "FSharp.Core": "10.0.101",
+          "FSharp.Json": "0.4.1",
+          "Fidelity.Data": "1.0.0",
+          "XParsec": "0.3.0"
+        },
+        "runtime": {
+          "Clef.Compiler.Service.dll": {
+            "assemblyVersion": "0.1.0.0",
+            "fileVersion": "0.1.0.0"
+          }
+        }
+      },
+      "Fidelity.Data/1.0.0": {
+        "dependencies": {
+          "FSharp.Core": "10.0.101",
+          "XParsec": "0.3.0"
+        },
+        "runtime": {
+          "Fidelity.Data.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.1.1.0"
+          }
+        }
+      },
+      "Thuja/1.0.0": {
+        "dependencies": {
+          "FSharp.Core": "10.0.101"
+        },
+        "runtime": {
+          "Thuja.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Composer/0.0.2": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Argu/6.1.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-5SBLYihaZ6/YNpRU+0v0QLsCk7ABmOWNOUwkXVUql2w7kJ6Hi4AFhgIv5XLTtxTid5/xrJAL+PglQkNcjANCJg==",
+      "path": "argu/6.1.1",
+      "hashPath": "argu.6.1.1.nupkg.sha512"
+    },
+    "FSharp.Core/10.0.101": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-vI+jT7iwaSiYENtsjAhlLfu1BYH9z4r6QdHjTGsJxrLrBuwVj4Vm+4MzywbKlhFWGH+jD2MO6HOaBrZK0Zd3hA==",
+      "path": "fsharp.core/10.0.101",
+      "hashPath": "fsharp.core.10.0.101.nupkg.sha512"
+    },
+    "FSharp.Json/0.4.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-1vxUbXSN9bXRZCaj/Vau3AYT0kTBD717eF4M7J3cUjNAzyT36zD6mmN9tkf17r2k3/qv/S8Fc5bEsGtqKqtV4g==",
+      "path": "fsharp.json/0.4.1",
+      "hashPath": "fsharp.json.0.4.1.nupkg.sha512"
+    },
+    "FSharp.SystemTextJson/1.2.42": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-vE6Uix1P272NdHOVHRIByhEdATGa+eMpm+BcmxJymZnlPAnxsr0/fKJdnVAvi7XHuZy8WQUu7w1i8tkP3V2OBg==",
+      "path": "fsharp.systemtextjson/1.2.42",
+      "hashPath": "fsharp.systemtextjson.1.2.42.nupkg.sha512"
+    },
+    "IcedTasks/0.11.7": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-VOgotMAc+rq3zaJK4rQv/dnJnuqIJTwGXQKJMA37FfuyMQbC23w3iOMl10esfjWEVcTkefiK7rsLQEmlxTBDDQ==",
+      "path": "icedtasks/0.11.7",
+      "hashPath": "icedtasks.0.11.7.nupkg.sha512"
+    },
+    "System.Configuration.ConfigurationManager/4.4.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-gWwQv/Ug1qWJmHCmN17nAbxJYmQBM/E94QxKLksvUiiKB1Ld3Sc/eK1lgmbSjDFxkQhVuayI/cGFZhpBSodLrg==",
+      "path": "system.configuration.configurationmanager/4.4.0",
+      "hashPath": "system.configuration.configurationmanager.4.4.0.nupkg.sha512"
+    },
+    "System.Security.Cryptography.ProtectedData/4.4.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-cJV7ScGW7EhatRsjehfvvYVBvtiSMKgN8bOVI0bQhnF5bU7vnHVIsH49Kva7i7GWaWYvmEzkYVk1TC+gZYBEog==",
+      "path": "system.security.cryptography.protecteddata/4.4.0",
+      "hashPath": "system.security.cryptography.protecteddata.4.4.0.nupkg.sha512"
+    },
+    "XParsec/0.3.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-BuvuLnPDBH/n43vCyljkX60iZMvUG73k+YV02qJ9+wIp652qz50iz5Fb0uuiIgXyzfN4QtOFr/7KBwRIgC0KeQ==",
+      "path": "xparsec/0.3.0",
+      "hashPath": "xparsec.0.3.0.nupkg.sha512"
+    },
+    "Clef.Compiler.Service/0.1.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Fidelity.Data/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Thuja/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

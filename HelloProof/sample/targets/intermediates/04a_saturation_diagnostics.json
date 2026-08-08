@@ -1,0 +1,2393 @@
+[
+  {
+    "NodeId": 35,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_PipeRight does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 40,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "RecipeCreated": {
+        "OriginalNodeId": 40,
+        "NewNodes": [
+          {
+            "Id": 1537,
+            "Kind": {
+              "Lambda": [
+                [
+                  [
+                    "h",
+                    {
+                      "TVar": {
+                        "Id": 9,
+                        "Name": "'?9",
+                        "Kind": "Type",
+                        "Constraints": [],
+                        "Parent": "Unbound",
+                        "Range": {
+                          "File": "/home/hhh/repos/Fidelity.Platform/CPU/Linux/x86_64/Helpers.clef",
+                          "Start": {
+                            "Line": 224,
+                            "Column": 21
+                          },
+                          "End": {
+                            "Line": 224,
+                            "Column": 36
+                          }
+                        }
+                      }
+                    },
+                    37
+                  ]
+                ],
+                39,
+                [],
+                "emitAllHelpers",
+                "RegularClosure"
+              ]
+            },
+            "Range": {
+              "File": "/home/hhh/repos/Fidelity.Platform/CPU/Linux/x86_64/Helpers.clef",
+              "Start": {
+                "Line": 224,
+                "Column": 21
+              },
+              "End": {
+                "Line": 224,
+                "Column": 36
+              }
+            },
+            "Type": {
+              "TFun": [
+                {
+                  "TVar": {
+                    "Id": 9,
+                    "Name": "'?9",
+                    "Kind": "Type",
+                    "Constraints": [],
+                    "Parent": "Unbound",
+                    "Range": {
+                      "File": "/home/hhh/repos/Fidelity.Platform/CPU/Linux/x86_64/Helpers.clef",
+                      "Start": {
+                        "Line": 224,
+                        "Column": 21
+                      },
+                      "End": {
+                        "Line": 224,
+                        "Column": 36
+                      }
+                    }
+                  }
+                },
+                {
+                  "TVar": {
+                    "Id": 10,
+                    "Name": "'?10",
+                    "Kind": "Type",
+                    "Constraints": [],
+                    "Parent": "Unbound",
+                    "Range": {
+                      "File": "/home/hhh/repos/Fidelity.Platform/CPU/Linux/x86_64/Helpers.clef",
+                      "Start": {
+                        "Line": 224,
+                        "Column": 30
+                      },
+                      "End": {
+                        "Line": 224,
+                        "Column": 36
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "SRTPResolution": null,
+            "ArenaAffinity": "CurrentActor",
+            "LayoutHint": null,
+            "Children": [
+              37,
+              39
+            ],
+            "Parent": null,
+            "Metadata": {
+              "Closure.RequiresClosurePair": {
+                "Bool": true
+              },
+              "Elaboration.For": {
+                "String": "Lambda"
+              },
+              "Elaboration.Id": {
+                "Int": 1
+              },
+              "Elaboration.Kind": {
+                "String": "Baker"
+              }
+            },
+            "IsReachable": true,
+            "EmissionStrategy": "Inline"
+          }
+        ],
+        "ReplacementRootId": 1537,
+        "ElaborationKind": "Baker",
+        "ElaborationSource": "Lambda"
+      }
+    }
+  },
+  {
+    "NodeId": 41,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Function node is not an Intrinsic"
+    }
+  },
+  {
+    "NodeId": 42,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Function node is not an Intrinsic"
+    }
+  },
+  {
+    "NodeId": 43,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_PipeRight does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 46,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic String.concat does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 47,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic String.concat does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 49,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  },
+  {
+    "NodeId": 297,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.zeroCreate does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 305,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_LessThan does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 308,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_LessThan does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 313,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Subtraction does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 316,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Subtraction does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 322,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Convert.toInt does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 326,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Subtraction does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 329,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Convert.toFloat does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 331,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Subtraction does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 336,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.set does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 339,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.set does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 342,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.set does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 345,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 348,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 356,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.zeroCreate does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 366,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Equality does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 369,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Equality does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 372,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.set does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 375,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.set does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 378,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.set does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 381,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Subtraction does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 384,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Subtraction does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 395,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.not does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 398,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Modulus does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 401,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Modulus does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 405,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.set does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 408,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.set does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 412,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 415,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 416,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Convert.toByte does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 418,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.set does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 421,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Subtraction does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 424,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Subtraction does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 429,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Division does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 432,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Division does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 437,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Equality does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 440,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Equality does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 452,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 455,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 459,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_LessThanOrEqual does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 462,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_LessThanOrEqual does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 465,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.set does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 468,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.set does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 471,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.get does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 474,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.get does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 476,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.set does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 479,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 482,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 487,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 490,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 499,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.zeroCreate does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 509,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_LessThanOrEqual does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 512,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_LessThanOrEqual does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 516,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.not does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 519,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Multiply does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 522,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Multiply does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 527,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Convert.toInt does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 531,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_GreaterThan does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 534,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_GreaterThan does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 541,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.set does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 544,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.set does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 548,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 551,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 552,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Convert.toByte does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 554,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.set does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 557,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_GreaterThan does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 560,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_GreaterThan does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 567,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 570,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 575,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Subtraction does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 578,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Convert.toFloat does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 580,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Subtraction does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 585,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_GreaterThanOrEqual does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 588,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_GreaterThanOrEqual does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 603,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_GreaterThanOrEqual does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 606,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_GreaterThanOrEqual does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 609,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.set does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 612,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.set does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 615,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.set does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 618,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 621,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 630,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_LessThanOrEqual does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 633,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_LessThanOrEqual does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 636,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.set does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 639,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.set does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 642,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.get does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 645,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.get does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 647,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.set does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 650,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 653,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 658,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 661,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 670,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.sub does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 673,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.sub does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 676,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.sub does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 677,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic String.fromBytes does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 704,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  },
+  {
+    "NodeId": 710,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.zeroCreate does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 716,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_LessThan does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 719,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_LessThan does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 722,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Subtraction does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 725,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Subtraction does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 733,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Equality does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 736,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Equality does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 739,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.set does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 742,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.set does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 745,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.set does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 748,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Subtraction does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 751,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Subtraction does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 762,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.not does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 765,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Modulus does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 768,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Modulus does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 772,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.set does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 775,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.set does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 779,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 782,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 783,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Convert.toByte does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 785,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.set does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 788,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Subtraction does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 791,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Subtraction does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 796,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Division does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 799,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Division does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 804,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Equality does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 807,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Equality does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 819,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_LessThan does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 822,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_LessThan does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 825,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.set does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 828,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.set does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 831,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.set does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 834,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Subtraction does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 837,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Subtraction does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 844,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 847,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 851,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Subtraction does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 854,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Subtraction does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 859,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.sub does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 862,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.sub does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 865,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Array.sub does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 866,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic String.fromBytes does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 877,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  },
+  {
+    "NodeId": 883,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic String.length does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 889,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_GreaterThan does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 892,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_GreaterThan does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 896,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic String.charAt does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 899,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic String.charAt does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 900,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Equality does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 903,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Equality does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 910,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 913,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 927,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_LessThan does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 930,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_LessThan does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 933,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic String.charAt does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 936,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic String.charAt does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 940,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Equality does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 943,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Equality does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 951,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Multiply does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 954,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Multiply does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 955,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 959,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Convert.toInt does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 960,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Subtraction does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 963,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Subtraction does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 965,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 970,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Multiply does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 973,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Multiply does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 980,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Multiply does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 983,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Multiply does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 984,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 988,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Convert.toInt does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 989,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Subtraction does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 992,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Subtraction does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 994,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1001,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1004,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1013,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Convert.toFloat does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1014,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1018,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Convert.toFloat does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1019,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Division does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1022,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Convert.toFloat does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1024,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Division does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1026,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1031,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Subtraction does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1034,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Subtraction does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1048,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  },
+  {
+    "NodeId": 1053,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic String.length does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1059,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_GreaterThan does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1062,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_GreaterThan does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1066,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic String.charAt does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1069,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic String.charAt does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1070,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Equality does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1073,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Equality does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1080,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1083,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1091,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_LessThan does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1094,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_LessThan does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1097,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic String.charAt does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1100,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic String.charAt does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1105,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Multiply does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1108,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Multiply does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1109,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1113,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Convert.toInt does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1114,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Subtraction does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1117,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Subtraction does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1119,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1124,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1127,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Addition does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1136,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Subtraction does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1139,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_Subtraction does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1149,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  },
+  {
+    "NodeId": 1161,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Sys.readline does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1163,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  },
+  {
+    "NodeId": 1168,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Sys.write does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1171,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Sys.write does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1176,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  },
+  {
+    "NodeId": 1181,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Function node is not an Intrinsic"
+    }
+  },
+  {
+    "NodeId": 1184,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Sys.write does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1187,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Sys.write does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1193,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  },
+  {
+    "NodeId": 1198,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Sys.write does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1201,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Sys.write does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1206,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  },
+  {
+    "NodeId": 1211,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Function node is not an Intrinsic"
+    }
+  },
+  {
+    "NodeId": 1214,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Sys.write does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1217,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Sys.write does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1223,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  },
+  {
+    "NodeId": 1231,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic NativeDefault.zeroed does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1233,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  },
+  {
+    "NodeId": 1239,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic NativeDefault.zeroed does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1241,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  },
+  {
+    "NodeId": 1247,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic NativeDefault.zeroed does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1249,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  },
+  {
+    "NodeId": 1255,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic NativeDefault.zeroed does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1257,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  },
+  {
+    "NodeId": 1264,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic NativeDefault.zeroed does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1266,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  },
+  {
+    "NodeId": 1275,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic NativeDefault.zeroed does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1277,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  },
+  {
+    "NodeId": 1284,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic NativeDefault.zeroed does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1286,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  },
+  {
+    "NodeId": 1293,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic NativeDefault.zeroed does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1295,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  },
+  {
+    "NodeId": 1302,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic NativeDefault.zeroed does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1304,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  },
+  {
+    "NodeId": 1311,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic NativeDefault.zeroed does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1313,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  },
+  {
+    "NodeId": 1320,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic NativeDefault.zeroed does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1322,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  },
+  {
+    "NodeId": 1331,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic NativeDefault.zeroed does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1333,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  },
+  {
+    "NodeId": 1345,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Function node is not an Intrinsic"
+    }
+  },
+  {
+    "NodeId": 1347,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Function node is not an Intrinsic"
+    }
+  },
+  {
+    "NodeId": 1354,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  },
+  {
+    "NodeId": 1362,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Function node is not an Intrinsic"
+    }
+  },
+  {
+    "NodeId": 1364,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Function node is not an Intrinsic"
+    }
+  },
+  {
+    "NodeId": 1365,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_PipeRight does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1367,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.ignore does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1368,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  },
+  {
+    "NodeId": 1383,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Function node is not an Intrinsic"
+    }
+  },
+  {
+    "NodeId": 1385,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Function node is not an Intrinsic"
+    }
+  },
+  {
+    "NodeId": 1387,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Function node is not an Intrinsic"
+    }
+  },
+  {
+    "NodeId": 1389,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Function node is not an Intrinsic"
+    }
+  },
+  {
+    "NodeId": 1390,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_PipeRight does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1392,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.ignore does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1394,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  },
+  {
+    "NodeId": 1402,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Function node is not an Intrinsic"
+    }
+  },
+  {
+    "NodeId": 1404,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Function node is not an Intrinsic"
+    }
+  },
+  {
+    "NodeId": 1405,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_PipeRight does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1407,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.ignore does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1408,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  },
+  {
+    "NodeId": 1416,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Function node is not an Intrinsic"
+    }
+  },
+  {
+    "NodeId": 1418,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Function node is not an Intrinsic"
+    }
+  },
+  {
+    "NodeId": 1419,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_PipeRight does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1421,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.ignore does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1422,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  },
+  {
+    "NodeId": 1430,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Function node is not an Intrinsic"
+    }
+  },
+  {
+    "NodeId": 1432,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Function node is not an Intrinsic"
+    }
+  },
+  {
+    "NodeId": 1433,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_PipeRight does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1435,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.ignore does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1436,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  },
+  {
+    "NodeId": 1446,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Function node is not an Intrinsic"
+    }
+  },
+  {
+    "NodeId": 1448,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Function node is not an Intrinsic"
+    }
+  },
+  {
+    "NodeId": 1450,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Function node is not an Intrinsic"
+    }
+  },
+  {
+    "NodeId": 1452,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Function node is not an Intrinsic"
+    }
+  },
+  {
+    "NodeId": 1453,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_PipeRight does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1455,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.ignore does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1456,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  },
+  {
+    "NodeId": 1463,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Function node is not an Intrinsic"
+    }
+  },
+  {
+    "NodeId": 1464,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_PipeRight does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1466,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.ignore does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1467,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  },
+  {
+    "NodeId": 1474,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Function node is not an Intrinsic"
+    }
+  },
+  {
+    "NodeId": 1475,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_PipeRight does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1477,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.ignore does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1478,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  },
+  {
+    "NodeId": 1485,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Function node is not an Intrinsic"
+    }
+  },
+  {
+    "NodeId": 1486,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.op_PipeRight does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1488,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Intrinsic Operators.ignore does not need decomposition"
+    }
+  },
+  {
+    "NodeId": 1489,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  },
+  {
+    "NodeId": 1499,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "CreationFailed": [
+        "applyIntrinsicRecipe returned None for String.concat2",
+        {
+          "argCount": "1",
+          "nodeId": "1499",
+          "operation": "String.concat2"
+        }
+      ]
+    }
+  },
+  {
+    "NodeId": 1502,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "CreationFailed": [
+        "applyIntrinsicRecipe returned None for String.concat2",
+        {
+          "argCount": "2",
+          "nodeId": "1502",
+          "operation": "String.concat2"
+        }
+      ]
+    }
+  },
+  {
+    "NodeId": 1503,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "CreationFailed": [
+        "applyIntrinsicRecipe returned None for String.concat2",
+        {
+          "argCount": "1",
+          "nodeId": "1503",
+          "operation": "String.concat2"
+        }
+      ]
+    }
+  },
+  {
+    "NodeId": 1506,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "CreationFailed": [
+        "applyIntrinsicRecipe returned None for String.concat2",
+        {
+          "argCount": "2",
+          "nodeId": "1506",
+          "operation": "String.concat2"
+        }
+      ]
+    }
+  },
+  {
+    "NodeId": 1507,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "CreationFailed": [
+        "applyIntrinsicRecipe returned None for String.concat2",
+        {
+          "argCount": "1",
+          "nodeId": "1507",
+          "operation": "String.concat2"
+        }
+      ]
+    }
+  },
+  {
+    "NodeId": 1510,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "CreationFailed": [
+        "applyIntrinsicRecipe returned None for String.concat2",
+        {
+          "argCount": "2",
+          "nodeId": "1510",
+          "operation": "String.concat2"
+        }
+      ]
+    }
+  },
+  {
+    "NodeId": 1511,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Function node is not an Intrinsic"
+    }
+  },
+  {
+    "NodeId": 1513,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  },
+  {
+    "NodeId": 1517,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Function node is not an Intrinsic"
+    }
+  },
+  {
+    "NodeId": 1522,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Function node is not an Intrinsic"
+    }
+  },
+  {
+    "NodeId": 1525,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Function node is not an Intrinsic"
+    }
+  },
+  {
+    "NodeId": 1529,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Function node is not an Intrinsic"
+    }
+  },
+  {
+    "NodeId": 1534,
+    "ElaborationKind": "Saturation",
+    "Result": {
+      "NotApplicable": "Zero-capture lambda not in value position"
+    }
+  }
+]

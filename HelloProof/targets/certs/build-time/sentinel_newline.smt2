@@ -1,0 +1,5 @@
+(set-logic QF_BV)
+(declare-const sentinel_newline Bool)
+(assert (= sentinel_newline (= #x00 #x00)))
+(assert (not sentinel_newline))
+(check-sat)

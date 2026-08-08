@@ -1,0 +1,1675 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+<assembly><name>Fidelity.Data</name></assembly>
+<members>
+<member name="T:Fidelity.Data.TOML.TomlDocument">
+<summary>
+ Represents a complete TOML document.
+</summary>
+</member>
+<member name="T:Fidelity.Data.TOML.TomlTable">
+<summary>
+ Represents a TOML table (key-value pairs) using Map.
+</summary>
+</member>
+<member name="T:Fidelity.Data.TOML.TomlValue.Table">
+<summary>
+ A regular table (from [table] header).
+</summary>
+</member>
+<member name="T:Fidelity.Data.TOML.TomlValue.InlineTable">
+<summary>
+ An inline table.
+</summary>
+</member>
+<member name="T:Fidelity.Data.TOML.TomlValue.Array">
+<summary>
+ An array of values.
+</summary>
+</member>
+<member name="T:Fidelity.Data.TOML.TomlValue.LocalTime">
+<summary>
+ A local time (no date component).
+</summary>
+</member>
+<member name="T:Fidelity.Data.TOML.TomlValue.LocalDate">
+<summary>
+ A local date (no time component).
+</summary>
+</member>
+<member name="T:Fidelity.Data.TOML.TomlValue.LocalDateTime">
+<summary>
+ A local date-time (no timezone).
+</summary>
+</member>
+<member name="T:Fidelity.Data.TOML.TomlValue.OffsetDateTime">
+<summary>
+ An offset date-time (with timezone).
+</summary>
+</member>
+<member name="T:Fidelity.Data.TOML.TomlValue.Boolean">
+<summary>
+ A boolean value.
+</summary>
+</member>
+<member name="T:Fidelity.Data.TOML.TomlValue.Float">
+<summary>
+ A 64-bit floating point number.
+</summary>
+</member>
+<member name="T:Fidelity.Data.TOML.TomlValue.Integer">
+<summary>
+ A 64-bit signed integer.
+</summary>
+</member>
+<member name="T:Fidelity.Data.TOML.TomlValue.String">
+<summary>
+ A string value (basic or literal, single or multiline).
+</summary>
+</member>
+<member name="T:Fidelity.Data.TOML.TomlValue">
+<summary>
+ Represents any TOML value type.
+</summary>
+</member>
+<member name="T:Fidelity.Data.TOML.TomlLocalTime">
+<summary>
+ Represents a TOML local time (no date component).
+</summary>
+</member>
+<member name="T:Fidelity.Data.TOML.TomlLocalDate">
+<summary>
+ Represents a TOML local date (no time component).
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlDateTime.OffsetMinutes">
+<summary>
+ Offset from UTC in minutes. None for local date-times.
+</summary>
+</member>
+<member name="T:Fidelity.Data.TOML.TomlDateTime">
+<summary>
+ Represents a TOML date-time value with optional timezone offset.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlDocumentModule.tryGetInlineTable(System.String,Microsoft.FSharp.Collections.FSharpMap{System.String,Fidelity.Data.TOML.TomlValue})">
+<summary>
+ Gets an inline table value by key path.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlDocumentModule.tryGetTable(System.String,Microsoft.FSharp.Collections.FSharpMap{System.String,Fidelity.Data.TOML.TomlValue})">
+<summary>
+ Gets a table by dotted key path.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlDocumentModule.tryGetStringArray(System.String,Microsoft.FSharp.Collections.FSharpMap{System.String,Fidelity.Data.TOML.TomlValue})">
+<summary>
+ Gets a string array by dotted key path.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlDocumentModule.tryGetBool(System.String,Microsoft.FSharp.Collections.FSharpMap{System.String,Fidelity.Data.TOML.TomlValue})">
+<summary>
+ Gets a boolean value by dotted key path.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlDocumentModule.tryGetFloat(System.String,Microsoft.FSharp.Collections.FSharpMap{System.String,Fidelity.Data.TOML.TomlValue})">
+<summary>
+ Gets a float value by dotted key path.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlDocumentModule.tryGetInt(System.String,Microsoft.FSharp.Collections.FSharpMap{System.String,Fidelity.Data.TOML.TomlValue})">
+<summary>
+ Gets an integer value by dotted key path.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlDocumentModule.tryGetString(System.String,Microsoft.FSharp.Collections.FSharpMap{System.String,Fidelity.Data.TOML.TomlValue})">
+<summary>
+ Gets a string value by dotted key path.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlDocumentModule.tryGetPath(System.String,Microsoft.FSharp.Collections.FSharpMap{System.String,Fidelity.Data.TOML.TomlValue})">
+<summary>
+ Navigates to a nested value using a dotted key path.
+ For example, &quot;package.name&quot; navigates to table[&quot;package&quot;][&quot;name&quot;].
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlDocumentModule.empty">
+<summary>
+ Creates an empty TOML document.
+</summary>
+</member>
+<member name="T:Fidelity.Data.TOML.TomlDocumentModule">
+<summary>
+ Module for working with TOML documents.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlTableModule.containsKey(System.String,Microsoft.FSharp.Collections.FSharpMap{System.String,Fidelity.Data.TOML.TomlValue})">
+<summary>
+ Checks if a key exists.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlTableModule.keys(Microsoft.FSharp.Collections.FSharpMap{System.String,Fidelity.Data.TOML.TomlValue})">
+<summary>
+ Gets all keys in the table.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlTableModule.tryFind(System.String,Microsoft.FSharp.Collections.FSharpMap{System.String,Fidelity.Data.TOML.TomlValue})">
+<summary>
+ Tries to get a value by key.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlTableModule.add(System.String,Fidelity.Data.TOML.TomlValue,Microsoft.FSharp.Collections.FSharpMap{System.String,Fidelity.Data.TOML.TomlValue})">
+<summary>
+ Adds a key-value pair to a table.
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlTableModule.empty">
+<summary>
+ Creates an empty TOML table.
+</summary>
+</member>
+<member name="T:Fidelity.Data.TOML.TomlTableModule">
+<summary>
+ Module for working with TOML tables.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlParser.parse(System.String)">
+<summary>
+ Parse a TOML string into a document
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlParser.buildDocument(Microsoft.FSharp.Collections.FSharpList{System.Tuple{Microsoft.FSharp.Collections.FSharpList{System.String},Fidelity.Data.TOML.TomlValue}},Microsoft.FSharp.Collections.FSharpList{Fidelity.Data.TOML.TomlParser.Section})">
+<summary>
+ Build the document from parsed sections
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlParser.addArrayOfTablesEntry(Microsoft.FSharp.Collections.FSharpList{System.String},Microsoft.FSharp.Collections.FSharpMap{System.String,Fidelity.Data.TOML.TomlValue},Microsoft.FSharp.Collections.FSharpMap{System.String,Fidelity.Data.TOML.TomlValue})">
+<summary>
+ Add an array of tables entry
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlParser.ensureTablePath(Microsoft.FSharp.Collections.FSharpList{System.String},Microsoft.FSharp.Collections.FSharpMap{System.String,Fidelity.Data.TOML.TomlValue})">
+<summary>
+ Ensure a table path exists
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlParser.setNested(Microsoft.FSharp.Collections.FSharpList{System.String},Fidelity.Data.TOML.TomlValue,Microsoft.FSharp.Collections.FSharpMap{System.String,Fidelity.Data.TOML.TomlValue})">
+<summary>
+ Set a nested value in a table
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pSections">
+<summary>
+ Parse the entire document into sections
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pArrayOfTablesHeader">
+<summary>
+ Array of tables header: [[table.name]]
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pTableHeader">
+<summary>
+ Table header: [table.name]
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pKeyValuePair">
+<summary>
+ Key-value pair: key = value
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlParser.pValue(XParsec.Reader{System.Char,Microsoft.FSharp.Core.Unit,XParsec.ReadableString,XParsec.ReadableStringSlice})">
+<summary>
+ Any TOML value
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pInlineTable">
+<summary>
+ Inline table: { key = value, key = value }
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pInlineKeyValue">
+<summary>
+ Key-value pair for inline table
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pArray">
+<summary>
+ Array: [value, value, ...]
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pDottedKey">
+<summary>
+ Dotted key: simple keys separated by dots
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pSimpleKey">
+<summary>
+ Simple key: bare or quoted
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pQuotedKey">
+<summary>
+ Quoted key: basic or literal string
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pBareKey">
+<summary>
+ Bare key: alphanumeric, underscore, dash
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pLocalTime">
+<summary>
+ Local time
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pLocalDate">
+<summary>
+ Local date
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pLocalDateTime">
+<summary>
+ Local date-time
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pOffsetDateTime">
+<summary>
+ Offset date-time
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pOffset">
+<summary>
+ Timezone offset: Z/z or +/-HH:MM
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pTime">
+<summary>
+ Time: HH:MM:SS[.fraction]
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pDate">
+<summary>
+ Date: YYYY-MM-DD
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pFloatValue">
+<summary>
+ Any TOML float
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pSpecialFloat">
+<summary>
+ Special float values
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pFloat">
+<summary>
+ Float with exponent and/or fraction
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pInteger">
+<summary>
+ Any TOML integer
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pBinInteger">
+<summary>
+ Binary integer: 0b...
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pOctInteger">
+<summary>
+ Octal integer: 0o...
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pHexInteger">
+<summary>
+ Hex integer: 0x...
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pDecInteger">
+<summary>
+ Decimal integer (with optional sign and underscores)
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlParser.removeUnderscores(System.String)">
+<summary>
+ Remove underscores from number string
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pString">
+<summary>
+ Any TOML string
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pMlLiteralString">
+<summary>
+ Multiline literal string: &apos;&apos;&apos;...&apos;&apos;&apos;
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pLiteralString">
+<summary>
+ Literal string: &apos;...&apos;
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pLiteralChar">
+<summary>
+ Literal string content (no escapes, no single quote)
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pMlBasicString">
+<summary>
+ Multiline basic string: &quot;&quot;&quot;...&quot;&quot;&quot;
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pMlBasicStringContent">
+<summary>
+ Multiline basic string content
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pLineEndingBackslash">
+<summary>
+ Line ending backslash (trim following whitespace and newlines)
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pMlNewline">
+<summary>
+ Newline in multiline string (normalized to \n)
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pBasicString">
+<summary>
+ Basic string: &quot;...&quot;
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pBasicStringContent">
+<summary>
+ Basic string content (between double quotes)
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pBasicChar">
+<summary>
+ Non-escape character in basic string
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pEscape">
+<summary>
+ Escape sequence in basic string
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pUnicode8">
+<summary>
+ Parse 8-digit unicode escape \UXXXXXXXX
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pUnicode4">
+<summary>
+ Parse 4-digit unicode escape \uXXXX
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pHexDigit">
+<summary>
+ Hex digit parser
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pSkipBlankLines">
+<summary>
+ Skip blank/comment lines
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlParser.pSkipWsAndComments(XParsec.Reader{System.Char,Microsoft.FSharp.Core.Unit,XParsec.ReadableString,XParsec.ReadableStringSlice})">
+<summary>
+ Skip whitespace, comments, and newlines in arrays/multiline contexts
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pLineEnd">
+<summary>
+ Optional whitespace/comment followed by newline or eof
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pNewlineOrEof">
+<summary>
+ Newline or end of input
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pWsComment">
+<summary>
+ Optional whitespace and/or comment before newline
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pComment">
+<summary>
+ Comment: # followed by anything until newline
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pNewline">
+<summary>
+ Newline: \n or \r\n
+</summary>
+</member>
+<member name="P:Fidelity.Data.TOML.TomlParser.pWs">
+<summary>
+ Whitespace: space or tab (no newlines).
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlParser.charsToString(Microsoft.FSharp.Collections.FSharpList{System.Char})">
+<summary>
+ Convert char list to string
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlParser.concatStrings(Microsoft.FSharp.Collections.FSharpList{System.String})">
+<summary>
+ Concatenate a list of strings
+</summary>
+</member>
+<member name="T:Fidelity.Data.TOML.TomlParser">
+<summary>
+ Parser implementation for TOML.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlSerializer.serializeDocument(Microsoft.FSharp.Collections.FSharpMap{System.String,Fidelity.Data.TOML.TomlValue})">
+<summary>
+ Serialize a complete TOML document to a string.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlSerializer.emitTable(System.Text.StringBuilder,Microsoft.FSharp.Collections.FSharpList{System.String},Microsoft.FSharp.Collections.FSharpMap{System.String,Fidelity.Data.TOML.TomlValue})">
+<summary>
+ Emit a table&apos;s contents to a StringBuilder, using section headers for nested tables.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlSerializer.isSimpleValue(Fidelity.Data.TOML.TomlValue)">
+<summary>
+ Classify a value as &quot;simple&quot; (emitted as key = value) or &quot;complex&quot; (needs section header).
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlSerializer.serializeInlineTable(Microsoft.FSharp.Collections.FSharpMap{System.String,Fidelity.Data.TOML.TomlValue})">
+<summary>
+ Serialize an inline table value.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlSerializer.serializeArray(Microsoft.FSharp.Collections.FSharpList{Fidelity.Data.TOML.TomlValue})">
+<summary>
+ Serialize an array value.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlSerializer.serializeValue(Fidelity.Data.TOML.TomlValue)">
+<summary>
+ Serialize a single value (inline representation, no key prefix).
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlSerializer.isArrayOfTables(Microsoft.FSharp.Collections.FSharpList{Fidelity.Data.TOML.TomlValue})">
+<summary>
+ Check if a TomlValue array is an array of tables (for [[header]] syntax).
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlSerializer.serializeDate(System.Int32,System.Int32,System.Int32)">
+<summary>
+ Serialize a date component (YYYY-MM-DD).
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlSerializer.serializeTime(System.Int32,System.Int32,System.Int32,System.Int32)">
+<summary>
+ Serialize a time component (HH:MM:SS[.nanos]).
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlSerializer.formatNanos(System.Int32)">
+<summary>
+ Format nanoseconds, trimming trailing zeros. Returns empty string if zero.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlSerializer.serializeFloat(System.Double)">
+<summary>
+ Serialize a float value, ensuring TOML-valid output.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlSerializer.serializeInteger(System.Int64)">
+<summary>
+ Serialize an integer value.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlSerializer.serializeString(System.String)">
+<summary>
+ Serialize a string value. Uses basic strings for simple values,
+ multiline basic strings for values containing newlines.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlSerializer.escapeBasicString(System.String)">
+<summary>
+ Escape a string for basic string context (inside double quotes).
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlSerializer.serializeKey(System.String)">
+<summary>
+ Serialize a TOML key. Bare keys pass through; others get basic-string quoting.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.TomlSerializer.isBareKey(System.String)">
+<summary>
+ A bare key may contain only ASCII letters, digits, dashes, and underscores.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.Toml.serializeValue(Fidelity.Data.TOML.TomlValue)">
+<summary>
+ Serializes a single TOML value to its string representation.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.Toml.serialize(Microsoft.FSharp.Collections.FSharpMap{System.String,Fidelity.Data.TOML.TomlValue})">
+<summary>
+ Serializes a TOML document to a valid TOML string.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.Toml.keys(Microsoft.FSharp.Collections.FSharpMap{System.String,Fidelity.Data.TOML.TomlValue})">
+<summary>
+ Gets all keys at the root level of the document.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.Toml.getInlineTable(System.String,Microsoft.FSharp.Collections.FSharpMap{System.String,Fidelity.Data.TOML.TomlValue})">
+<summary>
+ Gets an inline table as key-value pairs by dotted key path.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.Toml.getTable(System.String,Microsoft.FSharp.Collections.FSharpMap{System.String,Fidelity.Data.TOML.TomlValue})">
+<summary>
+ Gets a table by dotted key path.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.Toml.getStringArray(System.String,Microsoft.FSharp.Collections.FSharpMap{System.String,Fidelity.Data.TOML.TomlValue})">
+<summary>
+ Gets a string array by dotted key path.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.Toml.getBool(System.String,Microsoft.FSharp.Collections.FSharpMap{System.String,Fidelity.Data.TOML.TomlValue})">
+<summary>
+ Gets a boolean value by dotted key path.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.Toml.getFloat(System.String,Microsoft.FSharp.Collections.FSharpMap{System.String,Fidelity.Data.TOML.TomlValue})">
+<summary>
+ Gets a float value by dotted key path.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.Toml.getInt(System.String,Microsoft.FSharp.Collections.FSharpMap{System.String,Fidelity.Data.TOML.TomlValue})">
+<summary>
+ Gets an integer value by dotted key path.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.Toml.getString(System.String,Microsoft.FSharp.Collections.FSharpMap{System.String,Fidelity.Data.TOML.TomlValue})">
+<summary>
+ Gets a string value by dotted key path.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.Toml.getValue(System.String,Microsoft.FSharp.Collections.FSharpMap{System.String,Fidelity.Data.TOML.TomlValue})">
+<summary>
+ Gets a value by dotted key path.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.Toml.parseOrFail(System.String)">
+<summary>
+ Parses a TOML string, throwing an exception on failure.
+</summary>
+</member>
+<member name="M:Fidelity.Data.TOML.Toml.parse(System.String)">
+<summary>
+ Parses a TOML string into a document.
+ Returns Ok with the document on success, or Error with a message on failure.
+</summary>
+</member>
+<member name="T:Fidelity.Data.TOML.Toml">
+<summary>
+ Main entry point for TOML parsing and value access.
+</summary>
+</member>
+<member name="T:Fidelity.Data.XML.XmlDocument">
+<summary>
+ A complete XML document.
+</summary>
+</member>
+<member name="T:Fidelity.Data.XML.XmlDeclaration">
+<summary>
+ The XML declaration: &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+</summary>
+</member>
+<member name="T:Fidelity.Data.XML.XmlNode.ProcessingInstruction">
+<summary>
+ A processing instruction: &lt;?target data?&gt;
+</summary>
+</member>
+<member name="T:Fidelity.Data.XML.XmlNode.Comment">
+<summary>
+ A comment: &lt;!-- ... --&gt;
+</summary>
+</member>
+<member name="T:Fidelity.Data.XML.XmlNode.CData">
+<summary>
+ A CDATA section: &lt;![CDATA[...]]&gt;
+</summary>
+</member>
+<member name="T:Fidelity.Data.XML.XmlNode.Text">
+<summary>
+ Text content within an element.
+</summary>
+</member>
+<member name="T:Fidelity.Data.XML.XmlNode.Element">
+<summary>
+ An element with name, attributes, and child nodes.
+</summary>
+</member>
+<member name="T:Fidelity.Data.XML.XmlNode">
+<summary>
+ An XML node in the document tree.
+</summary>
+</member>
+<member name="T:Fidelity.Data.XML.XmlAttribute">
+<summary>
+ An XML attribute (name-value pair on an element).
+</summary>
+</member>
+<member name="M:Fidelity.Data.XML.XmlDocumentModule.rootName(Fidelity.Data.XML.XmlDocument)">
+<summary>
+ Get the root element name.
+</summary>
+</member>
+<member name="M:Fidelity.Data.XML.XmlDocumentModule.root(Fidelity.Data.XML.XmlDocument)">
+<summary>
+ Get the root element node.
+</summary>
+</member>
+<member name="T:Fidelity.Data.XML.XmlDocumentModule">
+<summary>
+ Module for working with XML documents.
+</summary>
+</member>
+<member name="M:Fidelity.Data.XML.XmlNodeModule.innerText(Fidelity.Data.XML.XmlNode)">
+<summary>
+ Collect all text content recursively (depth-first).
+</summary>
+</member>
+<member name="M:Fidelity.Data.XML.XmlNodeModule.text(Fidelity.Data.XML.XmlNode)">
+<summary>
+ Get the direct text content of a node.
+</summary>
+</member>
+<member name="M:Fidelity.Data.XML.XmlNodeModule.attrDefault(System.String,System.String,Fidelity.Data.XML.XmlNode)">
+<summary>
+ Get the value of a named attribute, with a default.
+</summary>
+</member>
+<member name="M:Fidelity.Data.XML.XmlNodeModule.attr(System.String,Fidelity.Data.XML.XmlNode)">
+<summary>
+ Get the value of a named attribute.
+</summary>
+</member>
+<member name="M:Fidelity.Data.XML.XmlNodeModule.elementsNamed(System.String,Fidelity.Data.XML.XmlNode)">
+<summary>
+ Find all child elements with the given name.
+</summary>
+</member>
+<member name="M:Fidelity.Data.XML.XmlNodeModule.element(System.String,Fidelity.Data.XML.XmlNode)">
+<summary>
+ Find the first child element with the given name.
+</summary>
+</member>
+<member name="M:Fidelity.Data.XML.XmlNodeModule.elements(Fidelity.Data.XML.XmlNode)">
+<summary>
+ Get only element children.
+</summary>
+</member>
+<member name="M:Fidelity.Data.XML.XmlNodeModule.children(Fidelity.Data.XML.XmlNode)">
+<summary>
+ Get the child nodes of an element.
+</summary>
+</member>
+<member name="M:Fidelity.Data.XML.XmlNodeModule.attributes(Fidelity.Data.XML.XmlNode)">
+<summary>
+ Get the attribute list of an element.
+</summary>
+</member>
+<member name="M:Fidelity.Data.XML.XmlNodeModule.name(Fidelity.Data.XML.XmlNode)">
+<summary>
+ Get the element name, or None for non-element nodes.
+</summary>
+</member>
+<member name="T:Fidelity.Data.XML.XmlNodeModule">
+<summary>
+ Module for navigating and querying XML nodes.
+</summary>
+</member>
+<member name="M:Fidelity.Data.XML.XmlParser.parse(System.String)">
+<summary>
+ Parse an XML string into a document.
+</summary>
+</member>
+<member name="P:Fidelity.Data.XML.XmlParser.pDocument">
+<summary>
+ Parse a complete XML document.
+</summary>
+</member>
+<member name="P:Fidelity.Data.XML.XmlParser.pMisc">
+<summary>
+ Skip miscellaneous content (whitespace, comments, PIs) in prolog/epilog.
+</summary>
+</member>
+<member name="P:Fidelity.Data.XML.XmlParser.pXmlDecl">
+<summary>
+ XML declaration: &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?&gt;
+</summary>
+</member>
+<member name="P:Fidelity.Data.XML.XmlParser.pStandaloneAttr">
+<summary>
+ Parse the standalone attribute in XML declaration.
+</summary>
+</member>
+<member name="P:Fidelity.Data.XML.XmlParser.pEncodingAttr">
+<summary>
+ Parse the encoding attribute in XML declaration.
+</summary>
+</member>
+<member name="P:Fidelity.Data.XML.XmlParser.pVersionAttr">
+<summary>
+ Parse the version attribute in XML declaration.
+</summary>
+</member>
+<member name="M:Fidelity.Data.XML.XmlParser.pNode(XParsec.Reader{System.Char,Microsoft.FSharp.Core.Unit,XParsec.ReadableString,XParsec.ReadableStringSlice})">
+<summary>
+ Any XML node (used as the recursive content parser).
+ Uses combinator-level backtracking — no manual reader manipulation.
+</summary>
+</member>
+<member name="P:Fidelity.Data.XML.XmlParser.pBangNode">
+<summary>
+ Comment or CDATA (both start with &quot;&lt;!&quot;)
+</summary>
+</member>
+<member name="P:Fidelity.Data.XML.XmlParser.pElement">
+<summary>
+ Any element (self-closing or open/close).
+</summary>
+</member>
+<member name="P:Fidelity.Data.XML.XmlParser.pOpenCloseElement">
+<summary>
+ Open/close element: &lt;name attrs&gt;content&lt;/name&gt;
+</summary>
+</member>
+<member name="P:Fidelity.Data.XML.XmlParser.pSelfClosingElement">
+<summary>
+ Self-closing element: &lt;name attrs/&gt;
+</summary>
+</member>
+<member name="P:Fidelity.Data.XML.XmlParser.pContent">
+<summary>
+ Content inside an element: mix of child elements, text, comments, CDATA, PIs.
+</summary>
+</member>
+<member name="P:Fidelity.Data.XML.XmlParser.pText">
+<summary>
+ Text content: chars and entity references, at least one segment.
+</summary>
+</member>
+<member name="P:Fidelity.Data.XML.XmlParser.pTextChar">
+<summary>
+ Text character (not &lt; and not &amp;).
+</summary>
+</member>
+<member name="P:Fidelity.Data.XML.XmlParser.pPI">
+<summary>
+ Processing instruction: &lt;?target data?&gt;
+ Excludes the XML declaration (handled separately).
+</summary>
+</member>
+<member name="P:Fidelity.Data.XML.XmlParser.pCData">
+<summary>
+ CDATA section: &lt;![CDATA[ ... ]]&gt;
+</summary>
+</member>
+<member name="P:Fidelity.Data.XML.XmlParser.pComment">
+<summary>
+ XML comment: &lt;!-- ... --&gt;
+</summary>
+</member>
+<member name="P:Fidelity.Data.XML.XmlParser.pAttributes">
+<summary>
+ Zero or more attributes (each preceded by whitespace).
+</summary>
+</member>
+<member name="P:Fidelity.Data.XML.XmlParser.pAttribute">
+<summary>
+ A single attribute: name = &quot;value&quot;
+</summary>
+</member>
+<member name="P:Fidelity.Data.XML.XmlParser.pAttrValue">
+<summary>
+ Any attribute value (double or single quoted).
+</summary>
+</member>
+<member name="P:Fidelity.Data.XML.XmlParser.pSingleQuotedValue">
+<summary>
+ Single-quoted attribute value.
+</summary>
+</member>
+<member name="P:Fidelity.Data.XML.XmlParser.pDoubleQuotedValue">
+<summary>
+ Double-quoted attribute value.
+</summary>
+</member>
+<member name="M:Fidelity.Data.XML.XmlParser.pAttrValueContent(System.Char)">
+<summary>
+ Attribute value content: chars and entity references.
+</summary>
+</member>
+<member name="M:Fidelity.Data.XML.XmlParser.pAttrValueChar``3(System.Char)">
+<summary>
+ Attribute value character (not the quote char, not &amp;, not &lt;).
+</summary>
+</member>
+<member name="P:Fidelity.Data.XML.XmlParser.pName">
+<summary>
+ XML name: starts with letter/underscore/colon, followed by name chars.
+</summary>
+</member>
+<member name="M:Fidelity.Data.XML.XmlParser.isNameChar(System.Char)">
+<summary>
+ Valid XML name character (name start + digit, hyphen, dot).
+</summary>
+</member>
+<member name="M:Fidelity.Data.XML.XmlParser.isNameStartChar(System.Char)">
+<summary>
+ Valid XML name start character (letter, underscore, colon for namespaces).
+</summary>
+</member>
+<member name="P:Fidelity.Data.XML.XmlParser.pReference">
+<summary>
+ Any entity or character reference.
+</summary>
+</member>
+<member name="P:Fidelity.Data.XML.XmlParser.pNamedEntity">
+<summary>
+ Named entity reference: &amp;amp; &amp;lt; &amp;gt; &amp;apos; &amp;quot;
+</summary>
+</member>
+<member name="P:Fidelity.Data.XML.XmlParser.pHexCharRef">
+<summary>
+ Hex character reference: &amp;#xHHH;
+</summary>
+</member>
+<member name="P:Fidelity.Data.XML.XmlParser.pDecCharRef">
+<summary>
+ Decimal character reference: &amp;#NNN;
+</summary>
+</member>
+<member name="P:Fidelity.Data.XML.XmlParser.pWs1">
+<summary>
+ Require at least one whitespace character.
+</summary>
+</member>
+<member name="P:Fidelity.Data.XML.XmlParser.pWs">
+<summary>
+ Skip XML whitespace (space, tab, CR, LF).
+</summary>
+</member>
+<member name="T:Fidelity.Data.XML.XmlParser">
+<summary>
+ Parser implementation for XML.
+</summary>
+</member>
+<member name="M:Fidelity.Data.XML.XmlSerializer.serializeDocument(Fidelity.Data.XML.XmlDocument)">
+<summary>
+ Serialize a complete XML document to a string.
+</summary>
+</member>
+<member name="M:Fidelity.Data.XML.XmlSerializer.serializeNode(System.Text.StringBuilder,Fidelity.Data.XML.XmlNode)">
+<summary>
+ Serialize an XML node.
+</summary>
+</member>
+<member name="M:Fidelity.Data.XML.XmlSerializer.serializeAttributes(System.Text.StringBuilder,Microsoft.FSharp.Collections.FSharpList{Fidelity.Data.XML.XmlAttribute})">
+<summary>
+ Serialize attributes onto the StringBuilder.
+</summary>
+</member>
+<member name="M:Fidelity.Data.XML.XmlSerializer.serializeDeclaration(System.Text.StringBuilder,Fidelity.Data.XML.XmlDeclaration)">
+<summary>
+ Serialize an XML declaration.
+</summary>
+</member>
+<member name="M:Fidelity.Data.XML.XmlSerializer.escapeAttrValue(System.String)">
+<summary>
+ Escape attribute value (escape &amp;, &lt;, &quot;, &apos;).
+</summary>
+</member>
+<member name="M:Fidelity.Data.XML.XmlSerializer.escapeText(System.String)">
+<summary>
+ Escape text content for element body (escape &amp;, &lt;, &gt;).
+</summary>
+</member>
+<member name="M:Fidelity.Data.XML.Xml.rootName(Fidelity.Data.XML.XmlDocument)">
+<summary>
+ Get the root element name.
+</summary>
+</member>
+<member name="M:Fidelity.Data.XML.Xml.root(Fidelity.Data.XML.XmlDocument)">
+<summary>
+ Get the root element node.
+</summary>
+</member>
+<member name="M:Fidelity.Data.XML.Xml.serialize(Fidelity.Data.XML.XmlDocument)">
+<summary>
+ Serialize an XML document to a string.
+</summary>
+</member>
+<member name="M:Fidelity.Data.XML.Xml.parseOrFail(System.String)">
+<summary>
+ Parse an XML string, throwing an exception on failure.
+</summary>
+</member>
+<member name="M:Fidelity.Data.XML.Xml.parse(System.String)">
+<summary>
+ Parse an XML string into a document.
+</summary>
+</member>
+<member name="T:Fidelity.Data.XML.Xml">
+<summary>
+ Main entry point for XML parsing, serialization, and navigation.
+</summary>
+</member>
+<member name="T:Fidelity.Data.JSON.JsonValue.Null">
+<summary>
+ A JSON null.
+</summary>
+</member>
+<member name="T:Fidelity.Data.JSON.JsonValue.Bool">
+<summary>
+ A JSON boolean.
+</summary>
+</member>
+<member name="T:Fidelity.Data.JSON.JsonValue.Number">
+<summary>
+ A JSON number (stored as float64 per IEEE 754, the JSON standard).
+</summary>
+</member>
+<member name="T:Fidelity.Data.JSON.JsonValue.String">
+<summary>
+ A JSON string.
+</summary>
+</member>
+<member name="T:Fidelity.Data.JSON.JsonValue.Array">
+<summary>
+ A JSON array.
+</summary>
+</member>
+<member name="T:Fidelity.Data.JSON.JsonValue.Object">
+<summary>
+ A JSON object: ordered list of key-value pairs.
+</summary>
+</member>
+<member name="T:Fidelity.Data.JSON.JsonValue">
+<summary>
+ A JSON value.
+</summary>
+</member>
+<member name="M:Fidelity.Data.JSON.JsonValueModule.count(Fidelity.Data.JSON.JsonValue)">
+<summary>
+ Count of elements (array length or object key count).
+</summary>
+</member>
+<member name="M:Fidelity.Data.JSON.JsonValueModule.isNull(Fidelity.Data.JSON.JsonValue)">
+<summary>
+ Check if the value is null.
+</summary>
+</member>
+<member name="M:Fidelity.Data.JSON.JsonValueModule.asBool(Fidelity.Data.JSON.JsonValue)">
+<summary>
+ Extract a boolean value.
+</summary>
+</member>
+<member name="M:Fidelity.Data.JSON.JsonValueModule.asInt(Fidelity.Data.JSON.JsonValue)">
+<summary>
+ Extract an integer value (if the number has no fractional part).
+</summary>
+</member>
+<member name="M:Fidelity.Data.JSON.JsonValueModule.asNumber(Fidelity.Data.JSON.JsonValue)">
+<summary>
+ Extract a number value.
+</summary>
+</member>
+<member name="M:Fidelity.Data.JSON.JsonValueModule.asString(Fidelity.Data.JSON.JsonValue)">
+<summary>
+ Extract a string value.
+</summary>
+</member>
+<member name="M:Fidelity.Data.JSON.JsonValueModule.item(System.Int32,Fidelity.Data.JSON.JsonValue)">
+<summary>
+ Get the item at an index in an array.
+</summary>
+</member>
+<member name="M:Fidelity.Data.JSON.JsonValueModule.items(Fidelity.Data.JSON.JsonValue)">
+<summary>
+ Get elements of an array, or empty list.
+</summary>
+</member>
+<member name="M:Fidelity.Data.JSON.JsonValueModule.values(Fidelity.Data.JSON.JsonValue)">
+<summary>
+ Get all values from an object.
+</summary>
+</member>
+<member name="M:Fidelity.Data.JSON.JsonValueModule.keys(Fidelity.Data.JSON.JsonValue)">
+<summary>
+ Get the keys of an object.
+</summary>
+</member>
+<member name="M:Fidelity.Data.JSON.JsonValueModule.propDefault(System.String,Fidelity.Data.JSON.JsonValue,Fidelity.Data.JSON.JsonValue)">
+<summary>
+ Get a property value with a default.
+</summary>
+</member>
+<member name="M:Fidelity.Data.JSON.JsonValueModule.prop(System.String,Fidelity.Data.JSON.JsonValue)">
+<summary>
+ Get a property from an object by key, or None.
+</summary>
+</member>
+<member name="T:Fidelity.Data.JSON.JsonValueModule">
+<summary>
+ Module for navigating and querying JSON values.
+</summary>
+</member>
+<member name="M:Fidelity.Data.JSON.JsonParser.parse(System.String)">
+<summary>
+ Parse a JSON string into a value.
+</summary>
+</member>
+<member name="P:Fidelity.Data.JSON.JsonParser.pObject">
+<summary>
+ Object: { &quot;key&quot;: value, ... }
+</summary>
+</member>
+<member name="P:Fidelity.Data.JSON.JsonParser.pKeyValue">
+<summary>
+ Object key-value pair: &quot;key&quot; : value
+</summary>
+</member>
+<member name="P:Fidelity.Data.JSON.JsonParser.pArray">
+<summary>
+ Array: [ value, value, ... ]
+</summary>
+</member>
+<member name="P:Fidelity.Data.JSON.JsonParser.pJsonString">
+<summary>
+ Parse a JSON string (the content between quotes).
+</summary>
+</member>
+<member name="P:Fidelity.Data.JSON.JsonParser.pStringSegment">
+<summary>
+ Parse a string segment: either a regular char or an escape sequence.
+</summary>
+</member>
+<member name="P:Fidelity.Data.JSON.JsonParser.pStringChar">
+<summary>
+ Parse a JSON string character (not quote, not backslash, not control char).
+</summary>
+</member>
+<member name="P:Fidelity.Data.JSON.JsonParser.pEscape">
+<summary>
+ Parse a single escape sequence after the backslash.
+</summary>
+</member>
+<member name="P:Fidelity.Data.JSON.JsonParser.pUnicodeEscape">
+<summary>
+ Parse a 4-hex-digit unicode escape: \uXXXX
+</summary>
+</member>
+<member name="P:Fidelity.Data.JSON.JsonParser.pNumber">
+<summary>
+ JSON number: optional minus, integer part, optional fraction, optional exponent.
+</summary>
+</member>
+<member name="T:Fidelity.Data.JSON.JsonParser">
+<summary>
+ Parser implementation for JSON.
+</summary>
+</member>
+<member name="M:Fidelity.Data.JSON.JsonSerializer.serializePretty(Fidelity.Data.JSON.JsonValue)">
+<summary>
+ Serialize a JSON value with indentation for readability.
+</summary>
+</member>
+<member name="M:Fidelity.Data.JSON.JsonSerializer.serialize(Fidelity.Data.JSON.JsonValue)">
+<summary>
+ Serialize a JSON value to a compact string.
+</summary>
+</member>
+<member name="M:Fidelity.Data.JSON.JsonSerializer.serializeValue(System.Text.StringBuilder,Fidelity.Data.JSON.JsonValue)">
+<summary>
+ Serialize a JSON value to a string (compact, no whitespace).
+</summary>
+</member>
+<member name="M:Fidelity.Data.JSON.JsonSerializer.formatNumber(System.Double)">
+<summary>
+ Format a number for JSON output.
+</summary>
+</member>
+<member name="M:Fidelity.Data.JSON.JsonSerializer.escapeString(System.String)">
+<summary>
+ Escape a string for JSON output.
+</summary>
+</member>
+<member name="M:Fidelity.Data.JSON.Json.items(Fidelity.Data.JSON.JsonValue)">
+<summary>
+ Get array items.
+</summary>
+</member>
+<member name="M:Fidelity.Data.JSON.Json.asBool(Fidelity.Data.JSON.JsonValue)">
+<summary>
+ Extract a boolean value.
+</summary>
+</member>
+<member name="M:Fidelity.Data.JSON.Json.asInt(Fidelity.Data.JSON.JsonValue)">
+<summary>
+ Extract an integer value.
+</summary>
+</member>
+<member name="M:Fidelity.Data.JSON.Json.asNumber(Fidelity.Data.JSON.JsonValue)">
+<summary>
+ Extract a number value.
+</summary>
+</member>
+<member name="M:Fidelity.Data.JSON.Json.asString(Fidelity.Data.JSON.JsonValue)">
+<summary>
+ Extract a string value.
+</summary>
+</member>
+<member name="M:Fidelity.Data.JSON.Json.prop(System.String,Fidelity.Data.JSON.JsonValue)">
+<summary>
+ Get a property from a JSON object by key.
+</summary>
+</member>
+<member name="M:Fidelity.Data.JSON.Json.serializePretty(Fidelity.Data.JSON.JsonValue)">
+<summary>
+ Serialize a JSON value with indentation for readability.
+</summary>
+</member>
+<member name="M:Fidelity.Data.JSON.Json.serialize(Fidelity.Data.JSON.JsonValue)">
+<summary>
+ Serialize a JSON value to a compact string.
+</summary>
+</member>
+<member name="M:Fidelity.Data.JSON.Json.parseOrFail(System.String)">
+<summary>
+ Parse a JSON string, throwing an exception on failure.
+</summary>
+</member>
+<member name="M:Fidelity.Data.JSON.Json.parse(System.String)">
+<summary>
+ Parse a JSON string into a value.
+</summary>
+</member>
+<member name="T:Fidelity.Data.JSON.Json">
+<summary>
+ Main entry point for JSON parsing, serialization, and navigation.
+</summary>
+</member>
+<member name="P:Fidelity.Data.CSV.CsvDocument.Rows">
+<summary>
+ Data rows, each a list of field values.
+</summary>
+</member>
+<member name="P:Fidelity.Data.CSV.CsvDocument.Headers">
+<summary>
+ Column headers (empty list if no headers).
+</summary>
+</member>
+<member name="T:Fidelity.Data.CSV.CsvDocument">
+<summary>
+ A parsed CSV document.
+</summary>
+</member>
+<member name="P:Fidelity.Data.CSV.CsvConfig.HasHeaders">
+<summary>
+ Whether the first row is a header row (default: true).
+</summary>
+</member>
+<member name="P:Fidelity.Data.CSV.CsvConfig.Delimiter">
+<summary>
+ Field delimiter character (default: &apos;,&apos;).
+</summary>
+</member>
+<member name="T:Fidelity.Data.CSV.CsvConfig">
+<summary>
+ Configuration for CSV parsing and serialization.
+</summary>
+</member>
+<member name="M:Fidelity.Data.CSV.CsvDocumentModule.fieldAt(System.Int32,System.Int32,Fidelity.Data.CSV.CsvDocument)">
+<summary>
+ Get a field by row and column indices.
+</summary>
+</member>
+<member name="M:Fidelity.Data.CSV.CsvDocumentModule.field(System.Int32,System.String,Fidelity.Data.CSV.CsvDocument)">
+<summary>
+ Get a field by row index and column name.
+</summary>
+</member>
+<member name="M:Fidelity.Data.CSV.CsvDocumentModule.columnByName(System.String,Fidelity.Data.CSV.CsvDocument)">
+<summary>
+ Get a column by header name.
+</summary>
+</member>
+<member name="M:Fidelity.Data.CSV.CsvDocumentModule.column(System.Int32,Fidelity.Data.CSV.CsvDocument)">
+<summary>
+ Get a column by index across all rows.
+</summary>
+</member>
+<member name="M:Fidelity.Data.CSV.CsvDocumentModule.row(System.Int32,Fidelity.Data.CSV.CsvDocument)">
+<summary>
+ Get a row by index.
+</summary>
+</member>
+<member name="M:Fidelity.Data.CSV.CsvDocumentModule.columnCount(Fidelity.Data.CSV.CsvDocument)">
+<summary>
+ Get the number of columns (from headers, or first row if no headers).
+</summary>
+</member>
+<member name="M:Fidelity.Data.CSV.CsvDocumentModule.rowCount(Fidelity.Data.CSV.CsvDocument)">
+<summary>
+ Get the number of data rows.
+</summary>
+</member>
+<member name="T:Fidelity.Data.CSV.CsvDocumentModule">
+<summary>
+ Module for navigating and querying CSV documents.
+</summary>
+</member>
+<member name="M:Fidelity.Data.CSV.CsvConfigModule.withHeaders(System.Boolean,Fidelity.Data.CSV.CsvConfig)">
+<summary>
+ Create a config with or without headers.
+</summary>
+</member>
+<member name="M:Fidelity.Data.CSV.CsvConfigModule.withDelimiter(System.Char,Fidelity.Data.CSV.CsvConfig)">
+<summary>
+ Create a config with a custom delimiter.
+</summary>
+</member>
+<member name="P:Fidelity.Data.CSV.CsvConfigModule.tsv">
+<summary>
+ Tab-separated values configuration with headers.
+</summary>
+</member>
+<member name="P:Fidelity.Data.CSV.CsvConfigModule.defaults">
+<summary>
+ Default CSV configuration: comma-delimited with headers.
+</summary>
+</member>
+<member name="T:Fidelity.Data.CSV.CsvConfigModule">
+<summary>
+ Module for CsvConfig defaults and construction.
+</summary>
+</member>
+<member name="M:Fidelity.Data.CSV.CsvParser.parse(System.String)">
+<summary>
+ Parse a CSV string with default configuration (comma-delimited, with headers).
+</summary>
+</member>
+<member name="M:Fidelity.Data.CSV.CsvParser.parseWith(Fidelity.Data.CSV.CsvConfig,System.String)">
+<summary>
+ Parse a CSV string with the given configuration.
+</summary>
+</member>
+<member name="M:Fidelity.Data.CSV.CsvParser.pDocument(Fidelity.Data.CSV.CsvConfig)">
+<summary>
+ Parse the full CSV document with the given config.
+</summary>
+</member>
+<member name="P:Fidelity.Data.CSV.CsvParser.pOptLineEnd">
+<summary>
+ Optional trailing line ending at EOF.
+</summary>
+</member>
+<member name="P:Fidelity.Data.CSV.CsvParser.pLineEnd">
+<summary>
+ Line ending: CRLF or LF.
+</summary>
+</member>
+<member name="M:Fidelity.Data.CSV.CsvParser.pRecord(System.Char)">
+<summary>
+ Parse a single record (row of fields separated by delimiter).
+</summary>
+</member>
+<member name="M:Fidelity.Data.CSV.CsvParser.pField(System.Char)">
+<summary>
+ Parse a single field (quoted or unquoted).
+</summary>
+</member>
+<member name="M:Fidelity.Data.CSV.CsvParser.pUnquotedField``3(System.Char)">
+<summary>
+ Parse an unquoted field (no delimiter, no quote, no newline).
+</summary>
+</member>
+<member name="P:Fidelity.Data.CSV.CsvParser.pQuotedField">
+<summary>
+ Parse a quoted field: &quot;...&quot; with escaped quotes (&quot;&quot;).
+</summary>
+</member>
+<member name="T:Fidelity.Data.CSV.CsvParser">
+<summary>
+ Parser implementation for CSV.
+</summary>
+</member>
+<member name="M:Fidelity.Data.CSV.CsvSerializer.serialize(Fidelity.Data.CSV.CsvDocument)">
+<summary>
+ Serialize a CSV document with default comma delimiter.
+</summary>
+</member>
+<member name="M:Fidelity.Data.CSV.CsvSerializer.serializeWith(System.Char,Fidelity.Data.CSV.CsvDocument)">
+<summary>
+ Serialize a CSV document with the given delimiter.
+</summary>
+</member>
+<member name="M:Fidelity.Data.CSV.CsvSerializer.formatField(System.Char,System.String)">
+<summary>
+ Format a single field, quoting if necessary.
+</summary>
+</member>
+<member name="M:Fidelity.Data.CSV.CsvSerializer.quoteField(System.String)">
+<summary>
+ Quote a field value (double any embedded quotes).
+</summary>
+</member>
+<member name="M:Fidelity.Data.CSV.CsvSerializer.needsQuoting(System.Char,System.String)">
+<summary>
+ Check whether a field needs quoting.
+</summary>
+</member>
+<member name="M:Fidelity.Data.CSV.Csv.field(System.Int32,System.String,Fidelity.Data.CSV.CsvDocument)">
+<summary>
+ Get a field by row index and column name.
+</summary>
+</member>
+<member name="M:Fidelity.Data.CSV.Csv.column(System.String,Fidelity.Data.CSV.CsvDocument)">
+<summary>
+ Get a column by header name.
+</summary>
+</member>
+<member name="M:Fidelity.Data.CSV.Csv.columnCount(Fidelity.Data.CSV.CsvDocument)">
+<summary>
+ Get the number of columns.
+</summary>
+</member>
+<member name="M:Fidelity.Data.CSV.Csv.rowCount(Fidelity.Data.CSV.CsvDocument)">
+<summary>
+ Get the number of data rows.
+</summary>
+</member>
+<member name="M:Fidelity.Data.CSV.Csv.serializeWith(System.Char,Fidelity.Data.CSV.CsvDocument)">
+<summary>
+ Serialize a CSV document with a custom delimiter.
+</summary>
+</member>
+<member name="M:Fidelity.Data.CSV.Csv.serialize(Fidelity.Data.CSV.CsvDocument)">
+<summary>
+ Serialize a CSV document with default comma delimiter.
+</summary>
+</member>
+<member name="M:Fidelity.Data.CSV.Csv.parseTsv(System.String)">
+<summary>
+ Parse a TSV (tab-separated) string.
+</summary>
+</member>
+<member name="M:Fidelity.Data.CSV.Csv.parseWithOrFail(Fidelity.Data.CSV.CsvConfig,System.String)">
+<summary>
+ Parse a CSV string with custom config, throwing on failure.
+</summary>
+</member>
+<member name="M:Fidelity.Data.CSV.Csv.parseOrFail(System.String)">
+<summary>
+ Parse a CSV string, throwing an exception on failure.
+</summary>
+</member>
+<member name="M:Fidelity.Data.CSV.Csv.parseWith(Fidelity.Data.CSV.CsvConfig,System.String)">
+<summary>
+ Parse a CSV string with custom configuration.
+</summary>
+</member>
+<member name="M:Fidelity.Data.CSV.Csv.parse(System.String)">
+<summary>
+ Parse a CSV string with default configuration (comma-delimited, with headers).
+</summary>
+</member>
+<member name="T:Fidelity.Data.CSV.Csv">
+<summary>
+ Main entry point for CSV parsing, serialization, and navigation.
+</summary>
+</member>
+<member name="T:Fidelity.Data.YAML.YamlValue.Null">
+<summary>
+ An explicit null (~, null, or empty value).
+</summary>
+</member>
+<member name="T:Fidelity.Data.YAML.YamlValue.Scalar">
+<summary>
+ A scalar string value. YAML scalars are always strings at the
+ representation level; typed interpretation is left to consumers.
+</summary>
+</member>
+<member name="T:Fidelity.Data.YAML.YamlValue.Sequence">
+<summary>
+ A sequence (ordered list of values).
+</summary>
+</member>
+<member name="T:Fidelity.Data.YAML.YamlValue.Mapping">
+<summary>
+ A mapping (ordered key-value pairs). Keys are strings.
+</summary>
+</member>
+<member name="T:Fidelity.Data.YAML.YamlValue">
+<summary>
+ A YAML value node.
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.YamlValueModule.count(Fidelity.Data.YAML.YamlValue)">
+<summary>
+ Count of elements (sequence length or mapping key count).
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.YamlValueModule.isNull(Fidelity.Data.YAML.YamlValue)">
+<summary>
+ Check if the value is null.
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.YamlValueModule.asBool(Fidelity.Data.YAML.YamlValue)">
+<summary>
+ Interpret a scalar as a boolean (YAML 1.2 core schema).
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.YamlValueModule.asFloat(Fidelity.Data.YAML.YamlValue)">
+<summary>
+ Interpret a scalar as a float.
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.YamlValueModule.asInt(Fidelity.Data.YAML.YamlValue)">
+<summary>
+ Interpret a scalar as an integer.
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.YamlValueModule.asString(Fidelity.Data.YAML.YamlValue)">
+<summary>
+ Extract the scalar string value.
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.YamlValueModule.item(System.Int32,Fidelity.Data.YAML.YamlValue)">
+<summary>
+ Get a sequence item by index.
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.YamlValueModule.items(Fidelity.Data.YAML.YamlValue)">
+<summary>
+ Get items of a sequence, or empty list.
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.YamlValueModule.values(Fidelity.Data.YAML.YamlValue)">
+<summary>
+ Get the values of a mapping.
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.YamlValueModule.keys(Fidelity.Data.YAML.YamlValue)">
+<summary>
+ Get the keys of a mapping.
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.YamlValueModule.prop(System.String,Fidelity.Data.YAML.YamlValue)">
+<summary>
+ Get a value from a mapping by key, or None.
+</summary>
+</member>
+<member name="T:Fidelity.Data.YAML.YamlValueModule">
+<summary>
+ Module for navigating and querying YAML values.
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.YamlParser.parse(System.String)">
+<summary>
+ Parse a YAML string into a value (first document).
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.YamlParser.pBlockValue(XParsec.Reader{System.Char,Microsoft.FSharp.Core.Unit,XParsec.ReadableString,XParsec.ReadableStringSlice})">
+<summary>
+ Top-level block value parser. Consumes indent and dispatches.
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.YamlParser.pInlineValue(XParsec.Reader{System.Char,Microsoft.FSharp.Core.Unit,XParsec.ReadableString,XParsec.ReadableStringSlice})">
+<summary>
+ Parse an inline value (on the same line as a mapping key).
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.YamlParser.pBlockValueAfterIndent(System.Int32,XParsec.Reader{System.Char,Microsoft.FSharp.Core.Unit,XParsec.ReadableString,XParsec.ReadableStringSlice})">
+<summary>
+ Parse a block value when the indent spaces have already been consumed
+ and we know the indent level.
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.YamlParser.pBlockMappingBody(System.Int32)">
+<summary>
+ Parse a block mapping. The first key has NOT been consumed;
+ the indent spaces HAVE been consumed by the caller.
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.YamlParser.pBlockSequenceBody(System.Int32)">
+<summary>
+ Parse a block sequence. The first `- ` indicator has NOT been consumed;
+ the indent spaces HAVE been consumed by the caller.
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.YamlParser.pBlockSequenceItemValue(System.Int32,XParsec.Reader{System.Char,Microsoft.FSharp.Core.Unit,XParsec.ReadableString,XParsec.ReadableStringSlice})">
+<summary>
+ Parse the value of a block sequence item. Same-line values use inline parsing;
+ next-line values detect child indent and use full block parsing.
+</summary>
+</member>
+<member name="P:Fidelity.Data.YAML.YamlParser.pBlockScalar">
+<summary>
+ Parse a block scalar (literal | or folded &gt;).
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.YamlParser.pBlockScalarLines(System.Int32)">
+<summary>
+ Collect block scalar lines. Reads lines one at a time,
+ stopping when a non-empty line has less indent than blockIndent.
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.YamlParser.pPlainScalar``3(System.Boolean)">
+<summary>
+ Parse a plain scalar. In this implementation, `:` is always a terminator
+ (simplification from the full YAML spec which allows `:` not followed by space).
+ Values containing colons should use quoted strings.
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.YamlParser.pIndent``3(System.Int32)">
+<summary>
+ Consume exactly n spaces.
+</summary>
+</member>
+<member name="P:Fidelity.Data.YAML.YamlParser.pConsumeIndent">
+<summary>
+ Consume leading spaces and return the count.
+</summary>
+</member>
+<member name="P:Fidelity.Data.YAML.YamlParser.pBlankLines">
+<summary>
+ Skip blank lines. Only consumes lines that are entirely empty (just a newline)
+ to avoid consuming indent spaces of the next content line.
+</summary>
+</member>
+<member name="T:Fidelity.Data.YAML.YamlParser">
+<summary>
+ Parser implementation for YAML.
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.YamlSerializer.serialize(Fidelity.Data.YAML.YamlValue)">
+<summary>
+ Serialize a YAML value to a string with block style.
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.YamlSerializer.formatScalar(System.String)">
+<summary>
+ Format a scalar for output, quoting if necessary.
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.YamlSerializer.quoteString(System.String)">
+<summary>
+ Quote a string with double quotes, escaping as needed.
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.YamlSerializer.needsQuoting(System.String)">
+<summary>
+ Check if a string needs quoting.
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.Yaml.asBool(Fidelity.Data.YAML.YamlValue)">
+<summary>
+ Interpret a scalar as a boolean.
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.Yaml.asFloat(Fidelity.Data.YAML.YamlValue)">
+<summary>
+ Interpret a scalar as a float.
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.Yaml.asInt(Fidelity.Data.YAML.YamlValue)">
+<summary>
+ Interpret a scalar as an integer.
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.Yaml.asString(Fidelity.Data.YAML.YamlValue)">
+<summary>
+ Extract a scalar string value.
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.Yaml.items(Fidelity.Data.YAML.YamlValue)">
+<summary>
+ Get items of a sequence.
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.Yaml.prop(System.String,Fidelity.Data.YAML.YamlValue)">
+<summary>
+ Get a property from a mapping by key.
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.Yaml.serialize(Fidelity.Data.YAML.YamlValue)">
+<summary>
+ Serialize a YAML value to block-style YAML text.
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.Yaml.parseOrFail(System.String)">
+<summary>
+ Parse a YAML string, throwing an exception on failure.
+</summary>
+</member>
+<member name="M:Fidelity.Data.YAML.Yaml.parse(System.String)">
+<summary>
+ Parse a YAML string into a value.
+</summary>
+</member>
+<member name="T:Fidelity.Data.YAML.Yaml">
+<summary>
+ Main entry point for YAML parsing, serialization, and navigation.
+</summary>
+</member>
+</members>
+</doc>

@@ -1,0 +1,5 @@
+(set-logic QF_LIA)
+(declare-const view_comma_space Bool)
+(assert (= view_comma_space (and (= 2 2) (< 2 3))))
+(assert (not view_comma_space))
+(check-sat)

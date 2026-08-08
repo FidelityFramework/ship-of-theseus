@@ -1,0 +1,5 @@
+(set-logic QF_LIA)
+(declare-const storage_hello Bool)
+(assert (= storage_hello (= 6 (+ 5 1))))
+(assert (not storage_hello))
+(check-sat)

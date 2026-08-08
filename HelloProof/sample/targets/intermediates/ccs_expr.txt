@@ -1,0 +1,117 @@
+﻿=== Entry Point 0 ===
+Module Examples.HelloWorldFullCurried:
+  Let greet =
+    Lambda(prefix) ->
+      Lambda(name) [enclosing: greet] ->
+        App(Var(Console.writeln -> 1194), [App(Intrinsic
+  ({ Module = String
+     Operation = "concat2"
+     Category = StringOp
+     FullName = "String.concat2" }, [],
+   TFun
+     (TApp ({ Name = "string"
+              Module = []
+              ParamKinds = []
+              Layout = Opaque
+              NTUKind = Some NTUstring
+              FieldCount = 0
+              CaseCount = 0
+              Qualifiers = None
+              FieldPinAttributes = map [] }, []),
+      TFun
+        (TApp ({ Name = "string"
+                 Module = []
+                 ParamKinds = []
+                 Layout = Opaque
+                 NTUKind = Some NTUstring
+                 FieldCount = 0
+                 CaseCount = 0
+                 Qualifiers = None
+                 FieldPinAttributes = map [] }, []),
+         TApp ({ Name = "string"
+                 Module = []
+                 ParamKinds = []
+                 Layout = Opaque
+                 NTUKind = Some NTUstring
+                 FieldCount = 0
+                 CaseCount = 0
+                 Qualifiers = None
+                 FieldPinAttributes = map [] }, [])))), [App(Intrinsic
+  ({ Module = String
+     Operation = "concat2"
+     Category = StringOp
+     FullName = "String.concat2" }, [],
+   TFun
+     (TApp ({ Name = "string"
+              Module = []
+              ParamKinds = []
+              Layout = Opaque
+              NTUKind = Some NTUstring
+              FieldCount = 0
+              CaseCount = 0
+              Qualifiers = None
+              FieldPinAttributes = map [] }, []),
+      TFun
+        (TApp ({ Name = "string"
+                 Module = []
+                 ParamKinds = []
+                 Layout = Opaque
+                 NTUKind = Some NTUstring
+                 FieldCount = 0
+                 CaseCount = 0
+                 Qualifiers = None
+                 FieldPinAttributes = map [] }, []),
+         TApp ({ Name = "string"
+                 Module = []
+                 ParamKinds = []
+                 Layout = Opaque
+                 NTUKind = Some NTUstring
+                 FieldCount = 0
+                 CaseCount = 0
+                 Qualifiers = None
+                 FieldPinAttributes = map [] }, [])))), [App(Intrinsic
+  ({ Module = String
+     Operation = "concat2"
+     Category = StringOp
+     FullName = "String.concat2" }, [],
+   TFun
+     (TApp ({ Name = "string"
+              Module = []
+              ParamKinds = []
+              Layout = Opaque
+              NTUKind = Some NTUstring
+              FieldCount = 0
+              CaseCount = 0
+              Qualifiers = None
+              FieldPinAttributes = map [] }, []),
+      TFun
+        (TApp ({ Name = "string"
+                 Module = []
+                 ParamKinds = []
+                 Layout = Opaque
+                 NTUKind = Some NTUstring
+                 FieldCount = 0
+                 CaseCount = 0
+                 Qualifiers = None
+                 FieldPinAttributes = map [] }, []),
+         TApp ({ Name = "string"
+                 Module = []
+                 ParamKinds = []
+                 Layout = Opaque
+                 NTUKind = Some NTUstring
+                 FieldCount = 0
+                 CaseCount = 0
+                 Qualifiers = None
+                 FieldPinAttributes = map [] }, [])))), [Var(prefix -> 1492), Literal(String ", ")]), Var(name -> 1493)]), Literal(String "!")])])
+  Let helloGreeter =
+    App(Var(greet -> 1514), [Literal(String "Hello")])
+  Let main =
+    Lambda(argv) ->
+      Seq:
+        App(Var(Console.write -> 1177), [Literal(String "Enter your name: ")])
+        Seq:
+          Let name =
+            App(Var(Console.readln -> 1164), [Literal(Unit)])
+          Seq:
+            App(Var(helloGreeter -> 1518), [Var(name -> 1526)])
+            Literal(Int (0L, NTUint (Resolved Register)))

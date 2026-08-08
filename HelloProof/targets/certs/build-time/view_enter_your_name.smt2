@@ -1,0 +1,5 @@
+(set-logic QF_LIA)
+(declare-const view_enter_your_name Bool)
+(assert (= view_enter_your_name (and (= 17 17) (< 17 18))))
+(assert (not view_enter_your_name))
+(check-sat)

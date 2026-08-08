@@ -1,0 +1,5 @@
+(set-logic QF_LIA)
+(declare-const view_hello Bool)
+(assert (= view_hello (and (= 5 5) (< 5 6))))
+(assert (not view_hello))
+(check-sat)

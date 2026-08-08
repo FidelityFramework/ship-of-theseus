@@ -1,0 +1,5 @@
+(set-logic QF_LIA)
+(declare-const view_bang Bool)
+(assert (= view_bang (and (= 1 1) (< 1 2))))
+(assert (not view_bang))
+(check-sat)

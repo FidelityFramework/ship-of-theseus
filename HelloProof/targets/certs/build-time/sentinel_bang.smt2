@@ -1,0 +1,5 @@
+(set-logic QF_BV)
+(declare-const sentinel_bang Bool)
+(assert (= sentinel_bang (= #x00 #x00)))
+(assert (not sentinel_bang))
+(check-sat)

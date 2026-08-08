@@ -1,0 +1,18 @@
+{
+  "kind": "Saturation",
+  "recipeCount": 1,
+  "totalNewNodes": 1,
+  "recipes": [
+  {
+    "originalNodeId": 40,
+    "replacementRootId": 1537,
+    "newNodeIds": [1537],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Lambda"
+  }
+  ],
+  "newNodes": [
+    {"id": 1537, "kind": "Lambda\n  ([(\"h\",\n     TVar\n       { Id = 9\n       ..."}
+  ]
+}

@@ -1,0 +1,8 @@
+(set-logic QF_LIA)
+(declare-const read_copy_bound Bool)
+(declare-const r Int)
+(assert (>= r 1))
+(assert (<= r 1024))
+(assert (= read_copy_bound (<= (- r 1) 1023)))
+(assert (not read_copy_bound))
+(check-sat)

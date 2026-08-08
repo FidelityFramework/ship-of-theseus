@@ -1,0 +1,5 @@
+(set-logic QF_BV)
+(declare-const sentinel_comma_space Bool)
+(assert (= sentinel_comma_space (= #x00 #x00)))
+(assert (not sentinel_comma_space))
+(check-sat)

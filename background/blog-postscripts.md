@@ -1,4 +1,4 @@
-# Blog postscripts — drafts
+# Blog postscripts: drafts
 
 Two edits worth making **before** 15 August, because both posts will be read by anyone
 who follows up on the talk, and both currently carry something that would undercut you.
@@ -8,12 +8,12 @@ to your voice, and paste. Say the word and I'll apply them.
 
 ---
 
-## 1. `musing-on-mojo.md` — the vindicated-prediction postscript
+## 1. `musing-on-mojo.md`: the vindicated-prediction postscript
 
 ### Why this edit, and not a fact-refresh
 
 The post is dated 2023-07-04. Its value is **not** that it described Mojo accurately in
-2023 — it is that it made a falsifiable prediction and the prediction came true. Chasing
+2023: it is that it made a falsifiable prediction and the prediction came true. Chasing
 facts (open source, GPU support, ownership) turns a prescient essay into a stale news
 digest. A dated postscript turns it into a track record.
 
@@ -21,8 +21,8 @@ digest. A dated postscript turns it into a track record.
 
 1. **Add the postscript below**, at the end, before `## See also`.
 2. **Cut the closed-source sentence** in *The Path Forward*: *"That the Mojo compiler
-   remains closed source likely reflects the scope of the undertaking…"* — expiring, and
-   load-bearing for nothing.
+   remains closed source likely reflects the scope of the undertaking…"* (expiring, and
+   load-bearing for nothing).
 3. **Soften the "complementary explorations rather than competitors" close.** As written
    it contradicts anything competitive you say on stage, and someone will find it. Keep
    the graciousness toward Lattner's work; move the disagreement onto the design axis
@@ -33,11 +33,11 @@ digest. A dated postscript turns it into a track record.
    > smoothing over, and I take it up in the postscript below.*
 
 Also consider retiring **"statically-typed functional foundation"** from the MLIR section.
-Given where Clef has landed — multi-paradigm and concurrency-centred — lead with the
+Given where Clef has landed (multi-paradigm and concurrency-centred), lead with the
 dialect point instead: you share the framework, not the dialects, and the dialects are
 where the semantics live.
 
-### Draft postscript — Mojo
+### Draft postscript: Mojo
 
 ```markdown
 ---
@@ -136,15 +136,15 @@ to be true of the IR for the answer to be no.
 
 ---
 
-## 2. `fearless-concurrency-gets-real.md` — the Polonius postscript
+## 2. `fearless-concurrency-gets-real.md`: the Polonius postscript
 
 ### Why this edit
 
-The post is dated 2026-06-18. **Polonius Alpha was enabled on nightly on 4 August 2026** —
+The post is dated 2026-06-18. **Polonius Alpha was enabled on nightly on 4 August 2026**:
 seven weeks later, and eleven days before the talk. Two reasons to add a note:
 
 - **The gift.** Polonius is a *liveness*-based reformulation of borrow checking. That is
-  **dataflow** liveness — liveness of origins — and has nothing to do with progress,
+  **dataflow** liveness (liveness of origins) and has nothing to do with progress,
   starvation freedom or deadlock freedom. Rust's next-generation borrow checker adopts the
   exact word your post says Rust declined, while addressing none of the properties
   "fearless concurrency" implies. That is a fair, sharp observation and it writes itself.
@@ -153,9 +153,9 @@ seven weeks later, and eleven days before the talk. Two reasons to add a note:
 
 Be genuinely fair here. Polonius is a real improvement and the people who built it are
 solving a hard problem well. The post's credibility comes from its evenhandedness about
-Rust — do not spend that.
+Rust. Do not spend that.
 
-### Draft postscript — Rust
+### Draft postscript: Rust
 
 ```markdown
 ---
@@ -201,7 +201,7 @@ structure is visible enough to prove is larger than Rust chose to claim.
 
 - `rust-revisited.md` (2021-12-28) is nearly five years old and superseded by the post
   above in every respect that matters. Mark it historical or fold the useful parts forward.
-- `pondering-python.md` (2022-09-25) needs the reframe from `candid-notes.md` §4 — promote
+- `pondering-python.md` (2022-09-25) needs the reframe from `candid-notes.md` §4: promote
   "Python is a coordination layer over someone else's C++" over the narrower ONNX
   metadata-loss argument.
 - Check `cold-half-of-concurrency.md`'s `draft: true` status before the talk, since Act II's

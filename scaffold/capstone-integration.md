@@ -1,0 +1,62 @@
+# Capstone Integration
+
+The plan for absorbing HelloProof into the talk, consolidated from a four-way review (running order, narrative arc, claims ledger, demo operations). Every item cites its file. Items marked APPLY are mechanical and I can land them on your word. Items marked YOUR HAND are spoken words or governance calls.
+
+## The Decision
+
+HelloProof goes in the Close, and the paradox resolution lands on it. Act III's own rule forbids a third demo there ("Two demos, one claim", 03-act-iii-the-voyage.md:5), and the capstone answers the Close's question, "So is it the same ship?", with the identity exhibit: the same obligations, under the same names, discharged at design time and again from MLIR, anchors byte-identical. The thesis has three verbs (place, prove, lower; 01-act-i:74-79) and only two are demonstrated on stage today. The capstone completes the third. It plays as an embedded capture, adds no input switch, and the sample being last year's enter-your-name program makes it the bookend beat the close was missing.
+
+## The New Running Order
+
+| slot | content |
+| --- | --- |
+| 0:00 to 0:03 | Cold open, board breathing (unchanged) |
+| 0:03 to 0:06 | Title (unchanged) |
+| 0:06 to 0:15 | Act I, 9 min: lineage diagram pre-cut (cut-list #1), thesis lands ~0:10 |
+| 0:15 to 0:31 | Act II, 16 min: plank 4 compressed, ends on the promissory note toward the capstone |
+| 0:31 to 0:41 | Act III demo 1: HelloWayland, unchanged |
+| 0:41 to 0:44 | Act III demo 2: HelloArty, the three-slide spine |
+| 0:44 to 0:45 | Close: the whole ship, struck through (never-cut) |
+| 0:45 to 0:46 | The wrong-question turn, now ending on the pivot into the demo |
+| 0:46 to 0:47 | Capstone setup: last year's 25 lines full-screen, zero annotations, "Same sailor, new ship" |
+| 0:47 to 0:49 | The capture plays, narrated over the six stages |
+| 0:49 to 0:50:30 | Freeze on the summary frame; the resolution lands here |
+| 0:50:30 to 0:51:30 | Thesis slide upgraded: place, prove, lower, all three demonstrated |
+| 0:51:30 to 0:52:30 | ThreeBody, compressed (bridge cut) |
+| 0:52:30 to 0:54 | Softening claim + invitation (protected 90s) |
+| 0:54 to 0:55 | Final line + contact |
+| 0:55 to 1:00 | Overrun absorber (unchanged) |
+
+Funding: 1:00 from Act I (cut-list #1, and the unbuilt lineage-diagram asset at slide-materials.md:19-22 is struck from the build list), 2:00 from plank 4's connective tissue (the 2025-to-2026 fragment table dwell compresses to the correction beat plus one sentence), 1:00 from cutting "What is next" (cut-list #5; its wait-for line survives inside capstone narration). Close-internal: round cone and the negative-cost table move to appendix slides, the bridge slide and the Triton one-liner leave the spoken order (Triton relocates to plank 3). Round cone stays in-deck as the demo-failure absorber per timing:89-92. APPLY: 00-running-order.md budget table and switch points, 03-act-iii header re-time, timing-and-contingency.md checkpoint card (which is stale today: 04-close.md:3 says 5 min while timing:8-13 already granted 8).
+
+## Narrative Changes
+
+- Act I plant (01-act-i:42-49): the current promise says "it's the wrong question", which the new close makes false. Replacement preserves surprise: "You'd expect me to pick one of those. I'm not going to, and at the end, I'm not going to be the one who answers. Hold that." YOUR HAND (spoken).
+- Act I bookend plant (01-act-i:63-67): one spoken line at the F*/Z3 bullet: "Two things from that talk to hold on to: a little demo that asked for your name, and proof obligations discharged by a solver. Both are coming back at the very end, and neither looks the way it did." YOUR HAND (spoken).
+- Plank 4 seed (02-act-ii:283-288): replace the illustrative `#tier2.acyclic_wait` block with the real `storage_hello` scope from 09_obligations.mlir:96-111, including the born-at comment and the declare_fun anchor line. The current block depicts the designed tier with unsettled names; the replacement is real output from this build. APPLY.
+- Plank 4 forward reference (02-act-ii:308-319): mirror the plank-2 promise pattern: "That block on screen is real output from this build. At the end I'll run the whole gauntlet: the same obligation discharged at design time and again at build time, certified, and re-proved against the linked binary, in about seven seconds." YOUR HAND (spoken).
+- Plank 4 accuracy fix (02-act-ii:303): the 2026 column says obligations ride "as MLIR attributes"; the real artifact carries them as smt-dialect IR in a dedicated module. Change to "as smt-dialect IR emitted by the same middle-end". APPLY.
+- Close final line (04-close:298-302, never-cut, YOUR HAND). Two drafted variants to pick from or rewrite:
+  1. "I replaced every plank in this ship over one year. It is still the same ship, and this year that is not a metaphor I am asking you to accept. It is a property the compiler carries and a proof checker confirms, all the way down to the binary."
+  2. "I replaced every plank in this ship over one year. I know she is the same ship because she keeps a log: the same little program that asked your name last year sailed across, and every commitment it carries is machine-checked against the wood she is actually made of."
+- ThreeBody inheritance (04-close:117-123): add one row to "Where she is sailing": open item "the obligation ledger, past Tier 2", tested on "wait-for and deadlock obligations over the three-body actor system". The capstone then reads as the first entries in a ledger the voyage grows. APPLY.
+- Compendium spine (README.md:49-51): "decline to answer it" becomes answer-then-dissolve: identity is the ledger of machine-checked commitments that survives plank replacement, demonstrated; once identity is checked rather than argued, the interesting question is still where she is going. APPLY.
+
+## Claims and Honesty
+
+- claims-ledger.md Green: four new rows (annotation-free compiler-generated obligations with source positions; dual dispatch with byte-identical anchors; Alethe certificate per obligation plus independent Rocq reproof of the ELF map; seven seconds end to end). APPLY.
+- claims-ledger.md Amber rewrites: deadlock freedom now points at the running exhibit while keeping the wait-for hedge verbatim; units-of-measure explicitly splits "obligations survive lowering (demonstrated)" from "units ride that channel (designed, not running)". APPLY.
+- claims-ledger.md Red additions: "the binary is verified / proved memory-safe" (scope is storage, layout, input bounds; proof-trace ch.5 bounds it), "Rocq checks cvc5's certificates" (SMTCoq import unbuilt), "this proves the compiler correct" (sequenced after self-hosting), any unhedged "first". APPLY.
+- candid-notes.md section 13: "there is no proof infrastructure standing yet" is now false. Replace with current status at hello-world scale. Section 1 buckets: obligation generation, dual dispatch, certificates, and Rocq reproof move to Running; SMTCoq import, the dimensional tier, the in-editor surface, and compiler correctness sit in Designed. APPLY.
+- the-yabuts.md: new capstone section with prepared answers: "is that all it proves" (Deliberate Scope, channel versus theorem), "most are ground facts" (concede the structure, point at the two symbolic obligations, identity is the value), "grading its own homework" (Rocq works from ELF bytes, certificates are third-party checkable, compiler proof comes after self-hosting). APPLY.
+- Narration vocabulary for the segment: sanctioned is "obligations discharged", "certificates emitted", "independently reproved against the binary's memory map", "I don't know of another". Banned on stage: "verified binary", "proved memory-safe", "Rocq checks the certificates", "proves the compiler correct", bare "first".
+
+## Demo Operations
+
+- Runbook Part 7 (drafted in full by the ops review, ready to append to demo-runbook.md after line 158): record `./run.sh` at presentation resolution on the presenting machine (~40-60s natural speed including the typed name), embed in-deck in position, screenshot as fallback asset #5, four stills as asset #6 (interaction, design-time table with PRESERVED, build-time table, ROCQ CHECKED with legend), pins verification from PINS.md, freeze-updates warning, six-item pre-travel checklist including "certs count = 31" and "cold-boot run green". APPLY.
+- slide-materials.md:37: the obligations-in-band row points at a file that does not exist in this repo; replace with the real 09_obligations.mlir citation, status [have]. Add five capstone asset rows to the Close table ([make]: video, four stills). APPLY.
+- qa-preparation.md: rewrite the "how much actually runs" answer to lead with "thirty-one obligations, end to end, in about seven seconds, and you watched it", keeping the wait-for honesty clause verbatim. Add entries for unsat-is-good (crib sheet), who-checks-the-checker (trusted base ch.6), and the hoped-for question "what happens when a proof fails?" (sat arrives with a counterexample; the demo is falsifiable by a one-character edit). APPLY.
+
+## Sequencing
+
+The prose sweep and gate over these same files are in flight. APPLY items land after the gate settles, in one pass, for your review as a single diff. The capture (runbook Part 7) happens after the deck absorbs the slide changes, so the recorded terminal matches what the slides promise.

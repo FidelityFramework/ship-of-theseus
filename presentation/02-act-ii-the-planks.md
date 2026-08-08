@@ -203,11 +203,11 @@ Two places that pays:
 
 - **design time**: the analysis that flags a deep combinational chain arrives while you
   type, not after synthesis
-- **the build cycle** — when a change reaches the lower strata of the middle and back
+- **the build cycle**: when a change reaches the lower strata of the middle and back
   ends, you re-derive what moved
 
 > **Speaker note.** Flag the word, because you use it in two senses and someone will
-> notice: *"Not `Incremental<'T>` — that's the language's cold half, at runtime. This is
+> notice: *"Not `Incremental<'T>`: that's the language's cold half, at runtime. This is
 > incrementality in the **compilation scope** sense. Same instinct at a different level:
 > only recompute what changed."*
 >
@@ -218,7 +218,7 @@ Two places that pays:
 
 ### Slide: And a debt paid back the other way
 
-The long-standing critique of F# was **slow type resolution** — a maturity gap in how the
+The long-standing critique of F# was **slow type resolution**, a maturity gap in how the
 AST got built. That has recently been remedied in F#, and is going through its own vetting
 cycle now.
 
@@ -237,36 +237,36 @@ Two things get faster together:
 > Status: their work is in vetting; the adoption is planned. Say both.
 
 > **Speaker note.** *"I said 'and beyond' last year and waved at Tenstorrent and CGRAs.
-> This is what 'and beyond' actually required — not a new backend, a new middle."*
+> This is what 'and beyond' actually required: not a new backend, a new middle."*
 >
-> **Forward-reference Act III explicitly** — it makes this slide concrete instead of
+> **Forward-reference Act III explicitly.** It makes this slide concrete instead of
 > architectural: *"I'll show you in twenty minutes why this has to be a graph. The FPGA
 > demo produced a timing violation, and the offending path runs through three functions.
 > A compiler that reasons one function at a time can't even see it."* Then the payoff
 > slide in Act III lands as a promise kept.
 
-### Plank 3 — Composer
+### Plank 3: Composer
 
 `CCS → PSG → Alex → MLIR → LLVM / ROCDL / CIRCT`. Three backends, one middle.
 
 **And I did not write two of them.**
 
 CIRCT is the hardware backend. MLIR-AIE is how AI-engine targets come into view. Neither
-is mine — both are attached.
+is mine: both are attached.
 
 > **Speaker note.** Say this out loud, because the room is quietly wondering how one
 > person built a compiler that reaches a CPU, a GPU *and* an FPGA:
 >
 > *"I want to be clear about what I actually built, because otherwise this sounds like
-> more than it is. I built a middle end. The hardware backend is CIRCT — I didn't write a
+> more than it is. I built a middle end. The hardware backend is CIRCT: I didn't write a
 > hardware compiler, I attached one. That's not a shortcut, it's the whole reason a small
 > team can stand here with three substrates."*
 >
 > This is the most credibility-positive thing you can say in Act II. Claiming less makes
-> the rest believable. It also sets up the strongest version of the MLIR compliment —
+> the rest believable. It also sets up the strongest version of the MLIR compliment:
 > modularity is not an aesthetic property, it is **leverage**.
 
-### Plank 4 — what I kept from F\*, and what I was wrong about
+### Plank 4: what I kept from F\*, and what I was wrong about
 
 **Last year I told you this needed dependent types.** I presupposed the annotation
 overhead that comes with them. That turned out to be wrong, and being wrong about it is
@@ -289,7 +289,7 @@ module @order_system attributes { verif.obligation = #tier2.acyclic_wait } {
 The diagnostic and the proof become the same object.
 
 **The connective tissue from last year.** If you saw the Firefly talk, the proof story was
-F\*, dependent types, and Z3 running twice — once in the F\* LSP, once against SMT asserts
+F\*, dependent types, and Z3 running twice: once in the F\* LSP, once against SMT asserts
 in MLIR. Where did that go?
 
 It did not disappear. It got **cheaper**, by narrowing to fragments that are cheap to
@@ -299,7 +299,7 @@ decide:
 | --- | --- |
 | dependent types | **range as a refinement**, inferred |
 | a separate language to write obligations in | obligations carried **in-band**, as MLIR attributes |
-| verification as a phase | verification as a **fragment choice** — intervals, bounds, rank functions |
+| verification as a phase | verification as a **fragment choice**: intervals, bounds, rank functions |
 
 That is what makes it plausible to run **at design time** rather than in a batch pass at
 the end. An obligation you deliberately kept inside a cheap fragment settles fast enough
@@ -308,11 +308,11 @@ to sit in the editor next to a type error.
 > **Speaker note.** This is the strongest "progress report" beat in the talk, because it
 > is a correction rather than an achievement. Deliver it that way: *"If you were here last
 > year, I stood on this stage and said you'd need dependent types for this. You don't.
-> You need the widths and the inference — you don't need the annotation tax."*
+> You need the widths and the inference. You don't need the annotation tax."*
 >
-> On resolution cost, keep it as **design framing** and do not drill in — see
-> `background/candid-notes.md`. One sentence is enough: *"The discipline is to choose
-> obligations that live in fragments cheap enough to settle while you type — and largely
+> On resolution cost, keep it as **design framing** and do not drill in (see
+> `background/candid-notes.md`). One sentence is enough: *"The discipline is to choose
+> obligations that live in fragments cheap enough to settle while you type, and largely
 > without annotation."* Then move on.
 >
 > One clause of honesty attached, every time: *"the interval and bound tier discharges
@@ -329,7 +329,7 @@ from the other side of a call.
 **That is all gone**, and its absence is why the planks above the waterline could change
 shape at all. You cannot remove `null` from a language that must accept it from C#.
 
-> **Speaker note.** Say the generous version: *"Those compromises are why F# succeeded —
+> **Speaker note.** Say the generous version: *"Those compromises are why F# succeeded:
 > they bought twenty years of ecosystem. I just don't have to pay for them, because I'm
 > not going anywhere near that ecosystem's object model."*
 
@@ -340,13 +340,13 @@ shape at all. You cannot remove `null` from a language that must accept it from 
 Four things doing the work nobody sees:
 
 **The PSG, and hyperedges.** Not a tree and not a plain graph. A relation can join more
-than two things at once — a value's lifetime, its sharing, its wait-for relationships are
+than two things at once: a value's lifetime, its sharing, its wait-for relationships are
 *multi-way* facts, so they are represented as multi-way edges rather than decomposed into
 pairs that lose the joint constraint.
 
 > **Say the boundary out loud here.** The **PSG exists** and is what produced both demos.
-> The **joint constraint resolution** over the hypergraph — solving those multi-way edges
-> together rather than one at a time — **is still in design.** That is the honest line
+> The **joint constraint resolution** over the hypergraph (solving those multi-way edges
+> together rather than one at a time) **is still in design.** That is the honest line
 > between what you are showing and what you are building.
 
 **Nanopass infrastructure.** Many small passes, each with a precisely specified input and
@@ -354,7 +354,7 @@ output language, instead of a few large translations. Each pass is small enough 
 what it preserves.
 
 **Witness-oriented, Huet-style lowering.** Lowering proceeds by local rewrites, and each
-rewrite carries its **witness** — the evidence that it preserved what it claimed to.
+rewrite carries its **witness**, the evidence that it preserved what it claimed to.
 Small passes and carried witnesses are the same design decision viewed from two sides:
 a pass small enough to witness is a pass you can prove.
 
@@ -362,7 +362,7 @@ a pass small enough to witness is a pass you can prove.
 beside the compiler, but obligations generated where the semantics are known and
 discharged where the structure is still visible.
 
-> **Speaker note.** Do not teach Huet, nanopass or hypergraphs here — you do not have the
+> **Speaker note.** Do not teach Huet, nanopass or hypergraphs here: you do not have the
 > minutes and this room does not need them. Land one sentence: *"The compiler is a long
 > series of small, witnessed rewrites rather than a few big translations. That is the
 > only reason a proof can survive the trip."*
@@ -373,19 +373,19 @@ discharged where the structure is still visible.
 
 ### Slide: The dialects are the semantics
 
-MLIR is not a monolith you build *on*. It is a **dialect framework** — and which dialects
+MLIR is not a monolith you build *on*. It is a **dialect framework**, and which dialects
 you have is not decoration, it is the substance.
 
 | dialect | built by, and for | what I do with it |
 | --- | --- | --- |
-| **DCont** | Kang et al., **Carnegie Mellon** — WebAssembly stack switching | the sequential strand, on every target |
-| **Inet** | **Martín Coll**, Univ. of Buenos Aires — Lafont's interaction combinators as rewrite rules | the pure parallel strand, everywhere |
-| **SMT** | **CIRCT** — hardware equivalence checking | an application language's obligations, any target |
+| **DCont** | Kang et al., **Carnegie Mellon**: WebAssembly stack switching | the sequential strand, on every target |
+| **Inet** | **Martín Coll**, Univ. of Buenos Aires: Lafont's interaction combinators as rewrite rules | the pure parallel strand, everywhere |
+| **SMT** | **CIRCT**: hardware equivalence checking | an application language's obligations, any target |
 
 **I wrote none of these.** Every one was built by someone else, for a narrower purpose
 than I am putting it to.
 
-What *is* mine is the **duality** — that Clef's computation expressions decompose into a
+What *is* mine is the **duality**: that Clef's computation expressions decompose into a
 DCont path for sequential effects and an Inet path for the pure parallel fraction. That
 decomposition is grounded algebraically: continuations form a **monad**, so the compiler
 may fuse and eliminate frames; interaction nets form a **symmetric monoidal category**, so
@@ -393,7 +393,7 @@ it may regroup and reorder freely.
 
 That is the actual pattern, and it is the same one as CIRCT and MLIR-AIE: *someone builds
 a dialect for a specific purpose; I use it generally.* The braid is not a library sitting
-on a shared IR — it is a property of the lowering, assembled out of other people's
+on a shared IR: it is a property of the lowering, assembled out of other people's
 well-made parts.
 
 And it works **because** those authors were disciplined about shared edges. A dialect
@@ -404,11 +404,11 @@ built to interlock can be used somewhere its author never needed it to go:
 > that travel are the only kind that survive placement.**
 
 > **Speaker note.** This is the slide that makes plank 4 and Act III the same argument.
-> Optional and cuttable if you are behind — but if you have the ninety seconds, it is the
+> Optional and cuttable if you are behind, but if you have the ninety seconds, it is the
 > most technically substantive minute in the talk.
 >
 > Credit, and mean it: *"Lattner built MLIR so its reach would be materially beyond his
-> own grasp. That's credible engineering — and it's why there's room in it for dialects he
+> own grasp. That's credible engineering, and it's why there's room in it for dialects he
 > never anticipated."* The praise and the claim are the same sentence, which is why this
 > lands as generous rather than competitive.
 >
@@ -416,7 +416,7 @@ built to interlock can be used somewhere its author never needed it to go:
 > upgrade it.
 >
 > If "not upstream" draws a question, answer it as a **compliment to the stewardship**,
-> not as a defence: *"The LLVM Foundation is deliberately conservative about what lands —
+> not as a defence: *"The LLVM Foundation is deliberately conservative about what lands:
 > contributions have to cohere with where the project is going. That's a big part of why
 > MLIR is worth attaching to at all. Mine encode a concurrency model that isn't settled
 > enough to defend in an RFC yet."*
@@ -427,11 +427,11 @@ built to interlock can be used somewhere its author never needed it to go:
 
 ---
 
-## The masthead — concurrency
+## The masthead: concurrency
 
 ### Slide: The biggest replacement is the one nobody sees
 
-The masthead is what a ship declares itself to be. Clef's is **concurrency** — and this
+The masthead is what a ship declares itself to be. Clef's is **concurrency**, and this
 is where the most was torn out and rebuilt.
 
 Five things were centralized underneath:
@@ -440,12 +440,12 @@ Five things were centralized underneath:
 | --- | --- |
 | **thunk** | suspended computation as a first-class citizen |
 | **lazy** | evaluation that has not happened yet is the normal case |
-| **flat closures** | closures without environment chains — cheap to lower, cheap to move |
+| **flat closures** | closures without environment chains: cheap to lower, cheap to move |
 | **`Incremental<'T>`** | a dependence graph discovered from execution |
 | **cold by default** | nothing computes until something downstream demands it |
 
 > **Speaker note.** The flat-closure point has a concrete anchor worth using: *"There is
-> an MLIR plugin in this build called `flat-closure-lowering`. That is not a metaphor —
+> an MLIR plugin in this build called `flat-closure-lowering`. That is not a metaphor:
 > flat closure conversion is a pass in the pipeline that produced the demo you're about
 > to see."*
 
@@ -455,16 +455,16 @@ Five things were centralized underneath:
 
 Concurrency has two temperatures, and most languages only give the first one a model.
 
-- **Hot** — push. `Observable`. Events arrive whether or not anyone is ready; the
+- **Hot**: push. `Observable`. Events arrive whether or not anyone is ready; the
   producer sets the pace.
-- **Cold** — pull. `Incremental<'T>`. Nothing computes until something downstream
+- **Cold**: pull. `Incremental<'T>`. Nothing computes until something downstream
   demands a value.
 
 The first incremental system most people ever touched was a **spreadsheet**. Change one
 cell, dependents recompute in dependency order, nothing else recalculates. Nobody wrote
 a callback. No cell computed twice.
 
-> **Speaker note.** The spreadsheet is the best on-ramp in the whole talk — everyone in
+> **Speaker note.** The spreadsheet is the best on-ramp in the whole talk: everyone in
 > the room has used one, and it makes "cold" concrete in five seconds. Use it before any
 > vocabulary.
 
@@ -474,13 +474,13 @@ a callback. No cell computed twice.
 
 This is ML-family history, and the room should hear that it is not invented here:
 
-- **Acar, Blelloch & Harper, POPL 2002** — adaptive functional programming, in Standard
+- **Acar, Blelloch & Harper, POPL 2002**: adaptive functional programming, in Standard
   ML. Run once, record a dynamic dependence graph, propagate changes through just the
   affected region.
-- **Jane Street's Incremental**, in OCaml — hardened into industrial machinery. It
+- **Jane Street's Incremental**, in OCaml: hardened into industrial machinery. It
   settled the vocabulary everyone uses: **observe, stabilize, cutoff.**
-- **FSharp.Data.Adaptive** — the line continuing into the world we come from.
-- **Clef's `Incremental<'T>`** — the same inheritance, made *intrinsic* rather than
+- **FSharp.Data.Adaptive**: the line continuing into the world we come from.
+- **Clef's `Incremental<'T>`**: the same inheritance, made *intrinsic* rather than
   supplied by a package.
 
 > **Speaker note.** Naming this lineage is not modesty, it is credibility. The people
@@ -489,7 +489,7 @@ This is ML-family history, and the room should hear that it is not invented here
 
 ---
 
-### Slide: The projection — actors already draw this graph
+### Slide: The projection, or actors already draw this graph
 
 The observation the whole masthead rests on:
 
@@ -506,7 +506,7 @@ The observation the whole masthead rests on:
 The incremental graph is a **projection** of the actor system onto the demand-and-validity
 axis.
 
-> **Speaker note.** Be careful and precise here — it is a projection, not an identity.
+> **Speaker note.** Be careful and precise here: it is a projection, not an identity.
 > The effectful residue is exactly what incremental computation cannot express, *and it
 > is the reason the thing is an actor system rather than a spreadsheet.* Say that, or a
 > sharp listener will say it for you.
@@ -517,11 +517,11 @@ axis.
 
 Because unconditional delivery is the mailbox model, by design:
 
-- **Demand** — nothing in a mailbox records whether anyone observes an actor's output.
+- **Demand**: nothing in a mailbox records whether anyone observes an actor's output.
   Under the projection, an effect-free actor nobody demands is *never dispatched at all*.
-- **Cutoff** — actors forward regardless of whether derived state changed. A cutoff wakes
+- **Cutoff**: actors forward regardless of whether derived state changed. A cutoff wakes
   no dependents when recomputation produces an unchanged value: **backpressure by equality.**
-- **Order** — a stabilization pass dispatches the dirty, demanded fragment in dependency
+- **Order**: a stabilization pass dispatches the dirty, demanded fragment in dependency
   order, so a diamond computes once per wave. Mailbox order can compute it twice.
 
 > **Speaker note.** "Backpressure by equality" is the phrase that lands. Let it breathe.
@@ -532,16 +532,16 @@ Because unconditional delivery is the mailbox model, by design:
 
 The single best image in the talk. Draw it.
 
-- **Above the water — the handle.** The same one F# gives you. `MailboxProcessor`'s
+- **Above the water: the handle.** The same one F# gives you. `MailboxProcessor`'s
   shape, spawn/post/reply, computation expressions. Your muscle memory transfers intact.
-- **Below the water — the blade.** Nothing like F#'s. The compiler *parts the braid*:
+- **Below the water: the blade.** Nothing like F#'s. The compiler *parts the braid*:
   sequential effects to delimited continuations, the pure parallel fraction to
   interaction nets, then weaves them back.
 
 **The crossings are the compiler's burden, not the developer's.**
 
 > **Speaker note.** This is the sentence that unifies Act II with Act III:
-> *"You grab the same handle. What it's connected to is completely different — and that
+> *"You grab the same handle. What it's connected to is completely different, and that
 > difference is what lets the same tiller steer a CPU, a GPU and an FPGA."*
 
 ---
@@ -560,6 +560,6 @@ Note the word doing the work in the first two rows. **Shape**, not substance.
 > **Speaker note.** The closing move of Act II, and it sets up the whole close:
 > *"Every plank got replaced. Above the water I replaced them with planks of the same
 > shape, so you'd still know how to sail her. Below the water nothing survived, and the
-> masthead was rebuilt entirely. Now — does she float?"*
+> masthead was rebuilt entirely. Now, does she float?"*
 
 Straight into Act III.

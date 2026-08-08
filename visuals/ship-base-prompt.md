@@ -65,7 +65,7 @@ masking them leaves gaps in the planking and the trick fails. Re-roll until they
 touch.
 
 The **rudder is the most important element and the one models most often fumble.** It has
-to read as a single assembly crossing the waterline — handle above, blade below. If the
+to read as a single assembly crossing the waterline: handle above, blade below. If the
 tiller and blade look like separate objects, or the blade is missing, re-roll or draw that
 piece yourself.
 
@@ -75,15 +75,15 @@ piece yourself.
 
 Run two or three and pick, rather than iterating on one.
 
-**A — Patent-drawing.** Append: *in the style of a 19th-century patent illustration, precise
+**A: Patent-drawing.** Append: *in the style of a 19th-century patent illustration, precise
 uniform hairline strokes, ruled and mechanical.*
 Cleanest and most legible on a projector. Recommended default.
 
-**B — Woodcut.** Append: *in the style of a woodcut or engraved frontispiece, slightly
+**B: Woodcut.** Append: *in the style of a woodcut or engraved frontispiece, slightly
 irregular hand-cut linework.*
 Warmer and more "Theseus." Costs some crispness at projection distance.
 
-**C — Naval architect's lines plan.** Append: *in the style of a naval architect's sheer
+**C: Naval architect's lines plan.** Append: *in the style of a naval architect's sheer
 plan, with light construction guidelines.*
 Most technical; the guidelines can read as clutter. Try it, but expect A to win.
 

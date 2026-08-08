@@ -490,7 +490,7 @@ let compilerCerts =
     |> Array.toList
     |> List.choose (fun scopeText ->
         // each scope's header comment is "; <id>: <statement>"
-        let idm = Regex.Match(scopeText, "; ([a-z0-9_]+) —")
+        let idm = Regex.Match(scopeText, "; ([a-z0-9_]+):")
         if not idm.Success then None else
         let id = idm.Groups[1].Value
         let f = Path.Combine(compilerCertDir, id + ".smt2")
@@ -721,6 +721,7 @@ let allHold =
     && Array.forall ((=) "unsat") compilerBuildVerdicts && compilerBuildVerdicts.Length = compilerObs.Length
     && anchorsPreserved
     && certResults |> List.forall (fun (_, s) -> s <> "FAILED")
+    && compilerCerts.Length = compilerObs.Length
     && compilerCerts |> List.forall (fun (_, s) -> s <> "FAILED")
     && not (rocqStatus.StartsWith "FAILED")
 exit (if allHold then 0 else 1)

@@ -2,12 +2,12 @@
 
 **The governing rule: nothing compiles on site.** Every binary and bitstream is built,
 verified and captured before you travel. This document exists because the toolchain has
-evaporated three times, and each reconstruction costs 20–40 minutes — which you do not
+evaporated three times, and each reconstruction costs 20–40 minutes, which you do not
 have at 09:34 on a Main Stage.
 
 ---
 
-## Part 1 — The toolchain pin (the biggest single risk)
+## Part 1: The toolchain pin (the biggest single risk)
 
 HelloWayland **cannot** be built by Composer HEAD, nor by the installed `composer`
 dotnet tool. It needs a specific historical combination, because the framework repos it
@@ -34,7 +34,7 @@ Lay them out as siblings, then `dotnet build` in `Composer/src` (dotnet 10 via m
 
 Both are verbatim backports of code that exists in clef main:
 
-1. `src/Compiler/NativeTypedTree/Expressions/Types.fs` — add to
+1. `src/Compiler/NativeTypedTree/Expressions/Types.fs`: add to
    `tryResolveBuiltinTypeConstructor`:
    ```fsharp
    | "array", [elem] -> Some (NativeType.TApp(NativeTypes.Types.arrayTyCon, [elem]))
@@ -42,7 +42,7 @@ Both are verbatim backports of code that exists in clef main:
    Without it, `int array` is not denotable in a signature and `Trace.fillTable` will
    not typecheck.
 
-2. `Project/FidprojLoader.fs` + `Project/ProjectChecker.fs` — fall back to the project's
+2. `Project/FidprojLoader.fs` + `Project/ProjectChecker.fs`: fall back to the project's
    own `[platform]` section when there is no platform dependency. Only needed for the
    standalone kernel fidproj; without it you get the misleading *"No platform context
    available from CCS"*.
@@ -65,7 +65,7 @@ The pinned build has no `BackEnd/GPU` leg, so:
 
 ---
 
-## Part 2 — Build sequence
+## Part 2: Build sequence
 
 ```bash
 S=<scratch>
@@ -96,7 +96,7 @@ catches the arity mismatch.** If the kernel errors with `FS0001: expected 'int',
 
 ---
 
-## Part 3 — Running the demo
+## Part 3: Running the demo
 
 ```bash
 cd ~/repos/HelloWayland
@@ -114,21 +114,21 @@ cd ~/repos/HelloWayland
 ### Window placement
 
 Both windows side by side, same size. Under Hyprland they tile; verify positions with
-`hyprctl -j clients`. Rehearse the exact placement — fumbling window management on stage
+`hyprctl -j clients`. Rehearse the exact placement: fumbling window management on stage
 is the most avoidable way to lose ninety seconds.
 
 ---
 
-## Part 4 — The FPGA
+## Part 4: The FPGA
 
 - Board: Digilent Arty A7-100T
 - Bitstream pre-loaded and **verified on the venue's power** before the room fills
-- Capture path: doc-cam or direct feed — decide once and rehearse the switch
+- Capture path: doc-cam or direct feed. Decide once and rehearse the switch
 - The cold open is the dry run. If it fails at 0:00, you have 34 minutes to fall back
 
 ---
 
-## Part 5 — Fallbacks (build these; do not improvise)
+## Part 5: Fallbacks (build these; do not improvise)
 
 | # | asset | covers |
 | --- | --- | --- |
@@ -138,21 +138,21 @@ is the most avoidable way to lose ninety seconds.
 | 4 | Screenshot of both `.fidproj` files side by side | if live file browsing is too small to read |
 
 Capture all four at presentation resolution, on the machine you will present from, and
-put them in the slide deck **in position** — not in a folder you would have to find.
+put them in the slide deck **in position**, not in a folder you would have to find.
 
 > A pre-rendered demo that nobody knows is pre-rendered beats a live demo that fails.
-> Rehearse the sentence you say if you switch to it: *"I've got this captured — let me
+> Rehearse the sentence you say if you switch to it: *"I've got this captured. Let me
 > show you what it looks like running."* Say it calmly and move on.
 
 ---
 
-## Part 6 — Pre-flight checklist (morning of)
+## Part 6: Pre-flight checklist (morning of)
 
 - [ ] Both binaries run from a **cold boot**, not a warm shell with env vars set
 - [ ] `.hsaco` timestamp is newer than the last `Trace.clef` edit
 - [ ] Arty bitstream loaded, board breathing on venue power
 - [ ] Capture feed switches cleanly, both directions, three times
 - [ ] Fallback assets present *in the deck*, in position
-- [ ] Laptop panel is the presentation display (not the 4K) — vsync
+- [ ] Laptop panel is the presentation display (not the 4K): vsync
 - [ ] Notifications, screensaver, idle-lock all disabled
 - [ ] Terminal font size legible from the back of the room

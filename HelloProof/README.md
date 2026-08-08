@@ -66,6 +66,6 @@ Three things are demonstrated in 'tier 2' here.
 
 - Memory-safety evidence arrives with zero developer annotations: the program above carries no assertion and no contract in the source code, and every obligation was generated **by the toolchain**. 
 - The framework holds together across design time and build time: the same obligations, under the same names, discharged at both stages of the lowering pipeline. 
-- And as a bonus, the Rocq check runs as a separate step directly against the binary 'ELF' using the generated `.v` file. While it's *not* directly part of the Fidelity Framework toolchain pers se, it is the hat-tip toward certification: evidence in a form that a third party can substantiate with independent tools.
+- And as a bonus, the Rocq check runs as a separate step directly against the binary 'ELF' using the generated `.v` file. While it's *not* directly part of the Fidelity Framework toolchain, it is the hat-tip toward certification: evidence in a form that a third party can substantiate with independent tools.
 
 In the developer's course of business, the output and tool ceremony wouldn't normally be this verbose. The demo is a bit over-instrumented by design. The output should be viewed as part of an intentional architecture that will make for a smooth, transparent process. The proof mechanism that runs during design-time should be relatively quiet and take its place in the LSP and related tooling and surface compiler diagnostics along with other Clef Compiler Services such as type checking and width inference.

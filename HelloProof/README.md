@@ -62,9 +62,9 @@ The sample is the "enter your name" program from last year's talk: currying, par
 
 The obligations are tailored to a specific scope here: string storage discipline, layout disjointness, input-buffer bounds, all in decidable QF_LIA and QF_BV fragments, all directly using compiler artifacts. This is the Tier 2 slice of the Fidelity Framework's "proofs for free" architecture, one facet of a larger design.
 
-Three things are demonstrated in 'tier 2' here. 
+Three things are demonstrated in 'tier 2' here.
 
-- Memory-safety evidence arrives with zero developer annotations: the program above carries no assertion and no contract in the source code, and every obligation was generated **by the toolchain**. 
+- Memory-safety evidence arrives with zero developer annotations: the program above carries no assertion and no contract in the source code, and every obligation was generated **by the toolchain**.
 - The framework holds together across design time and build time: the same obligations, under the same names, discharged at both stages of the lowering pipeline. 
 - And as a bonus, the Rocq check runs as a separate step directly against the binary 'ELF' using the generated `.v` file. While it's *not* directly part of the Fidelity Framework toolchain, it is a hat-tip toward supporting independent verification and certification: providing artifacts that a third party can substantiate with independent tools and process ceremonies.
 

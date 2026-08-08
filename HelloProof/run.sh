@@ -13,7 +13,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-echo "── compile (pinned snapshot: $(tools/composer/Composer --version 2>/dev/null | head -1 | cut -d' ' -f2)) ──"
+echo "── compile the program ($(tools/composer/Composer --version 2>/dev/null | head -1 | cut -d' ' -f2)) ──"
 # Full compiler output (including demoted info diagnostics from unreachable
 # platform code) goes to the log; the demo shows one line unless the compile fails.
 compile_log=sample/targets/compile.log

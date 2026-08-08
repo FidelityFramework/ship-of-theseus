@@ -2,10 +2,10 @@
 
 Write `"Hello"` in a program and the finished executable contains those five letters as five bytes. Almost nobody ever looks at them: the compiler put them there, and the compiler is assumed to have gotten it right. This chapter looks at them: one five-byte string, three checkable facts, and the discipline they add up to.
 
-[Line 15](../sample/HelloWorld.clef#L15) of the program partially applies the curried greeter:
+[Line 9](../sample/HelloWorld.clef#L9) of the program partially applies the curried greeter:
 
 ```fsharp
-let helloGreeter = greet "Hello"
+let helloGreeter = greet "Hello"              // Partial application
 ```
 
 The literal `"Hello"` at column 25 is five bytes of UTF-8. The compiler's ProofObligations nanopass observed it in the Program Semantic Graph (PSG) and recorded three obligations, each carrying that source position. Here they are in the ledger, [`../sample/targets/intermediates/06a_obligations.json`](../sample/targets/intermediates/06a_obligations.json):
@@ -42,7 +42,7 @@ Separately, each obligation is a small arithmetic fact. Together they form a sta
 2. that byte genuinely is 0x00 in the emitted artifact (`sentinel_hello`),
 3. the written view stops before it (`view_hello`).
 
-The conjunction says: this string is length-carried inside the language, C-compatible at the boundary, and never written beyond its logical length. The same three-part statement holds for every string in the program, each anchored to the position where you typed it: the interpolation fragments `", "` and `"!"` at 12:33 and 12:41, the prompt at 19:18, and (in the build-time set) the platform's own newline.
+The conjunction says: this string is length-carried inside the language, C-compatible at the boundary, and never written beyond its logical length. The same three-part statement holds for every string in the program, each anchored to the position where you typed it: the interpolation fragments `", "` and `"!"` at 7:33 and 7:41, the prompt at 13:18, and (in the build-time set) the platform's own newline.
 
 Three facts about five bytes is deliberately small. It shows the unit of the method: a fact about compiled output, stated precisely enough for a machine to check, settled in microseconds as a yes-or-no question over a handful of integers. The later chapters repeat and compose exactly that unit.
 

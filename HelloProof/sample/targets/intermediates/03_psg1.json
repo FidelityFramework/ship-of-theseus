@@ -2,7 +2,7 @@
   "summary": {
     "phase": 5,
     "phaseName": "Baker: Module Initialization",
-    "timestamp": "2026-08-08T18:41:50.3671477Z",
+    "timestamp": "2026-08-08T19:37:43.0147571Z",
     "nodeCount": 1537,
     "reachableCount": 72,
     "entryPointCount": 1,
@@ -13410,7 +13410,7 @@
       "isReachable": true,
       "children": [],
       "parent": 1513,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:5:0"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:5:4"
     },
     {
       "id": 1493,
@@ -13419,7 +13419,7 @@
       "isReachable": true,
       "children": [],
       "parent": 1512,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:11:4"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:6:4"
     },
     {
       "id": 1494,
@@ -13428,7 +13428,7 @@
       "isReachable": true,
       "children": [],
       "parent": 1511,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:8"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:8"
     },
     {
       "id": 1495,
@@ -13437,7 +13437,7 @@
       "isReachable": false,
       "children": [],
       "parent": 1507,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:24"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:24"
     },
     {
       "id": 1496,
@@ -13446,7 +13446,7 @@
       "isReachable": false,
       "children": [],
       "parent": 1503,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:24"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:24"
     },
     {
       "id": 1497,
@@ -13455,7 +13455,7 @@
       "isReachable": false,
       "children": [],
       "parent": 1499,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:24"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:24"
     },
     {
       "id": 1498,
@@ -13464,7 +13464,7 @@
       "isReachable": true,
       "children": [],
       "parent": 1502,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:27"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:27"
     },
     {
       "id": 1499,
@@ -13472,7 +13472,7 @@
       "type": "TFun\n  (TApp ({ Name = \"string\"\n           Module = []\n           ParamKinds = []\n           Layout = Opaque\n           NTUKind = Some NTUstring\n           FieldCount = 0\n           CaseCount = 0\n           Qualifiers = None\n           FieldPinAttributes = map [] }, []),\n   TApp ({ Name = \"string\"\n           Module = []\n           ParamKinds = []\n           Layout = Opaque\n           NTUKind = Some NTUstring\n           FieldCount = 0\n           CaseCount = 0\n           Qualifiers = None\n           FieldPinAttributes = map [] }, []))",
       "isReachable": false,
       "children": [1497,1498],
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:24"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:24"
     },
     {
       "id": 1500,
@@ -13481,7 +13481,7 @@
       "isReachable": true,
       "children": [],
       "parent": 1502,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:33"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:33"
     },
     {
       "id": 1501,
@@ -13490,7 +13490,7 @@
       "isReachable": true,
       "children": [],
       "parent": 1502,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:24"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:24"
     },
     {
       "id": 1502,
@@ -13499,7 +13499,7 @@
       "isReachable": true,
       "children": [1501,1498,1500],
       "parent": 1506,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:24"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:24"
     },
     {
       "id": 1503,
@@ -13507,7 +13507,7 @@
       "type": "TFun\n  (TApp ({ Name = \"string\"\n           Module = []\n           ParamKinds = []\n           Layout = Opaque\n           NTUKind = Some NTUstring\n           FieldCount = 0\n           CaseCount = 0\n           Qualifiers = None\n           FieldPinAttributes = map [] }, []),\n   TApp ({ Name = \"string\"\n           Module = []\n           ParamKinds = []\n           Layout = Opaque\n           NTUKind = Some NTUstring\n           FieldCount = 0\n           CaseCount = 0\n           Qualifiers = None\n           FieldPinAttributes = map [] }, []))",
       "isReachable": false,
       "children": [1496,1502],
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:24"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:24"
     },
     {
       "id": 1504,
@@ -13516,7 +13516,7 @@
       "isReachable": true,
       "children": [],
       "parent": 1506,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:37"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:37"
     },
     {
       "id": 1505,
@@ -13525,7 +13525,7 @@
       "isReachable": true,
       "children": [],
       "parent": 1506,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:24"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:24"
     },
     {
       "id": 1506,
@@ -13534,7 +13534,7 @@
       "isReachable": true,
       "children": [1505,1502,1504],
       "parent": 1510,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:24"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:24"
     },
     {
       "id": 1507,
@@ -13542,7 +13542,7 @@
       "type": "TFun\n  (TApp ({ Name = \"string\"\n           Module = []\n           ParamKinds = []\n           Layout = Opaque\n           NTUKind = Some NTUstring\n           FieldCount = 0\n           CaseCount = 0\n           Qualifiers = None\n           FieldPinAttributes = map [] }, []),\n   TApp ({ Name = \"string\"\n           Module = []\n           ParamKinds = []\n           Layout = Opaque\n           NTUKind = Some NTUstring\n           FieldCount = 0\n           CaseCount = 0\n           Qualifiers = None\n           FieldPinAttributes = map [] }, []))",
       "isReachable": false,
       "children": [1495,1506],
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:24"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:24"
     },
     {
       "id": 1508,
@@ -13551,7 +13551,7 @@
       "isReachable": true,
       "children": [],
       "parent": 1510,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:41"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:41"
     },
     {
       "id": 1509,
@@ -13560,7 +13560,7 @@
       "isReachable": true,
       "children": [],
       "parent": 1510,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:24"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:24"
     },
     {
       "id": 1510,
@@ -13569,7 +13569,7 @@
       "isReachable": true,
       "children": [1509,1506,1508],
       "parent": 1511,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:24"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:24"
     },
     {
       "id": 1511,
@@ -13578,7 +13578,7 @@
       "isReachable": true,
       "children": [1494,1510],
       "parent": 1512,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:8",
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:8",
       "emissionStrategy": "SeparateFunction(1)"
     },
     {
@@ -13588,7 +13588,7 @@
       "isReachable": true,
       "children": [1493,1511],
       "parent": 1513,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:11:4",
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:6:4",
       "emissionStrategy": "SeparateFunction(0)"
     },
     {
@@ -13598,7 +13598,7 @@
       "isReachable": true,
       "children": [1492,1512],
       "parent": 1514,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:5:0"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:5:4"
     },
     {
       "id": 1514,
@@ -13607,7 +13607,7 @@
       "isReachable": true,
       "children": [1513],
       "parent": 1536,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:5:0"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:5:4"
     },
     {
       "id": 1515,
@@ -13616,7 +13616,7 @@
       "isReachable": true,
       "children": [],
       "parent": 1517,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:15:19"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:9:19"
     },
     {
       "id": 1516,
@@ -13625,7 +13625,7 @@
       "isReachable": true,
       "children": [],
       "parent": 1517,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:15:25"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:9:25"
     },
     {
       "id": 1517,
@@ -13634,7 +13634,7 @@
       "isReachable": true,
       "children": [1515,1516],
       "parent": 1518,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:15:19"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:9:19"
     },
     {
       "id": 1518,
@@ -13643,7 +13643,7 @@
       "isReachable": true,
       "children": [1517],
       "parent": 1536,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:14:0",
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:9:4",
       "emissionStrategy": "MainPrologue"
     },
     {
@@ -13653,7 +13653,7 @@
       "isReachable": true,
       "children": [],
       "parent": 1534,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:17:0"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:11:0"
     },
     {
       "id": 1520,
@@ -13662,7 +13662,7 @@
       "isReachable": true,
       "children": [],
       "parent": 1522,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:19:4"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:13:4"
     },
     {
       "id": 1521,
@@ -13671,7 +13671,7 @@
       "isReachable": true,
       "children": [],
       "parent": 1522,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:19:18"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:13:18"
     },
     {
       "id": 1522,
@@ -13680,7 +13680,7 @@
       "isReachable": true,
       "children": [1520,1521],
       "parent": 1533,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:19:4"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:13:4"
     },
     {
       "id": 1523,
@@ -13689,7 +13689,7 @@
       "isReachable": true,
       "children": [],
       "parent": 1525,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:20:15"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:14:15"
     },
     {
       "id": 1524,
@@ -13698,7 +13698,7 @@
       "isReachable": true,
       "children": [],
       "parent": 1525,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:20:29"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:14:29"
     },
     {
       "id": 1525,
@@ -13707,7 +13707,7 @@
       "isReachable": true,
       "children": [1523,1524],
       "parent": 1526,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:20:15"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:14:15"
     },
     {
       "id": 1526,
@@ -13716,7 +13716,7 @@
       "isReachable": true,
       "children": [1525],
       "parent": 1532,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:20:8"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:14:8"
     },
     {
       "id": 1527,
@@ -13725,7 +13725,7 @@
       "isReachable": true,
       "children": [],
       "parent": 1529,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:23:4"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:16:4"
     },
     {
       "id": 1528,
@@ -13734,7 +13734,7 @@
       "isReachable": true,
       "children": [],
       "parent": 1529,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:23:17"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:16:17"
     },
     {
       "id": 1529,
@@ -13743,7 +13743,7 @@
       "isReachable": true,
       "children": [1527,1528],
       "parent": 1531,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:23:4"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:16:4"
     },
     {
       "id": 1530,
@@ -13752,7 +13752,7 @@
       "isReachable": true,
       "children": [],
       "parent": 1531,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:25:4"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:17:4"
     },
     {
       "id": 1531,
@@ -13761,7 +13761,7 @@
       "isReachable": true,
       "children": [1529,1530],
       "parent": 1532,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:23:4"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:16:4"
     },
     {
       "id": 1532,
@@ -13770,7 +13770,7 @@
       "isReachable": true,
       "children": [1526,1531],
       "parent": 1533,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:20:4"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:14:4"
     },
     {
       "id": 1533,
@@ -13779,7 +13779,7 @@
       "isReachable": true,
       "children": [1522,1532],
       "parent": 1534,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:19:4",
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:13:4",
       "emissionStrategy": "SeparateFunction(0)"
     },
     {
@@ -13789,7 +13789,7 @@
       "isReachable": true,
       "children": [1519,1533],
       "parent": 1535,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:17:0"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:11:0"
     },
     {
       "id": 1535,
@@ -13798,7 +13798,7 @@
       "isReachable": true,
       "children": [1534],
       "parent": 1536,
-      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:17:0"
+      "range": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:11:0"
     },
     {
       "id": 1536,

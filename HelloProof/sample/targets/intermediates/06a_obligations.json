@@ -8,7 +8,7 @@
       "refs": [
         "CWE-131"
       ],
-      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:33",
+      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:33",
       "statement": "storage for \u0022, \u0022 is exactly its logical length 2 plus one terminator byte (3 = 2 \u002B 1)"
     },
     {
@@ -18,7 +18,7 @@
       "refs": [
         "CWE-787"
       ],
-      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:33",
+      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:33",
       "statement": "the view handed to write() for \u0022, \u0022 is exactly 2 bytes and strictly inside its 3-byte storage (the terminator is never written)"
     },
     {
@@ -28,7 +28,7 @@
       "refs": [
         "CWE-170"
       ],
-      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:33",
+      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:33",
       "statement": "the final storage byte of \u0022, \u0022 is the 0x00 terminator"
     },
     {
@@ -38,7 +38,7 @@
       "refs": [
         "CWE-131"
       ],
-      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:41",
+      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:41",
       "statement": "storage for \u0022!\u0022 is exactly its logical length 1 plus one terminator byte (2 = 1 \u002B 1)"
     },
     {
@@ -48,7 +48,7 @@
       "refs": [
         "CWE-787"
       ],
-      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:41",
+      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:41",
       "statement": "the view handed to write() for \u0022!\u0022 is exactly 1 bytes and strictly inside its 2-byte storage (the terminator is never written)"
     },
     {
@@ -58,7 +58,7 @@
       "refs": [
         "CWE-170"
       ],
-      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:41",
+      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:41",
       "statement": "the final storage byte of \u0022!\u0022 is the 0x00 terminator"
     },
     {
@@ -68,7 +68,7 @@
       "refs": [
         "CWE-131"
       ],
-      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:15:25",
+      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:9:25",
       "statement": "storage for \u0022Hello\u0022 is exactly its logical length 5 plus one terminator byte (6 = 5 \u002B 1)"
     },
     {
@@ -78,7 +78,7 @@
       "refs": [
         "CWE-787"
       ],
-      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:15:25",
+      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:9:25",
       "statement": "the view handed to write() for \u0022Hello\u0022 is exactly 5 bytes and strictly inside its 6-byte storage (the terminator is never written)"
     },
     {
@@ -88,7 +88,7 @@
       "refs": [
         "CWE-170"
       ],
-      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:15:25",
+      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:9:25",
       "statement": "the final storage byte of \u0022Hello\u0022 is the 0x00 terminator"
     },
     {
@@ -98,7 +98,7 @@
       "refs": [
         "CWE-131"
       ],
-      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:19:18",
+      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:13:18",
       "statement": "storage for \u0022Enter your name: \u0022 is exactly its logical length 17 plus one terminator byte (18 = 17 \u002B 1)"
     },
     {
@@ -108,7 +108,7 @@
       "refs": [
         "CWE-787"
       ],
-      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:19:18",
+      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:13:18",
       "statement": "the view handed to write() for \u0022Enter your name: \u0022 is exactly 17 bytes and strictly inside its 18-byte storage (the terminator is never written)"
     },
     {
@@ -118,7 +118,7 @@
       "refs": [
         "CWE-170"
       ],
-      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:19:18",
+      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:13:18",
       "statement": "the final storage byte of \u0022Enter your name: \u0022 is the 0x00 terminator"
     },
     {

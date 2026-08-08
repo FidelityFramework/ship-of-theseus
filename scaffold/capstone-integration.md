@@ -18,7 +18,7 @@ HelloProof goes in the Close, and the paradox resolution lands on it. Act III's 
 | 0:41 to 0:44 | Act III demo 2: HelloArty, the three-slide spine |
 | 0:44 to 0:45 | Close: the whole ship, struck through (never-cut) |
 | 0:45 to 0:46 | The wrong-question turn, now ending on the pivot into the demo |
-| 0:46 to 0:47 | Capstone setup: last year's 25 lines full-screen, zero annotations, "Same sailor, new ship" |
+| 0:46 to 0:47 | Capstone setup: last year's program full-screen (17 lines), zero annotations, "Same sailor, new ship" |
 | 0:47 to 0:49 | The capture plays, narrated over the six stages |
 | 0:49 to 0:50:30 | Freeze on the summary frame; the resolution lands here |
 | 0:50:30 to 0:51:30 | Thesis slide upgraded: place, prove, lower, all three demonstrated |
@@ -42,6 +42,14 @@ Funding: 1:00 from Act I (cut-list #1, and the unbuilt lineage-diagram asset at 
 - ThreeBody inheritance (04-close:117-123): add one row to "Where she is sailing": open item "the obligation ledger, past Tier 2", tested on "wait-for and deadlock obligations over the three-body actor system". The capstone then reads as the first entries in a ledger the voyage grows. APPLY.
 - Compendium spine (README.md:49-51): "decline to answer it" becomes answer-then-dissolve: identity is the ledger of machine-checked commitments that survives plank replacement, demonstrated. Once identity is checked rather than argued, the interesting question is still where she is going. APPLY.
 
+## The Why-Now Beat (keynote close)
+
+This is a keynote, and the close should say why the room's world cares. Two external anchors make that beat claim-free: the EU Cyber Resilience Act applies fully December 2027, requiring every product with digital elements sold in the EU to demonstrate integrity and carry technical evidence, and the contested-future post (with its March 2026 update: compressed quantum timelines, Google's 2029 migration deadline, signature roots that cannot be rotated after the fact) supplies the threat side of the same pincer. Slot: inside the softening-claim and invitation segment (0:52:30 to 0:54), about twenty seconds. YOUR HAND, drafted candidate:
+
+"One date for your calendar: December 2027. The EU's Cyber Resilience Act starts requiring every product with digital elements sold there to demonstrate integrity and carry evidence. I wrote last year that every environment is becoming a contested environment. Put those together and the world is writing a demand for exactly this kind of artifact. The build you watched generates its evidence in seven seconds. I am not doing this for my own grins and giggles."
+
+Honesty edge: the CRA requires integrity protection and technical documentation, and it nowhere requires proofs. "Evidence of exactly this kind" and "demand for this kind of artifact" stay on the right side of that line; "the CRA requires proof certificates" would not. Post-record trail: the contested-future post and the code-signing post are the deep links for this beat.
+
 ## Claims and Honesty
 
 - claims-ledger.md Green: four new rows (annotation-free compiler-generated obligations with source positions; dual dispatch with byte-identical anchors; Alethe certificate per obligation plus independent Rocq reproof of the ELF map; seven seconds end to end). APPLY.
@@ -59,7 +67,7 @@ Funding: 1:00 from Act I (cut-list #1, and the unbuilt lineage-diagram asset at 
 
 ## The Annotation Prop (sample/HelloWorld.fst)
 
-Two tabs in one folder: HelloWorld.fst, the 2025 shape (refinement types and contracts at every site, each tagged with the obligation id and CWE reference the 2026 build now generates for the same fact), and HelloWorld.clef, bare. The technical line the prop carries: dependent and refinement types force annotations because general inference is undecidable there, so the annotation burden is structural, and it undoes ML-style inference. Clef keeps full inference because the properties travel as generated obligations in decidable fragments beside the type system. Staging per the runbook rule: prefer a side-by-side still of the two files as a deck asset; a live editor flip is an extra rehearsed switch if wanted. Slot: the plank-4 correction beat ("I said you'd need dependent types; you don't") or the capstone setup slide. The spoken line is YOUR HAND.
+Two tabs in one folder: HelloWorld.fst, the 2025 shape (refinement types and contracts at every site, each tagged with the obligation id and CWE reference the 2026 build now generates for the same fact), and HelloWorld.clef, bare. The technical line the prop carries: dependent and refinement types force annotations because general inference is undecidable there, so the annotation burden is structural, and it undoes ML-style inference. Clef keeps full inference because the properties travel as generated obligations in decidable fragments beside the type system. The expressive-flow argument the still carries, countable on screen: all 17 lines of the .clef are the program, while the .fst holds two program lines inside 26, and its interactive half (main, readln) is absent entirely because stating IO under contracts drags in effect machinery. The properties did not vanish from the Clef side: they moved into the ledger, still checked, with the born-at column as the thread back to the line of intent. Staging per the runbook rule: prefer a side-by-side still of the two files as a deck asset; a live editor flip is an extra rehearsed switch if wanted. Slot: the plank-4 correction beat ("I said you'd need dependent types; you don't") or the capstone setup slide. The spoken line is YOUR HAND.
 
 ## Targets Beyond CPU (Q&A ammunition)
 

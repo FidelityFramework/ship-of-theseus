@@ -26,10 +26,10 @@ else
 fi
 
 echo
-echo "── the program itself ──"
-# a pty-driven session, so the transcript shows the interaction as typed:
-# the prompt, the echoed name, then the greeting
-(cd sample && python3 ../tools/interact.py HelloWorld.stdin ./targets/helloworld)
+echo "── execute the program ──"
+# a pty session via util-linux script(1), with the input fed after a beat so
+# the transcript shows the interaction as typed: prompt, echoed name, greeting
+(cd sample && (sleep 0.3; cat HelloWorld.stdin) | script -qec ./targets/helloworld /dev/null)
 
 echo
 dotnet fsi src/Prover.fsx

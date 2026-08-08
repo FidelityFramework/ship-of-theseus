@@ -7,26 +7,18 @@ module Examples.HelloWorldFullCurried
 
 open Console
 
-/// Demonstrates FULL CURRYING patterns:
-/// - Curried function with multiple parameters
-/// - Partial application: binding first argument to create specialized function
-
-/// Curried greeting function - takes prefix then name
-let greet prefix =
+let greet prefix =                            // Curried greeting
     fun name ->
         Console.writeln $"{prefix}, {name}!"
 
-/// Partial application: bind "Hello" to create a specialized greeter
-let helloGreeter = greet "Hello"
+let helloGreeter = greet "Hello"              // Partial application
 
 [<EntryPoint>]
 let main argv =
     Console.write "Enter your name: "
     let name = Console.readln()
 
-    // Apply remaining argument to the partially applied function
     helloGreeter name
-
     0
 ```
 
@@ -38,7 +30,7 @@ The sample is the "enter your name" program from last year's talk: currying, par
 
 `./run.sh` drives the trail end to end:
 
-1. **Obligations born in the PSG.** During `Composer compile -k`, the ProofObligations nanopass observes the Program Semantic Graph (PSG) and records each obligation together with its source position. `storage_hello` cites `HelloWorld.clef:15:25`, the partial-application site.
+1. **Obligations born in the PSG.** During `Composer compile -k`, the ProofObligations nanopass observes the Program Semantic Graph (PSG) and records each obligation together with its source position. `storage_hello` cites `HelloWorld.clef:9:25`, the partial-application site.
 
 2. **Design-time dispatch.** The compiler emits the obligations as solver-ready SMT-LIB (`06b_obligations.smt2`) and cvc5 discharges them. Each obligation is a named Boolean anchor whose negation is asserted, so `unsat` means the obligation holds.
 
@@ -54,7 +46,7 @@ The sample is the "enter your name" program from last year's talk: currying, par
 
 | artifact | contents |
 | --- | --- |
-| `sample/HelloWorld.clef` | the program, 25 lines of Clef |
+| `sample/HelloWorld.clef` | the program, 17 lines of Clef |
 | `sample/targets/intermediates/06a_obligations.json` | the ledger: id, statement, source position, logic fragment, CWE cross-references |
 | `sample/targets/intermediates/06b_obligations.smt2` | design-time form, compiler-emitted SMT-LIB |
 | `sample/targets/intermediates/09_obligations.mlir` | build-time form, compiler-emitted `smt` dialect IR |

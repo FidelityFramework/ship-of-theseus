@@ -1,6 +1,6 @@
 /// HelloProof: proof obligations for a compiled Clef program, dispatched twice.
 ///
-/// Design time:  obligations are born in the PSG (with source positions) and the
+/// Design time:  obligations are recorded in the PSG (with source positions) and the
 ///               compiler's own intermediates, emitted as SMT-LIB 2, discharged by cvc5.
 /// Build time:   the SAME obligations, identity preserved, as `smt` dialect MLIR ops —
 ///               exported through mlir-translate --export-smtlib and discharged again.
@@ -133,7 +133,7 @@ type Obligation =
       Kind: string
       Logic: string        // QF_LIA | QF_BV
       Statement: string    // human-readable, for the ledger and the slide
-      Source: string       // where it was born (file:line:col, or the compiler stage)
+      Source: string       // origin (file:line:col, or the compiler stage)
       Refs: string list    // external rule cross-references (CWE ids)
       Smt: string list     // SMT-LIB body: declarations + definition + negated anchor
       Mlir: string list }  // the same formula as `smt` dialect ops (region body)
@@ -392,7 +392,7 @@ let smtText =
     |> List.map (fun ob ->
         String.Join("\n",
             [ sprintf "; %s: %s" ob.Id ob.Statement
-              sprintf "; born at: %s" ob.Source
+              sprintf "; origin: %s" ob.Source
               sprintf "(set-logic %s)" ob.Logic
               sprintf "(declare-const %s Bool)" ob.Id ]
             @ ob.Smt
@@ -411,7 +411,7 @@ let mlirModule =
     let scope (ob: Obligation) =
         String.Join("\n",
             [ sprintf "// %s: %s" ob.Id ob.Statement
-              sprintf "// born at: %s" ob.Source
+              sprintf "// origin: %s" ob.Source
               "smt.solver () : () -> () {"
               sprintf "  smt.set_logic \"%s\"" ob.Logic ]
             @ (ob.Mlir |> List.map (sprintf "  %s"))
@@ -452,7 +452,7 @@ let certResults =
             else ob.Id, "FAILED" ]
 
 // ================================================================ 7. DESIGN-TIME OBLIGATIONS (PSG)
-// The ProofObligations nanopass in Composer births these; SMTTransfer emits the
+// The ProofObligations nanopass in Composer generates these; SMTTransfer emits the
 // build-time form. The harness only DISPATCHES: nothing here is synthesized.
 
 type CompilerOb = { Id: string; Statement: string; Source: string; Logic: string; Refs: string list }
@@ -495,7 +495,7 @@ let compilerBuildVerdicts, anchorsPreserved =
         |> Array.filter (fun l -> l = "sat" || l = "unsat" || l = "unknown")
     verdicts, (compilerObs |> List.forall (fun ob -> appearsIn designText ob.Id && appearsIn exported ob.Id))
 
-// per-obligation Alethe certificates for the compiler-born set (split 06b scopes)
+// per-obligation Alethe certificates for the design-time set (split 06b scopes)
 let compilerCerts =
     if compilerObs.IsEmpty then [] else
     File.ReadAllText(compilerSmtPath).Split("\n\n")
@@ -692,7 +692,7 @@ let cwe (refs: string list) =
 
 printfn ""
 printfn "%s" (banner (sprintf "══ DESIGN-TIME OBLIGATIONS — Program Semantic Graph (PSG) (%d) ══" compilerObs.Length))
-printfn "%s %s %s %s %s" (bold (pad 28 "obligation")) (bold (pad 40 "born at")) (bold (pad 12 "CWE")) (bold (pad 11 "PSG")) (bold "cert")
+printfn "%s %s %s %s %s" (bold (pad 28 "obligation")) (bold (pad 40 "origin")) (bold (pad 12 "CWE")) (bold (pad 11 "PSG")) (bold "cert")
 printfn "%s" (dim (String.replicate 100 "─"))
 for i, ob in List.indexed compilerObs do
     let d = if i < compilerDesignVerdicts.Length then compilerDesignVerdicts[i] else "?"
@@ -703,7 +703,7 @@ printfn "obligation identity (design-time SMT-LIB ≡ SMT-dialect export): %s"
 
 printfn ""
 printfn "%s" (banner (sprintf "══ BUILD-TIME PROOF — lowering analysis: emitted MLIR + linked ELF (%d) ══" obligations.Length))
-printfn "%s %s %s %s %s" (bold (pad 28 "obligation")) (bold (pad 40 "born at")) (bold (pad 12 "CWE")) (bold (pad 11 "MLIR")) (bold "cert")
+printfn "%s %s %s %s %s" (bold (pad 28 "obligation")) (bold (pad 40 "origin")) (bold (pad 12 "CWE")) (bold (pad 11 "MLIR")) (bold "cert")
 printfn "%s" (dim (String.replicate 100 "─"))
 for i, ob in List.indexed obligations do
     let b = if i < buildVerdicts.Length then buildVerdicts[i] else "?"

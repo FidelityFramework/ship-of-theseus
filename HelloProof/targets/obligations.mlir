@@ -1,5 +1,5 @@
 // storage_newline: storage for "\n" is exactly its logical length 1 plus one terminator byte (2 = 1 + 1)
-// born at: 07_output.mlir:38 (@str_252472541)
+// origin: 07_output.mlir:38 (@str_252472541)
 smt.solver () : () -> () {
   smt.set_logic "QF_LIA"
   %s = smt.int.constant 2
@@ -16,7 +16,7 @@ smt.solver () : () -> () {
 }
 
 // view_newline: the view handed to write() for "\n" is exactly 1 bytes and strictly inside its 2-byte storage (the terminator is never written)
-// born at: 07_output.mlir:43 (reinterpret_cast)
+// origin: 07_output.mlir:43 (reinterpret_cast)
 smt.solver () : () -> () {
   smt.set_logic "QF_LIA"
   %v = smt.int.constant 1
@@ -34,7 +34,7 @@ smt.solver () : () -> () {
 }
 
 // sentinel_newline: the final storage byte of "\n" is the 0x00 terminator (byte value 0x00)
-// born at: 07_output.mlir:38 (@str_252472541)
+// origin: 07_output.mlir:38 (@str_252472541)
 smt.solver () : () -> () {
   smt.set_logic "QF_BV"
   %b = smt.bv.constant #smt.bv<0> : !smt.bv<8>
@@ -49,7 +49,7 @@ smt.solver () : () -> () {
 }
 
 // storage_comma_space: storage for ", " is exactly its logical length 2 plus one terminator byte (3 = 2 + 1)
-// born at: 07_output.mlir:54 (@str_2312110321)
+// origin: 07_output.mlir:54 (@str_2312110321)
 smt.solver () : () -> () {
   smt.set_logic "QF_LIA"
   %s = smt.int.constant 3
@@ -66,7 +66,7 @@ smt.solver () : () -> () {
 }
 
 // view_comma_space: the view handed to write() for ", " is exactly 2 bytes and strictly inside its 3-byte storage (the terminator is never written)
-// born at: 07_output.mlir:58 (reinterpret_cast)
+// origin: 07_output.mlir:58 (reinterpret_cast)
 smt.solver () : () -> () {
   smt.set_logic "QF_LIA"
   %v = smt.int.constant 2
@@ -84,7 +84,7 @@ smt.solver () : () -> () {
 }
 
 // sentinel_comma_space: the final storage byte of ", " is the 0x00 terminator (byte value 0x00)
-// born at: 07_output.mlir:54 (@str_2312110321)
+// origin: 07_output.mlir:54 (@str_2312110321)
 smt.solver () : () -> () {
   smt.set_logic "QF_BV"
   %b = smt.bv.constant #smt.bv<0> : !smt.bv<8>
@@ -99,7 +99,7 @@ smt.solver () : () -> () {
 }
 
 // storage_bang: storage for "!" is exactly its logical length 1 plus one terminator byte (2 = 1 + 1)
-// born at: 07_output.mlir:55 (@str_604802540)
+// origin: 07_output.mlir:55 (@str_604802540)
 smt.solver () : () -> () {
   smt.set_logic "QF_LIA"
   %s = smt.int.constant 2
@@ -116,7 +116,7 @@ smt.solver () : () -> () {
 }
 
 // view_bang: the view handed to write() for "!" is exactly 1 bytes and strictly inside its 2-byte storage (the terminator is never written)
-// born at: 07_output.mlir:97 (reinterpret_cast)
+// origin: 07_output.mlir:97 (reinterpret_cast)
 smt.solver () : () -> () {
   smt.set_logic "QF_LIA"
   %v = smt.int.constant 1
@@ -134,7 +134,7 @@ smt.solver () : () -> () {
 }
 
 // sentinel_bang: the final storage byte of "!" is the 0x00 terminator (byte value 0x00)
-// born at: 07_output.mlir:55 (@str_604802540)
+// origin: 07_output.mlir:55 (@str_604802540)
 smt.solver () : () -> () {
   smt.set_logic "QF_BV"
   %b = smt.bv.constant #smt.bv<0> : !smt.bv<8>
@@ -149,7 +149,7 @@ smt.solver () : () -> () {
 }
 
 // storage_hello: storage for "Hello" is exactly its logical length 5 plus one terminator byte (6 = 5 + 1)
-// born at: 07_output.mlir:120 (@str_4116459851)
+// origin: 07_output.mlir:120 (@str_4116459851)
 smt.solver () : () -> () {
   smt.set_logic "QF_LIA"
   %s = smt.int.constant 6
@@ -166,7 +166,7 @@ smt.solver () : () -> () {
 }
 
 // view_hello: the view handed to write() for "Hello" is exactly 5 bytes and strictly inside its 6-byte storage (the terminator is never written)
-// born at: 07_output.mlir:130 (reinterpret_cast)
+// origin: 07_output.mlir:130 (reinterpret_cast)
 smt.solver () : () -> () {
   smt.set_logic "QF_LIA"
   %v = smt.int.constant 5
@@ -184,7 +184,7 @@ smt.solver () : () -> () {
 }
 
 // sentinel_hello: the final storage byte of "Hello" is the 0x00 terminator (byte value 0x00)
-// born at: 07_output.mlir:120 (@str_4116459851)
+// origin: 07_output.mlir:120 (@str_4116459851)
 smt.solver () : () -> () {
   smt.set_logic "QF_BV"
   %b = smt.bv.constant #smt.bv<0> : !smt.bv<8>
@@ -199,7 +199,7 @@ smt.solver () : () -> () {
 }
 
 // storage_enter_your_name: storage for "Enter your name: " is exactly its logical length 17 plus one terminator byte (18 = 17 + 1)
-// born at: 07_output.mlir:121 (@str_231668709)
+// origin: 07_output.mlir:121 (@str_231668709)
 smt.solver () : () -> () {
   smt.set_logic "QF_LIA"
   %s = smt.int.constant 18
@@ -216,7 +216,7 @@ smt.solver () : () -> () {
 }
 
 // view_enter_your_name: the view handed to write() for "Enter your name: " is exactly 17 bytes and strictly inside its 18-byte storage (the terminator is never written)
-// born at: 07_output.mlir:124 (reinterpret_cast)
+// origin: 07_output.mlir:124 (reinterpret_cast)
 smt.solver () : () -> () {
   smt.set_logic "QF_LIA"
   %v = smt.int.constant 17
@@ -234,7 +234,7 @@ smt.solver () : () -> () {
 }
 
 // sentinel_enter_your_name: the final storage byte of "Enter your name: " is the 0x00 terminator (byte value 0x00)
-// born at: 07_output.mlir:121 (@str_231668709)
+// origin: 07_output.mlir:121 (@str_231668709)
 smt.solver () : () -> () {
   smt.set_logic "QF_BV"
   %b = smt.bv.constant #smt.bv<0> : !smt.bv<8>
@@ -249,7 +249,7 @@ smt.solver () : () -> () {
 }
 
 // rodata_map: the 5 emitted string globals, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly 31 bytes
-// born at: 07_output.mlir lines 38,54,55,120,121
+// origin: 07_output.mlir lines 38,54,55,120,121
 smt.solver () : () -> () {
   smt.set_logic "QF_LIA"
   %b_newline = smt.declare_fun "b_newline" : !smt.int
@@ -362,7 +362,7 @@ smt.solver () : () -> () {
 }
 
 // read_bound: the read() syscall is limited to 1024 bytes into a buffer allocated with exactly 1024 bytes: the kernel can never write past the buffer
-// born at: 07_output.mlir:12 (readln @read call)
+// origin: 07_output.mlir:12 (readln @read call)
 smt.solver () : () -> () {
   smt.set_logic "QF_LIA"
   %l = smt.int.constant 1024
@@ -377,7 +377,7 @@ smt.solver () : () -> () {
 }
 
 // read_copy_bound: for ANY successful read of r bytes (1 <= r <= 1024), the trimmed copy allocates r-1 bytes, which stays within the 1024-byte input bound: a symbolic theorem over all runs, not a constant check
-// born at: 07_output.mlir:15 (readln copy size)
+// origin: 07_output.mlir:15 (readln copy size)
 smt.solver () : () -> () {
   smt.set_logic "QF_LIA"
   %r = smt.declare_fun "r" : !smt.int

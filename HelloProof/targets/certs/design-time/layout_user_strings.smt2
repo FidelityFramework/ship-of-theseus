@@ -1,5 +1,5 @@
 ; layout_user_strings: the 4 user string storages, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly 29 bytes
-; born at: HelloWorld.clef (all reachable string literals)
+; origin: HelloWorld.clef (all reachable string literals)
 (set-logic QF_LIA)
 (declare-const layout_user_strings Bool)
 (declare-const b0 Int)

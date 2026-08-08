@@ -24,13 +24,13 @@ A production repository would `.gitignore` the `targets/` directories. This one 
 
 ## The Chapters
 
-0. [The Crib Sheet](00-crib-sheet.md). The vocabulary, defined from zero, with a proper sidebar on why `unsat` is the ***good*** verdict.
+0. [The Primer](00-primer.md). The vocabulary, defined from zero, with a proper sidebar on why `unsat` is the ***good*** verdict.
 1. [One String, Three Obligations](01-one-string-three-obligations.md). The composition unit: what `storage_hello`, `view_hello`, and `sentinel_hello` each state, and the small theorem the three form together.
 2. [The Memory Map](02-the-memory-map.md). From a layout schema over symbolic base addresses to concrete addresses in `.rodata`, with every byte of the section accounted for.
 3. [The Re-Discharge](03-the-re-discharge.md). The same obligation dispatched from two forms: compiler-emitted SMT-LIB at design time and `smt` dialect IR through the build, with anchor identity verified between them.
 4. [The Input Bounds](04-the-input-bounds.md). The two obligations on the interactive path, including a theorem quantified over every successful read, and the precise boundary of what it proves.
 5. [Memory Safety](05-memory-safety.md). What the language excludes by construction, what the obligations verify about the artifacts, what the hardware enforces at runtime, and what is not claimed.
-6. [The Trusted Base](06-the-trusted-base.md). What you trust at each stage of the trail, what the certificates change, and where the formalization deepens from here.
+6. [The Trusted Base](06-the-trusted-base.md). What you trust at each stage, what the certificates change, and where the formalization deepens from here.
 7. [The Compliance View](07-the-compliance-view.md). The obligations pivoted by CWE, and how row-level proofs aggregate into class-level substantiation with the edges stated.
 
 ## Checking the Claims

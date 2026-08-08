@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# HelloProof: one command, the whole trail.
+# HelloProof sidecar: replays the proof-of-concept stages in order.
+# The process demonstrated here is designed to run inside the compiler
+# and the Lattice language server, not in a shell script.
 #
 #   compile (pinned Composer snapshot, -k)
 #     → compiler generates proof obligations (06a ledger, 06b SMT-LIB, 09 smt-dialect MLIR)

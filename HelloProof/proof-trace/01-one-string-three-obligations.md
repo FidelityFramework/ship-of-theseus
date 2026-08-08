@@ -54,4 +54,4 @@ grep -n "str_4116459851" ../sample/targets/intermediates/07_output.mlir
 jq '.obligations[] | select(.id | endswith("_hello"))' ../sample/targets/intermediates/06a_obligations.json
 ```
 
-The refutation form used throughout: the file asserts each obligation's definition and its negation, and `unsat` means no counterexample exists. Chapter 3 examines that form in detail, and the [crib sheet](00-crib-sheet.md) explains why proving by contradiction is the reliable path rather than the suspicious one.
+The refutation form used throughout: the file asserts each obligation's definition and its negation, and `unsat` means no counterexample exists. Chapter 3 examines that form in detail, and the [primer](00-primer.md) explains why proving by contradiction is the reliable path rather than the suspicious one.

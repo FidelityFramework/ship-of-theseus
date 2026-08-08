@@ -2,7 +2,7 @@
 
 An auditor reading this repository will not start with obligation names. Security review runs on shared taxonomies, and the one that matters most here is CWE, the Common Weakness Enumeration: a public catalog of weakness classes maintained by MITRE under CISA sponsorship. Its companion CVE catalogs specific vulnerabilities found in specific products. CWE names the classes that cause them, so CWE-787 is "out-of-bounds write" as a category rather than any particular bug. Risk assessments, CVE records, advisory formats, and static-analysis tools speak this vocabulary, in the EU as well as the US.
 
-Every obligation in the ledger carries a `refs` field with the CWE ids it bears on. The mapping is born in the compiler with the obligation, appears in [`06a_obligations.json`](../sample/targets/intermediates/06a_obligations.json) and [`ledger.json`](../targets/ledger.json), and shows as the CWE column in the demo output.
+Every obligation in the ledger carries a `refs` field with the CWE ids it bears on. The mapping is generated in the compiler with the obligation, appears in [`06a_obligations.json`](../sample/targets/intermediates/06a_obligations.json) and [`ledger.json`](../targets/ledger.json), and shows as the CWE column in the demo output.
 
 | CWE | weakness class | discharged by | chapter |
 | --- | --- | --- | --- |

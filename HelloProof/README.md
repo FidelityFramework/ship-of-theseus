@@ -28,9 +28,9 @@ The sample is the "enter your name" program from last year's talk: currying, par
 
 ## The Six Stages
 
-`./run.sh` drives the trail end to end:
+`./run.sh` provides a coherent process to demonstrate the proof of concept:
 
-1. **Obligations born in the PSG.** During `Composer compile -k`, the ProofObligations nanopass observes the Program Semantic Graph (PSG) and records each obligation together with its source position. `storage_hello` cites `HelloWorld.clef:9:25`, the partial-application site.
+1. **Obligations resident in the PSG.** During `Composer compile -k`, the ProofObligations nanopass observes the Program Semantic Graph (PSG) and records each obligation together with its source position. `storage_hello` cites `HelloWorld.clef:9:25`, the partial-application site.
 
 2. **Design-time dispatch.** The compiler emits the obligations as solver-ready SMT-LIB (`06b_obligations.smt2`) and cvc5 discharges them. Each obligation is a named Boolean anchor whose negation is asserted, so `unsat` means the obligation holds.
 
@@ -54,7 +54,7 @@ The sample is the "enter your name" program from last year's talk: currying, par
 | `targets/ledger.json` | harness ledger plus the ELF model: extents, addresses, owners |
 | `targets/certs/design-time/`, `targets/certs/build-time/` | per-obligation Alethe certificates |
 | `targets/rocq/MemoryMap.v` | the ELF memory map as Rocq definitions, obligations reproved under Rocq 9.1 |
-| [`proof-trace/`](proof-trace/) | the guided walk: a crib sheet and seven chapters, every claim anchored to these artifacts |
+| [`proof-trace/`](proof-trace/) | the guided walk: a primer and seven chapters, every claim anchored to these artifacts |
 
 `PINS.md` records the toolchain. The harness is the single file `src/Prover.fsx`, readable top to bottom.
 

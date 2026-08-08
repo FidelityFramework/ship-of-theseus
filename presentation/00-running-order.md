@@ -21,7 +21,7 @@ reward**, and the history is compressed to what the argument needs.
 | 0:50–0:55 | **Close**: the paradox resolved | Slides |
 | 0:55–1:00 | Q&A / overrun absorber | Contact slide |
 
-The 5-minute tail is not Q&A. It is the overrun absorber. If you reach 0:55 on time,
+The 5-minute tail is the overrun absorber, not Q&A. If you reach 0:55 on time,
 you have earned Q&A. If not, you finish on time anyway and nobody knows.
 
 ---

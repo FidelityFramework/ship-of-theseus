@@ -70,7 +70,7 @@ keeping the generosity toward Lattner's work.
 
 **Also retire "statically-typed functional foundation"** from that post. Given the
 multi-paradigm positioning, replace it with the scaffold/structure framing: you and Mojo
-stand on the same C++ scaffold (MLIR); the difference is what got built on top.
+stand on the same C++ scaffold (MLIR). The difference is what got built on top.
 
 ---
 
@@ -115,7 +115,7 @@ Act II rather than improvising it in Q&A: an actor's wait-for edge and a pixel's
 substrate assignment are the same *kind* of fact: something the compiler derives rather
 than something the source declares.
 
-Worked answer is in `scaffold/qa-preparation.md`. Have it ready; it is the best question
+Worked answer is in `scaffold/qa-preparation.md`. Have it ready. It is the best question
 you could be asked and you should be visibly pleased if it comes.
 
 ---
@@ -135,7 +135,7 @@ The HelloWayland toolchain has **evaporated three times** and each reconstructio
 That is five single points of failure between you and the demo that is the centrepiece of
 Act III. **Build everything before you travel. Capture everything. Do not touch a
 compiler on site.** `scaffold/demo-runbook.md` is the document that matters most in this
-whole compendium.
+compendium.
 
 ---
 
@@ -165,7 +165,7 @@ Handle this deliberately, because the failure mode is *inference*, not misstatem
 support for their teams. You are not doing precision computation as your job. What the
 role gives you is **adjacency**: close contact with teams whose work is bound by
 precision concerns, and a bird's-eye view of the old-school methods they build with.
-That view is what makes you confident about the strategy Fidelity is taking.
+That view makes you confident about the strategy Fidelity is taking.
 
 **Why this needs care.** There will be aerospace people in this room. If you say "I work
 at Turion Space" in a talk about fixed-point arithmetic and verified lowering, the room
@@ -173,7 +173,7 @@ will *infer* that you do precision/GNC work there. Nobody will have lied, and th
 will still be found. And once an audience catches an implied credential that does not
 hold, they re-audit everything else you said, including the parts that are airtight.
 
-**The fix is one clause.** Do not omit the connection; frame it as a vantage point rather
+**The fix is one clause.** Do not omit the connection. Frame it as a vantage point rather
 than a credential:
 
 > *"I'm at Turion Space in platform systems: I build the in-house AI tooling for the
@@ -204,7 +204,7 @@ shape of claim an experienced engineer discounts on principle.
 
 The answer defuses it completely, and it costs you nothing you actually own:
 
-- **CIRCT** is the hardware backend. You attached a hardware compiler; you did not write one.
+- **CIRCT** is the hardware backend. You attached a hardware compiler. You did not write one.
 - **MLIR-AIE** is how AI-engine targets come into view. Also not yours.
 - What *is* yours: the type universe, the PSG, the lowering discipline, the DCont/INet
   dialects, and the placement decision.
@@ -212,8 +212,8 @@ The answer defuses it completely, and it costs you nothing you actually own:
 **Claiming less makes the rest believable.** Put it in Act II at plank 3, not in Q&A:
 an unvoiced doubt never gets answered, and it quietly discounts everything after it.
 
-It is also the strongest form of the MLIR compliment: modularity is not an aesthetic
-property, it is **leverage**. Lattner built for reach beyond his own grasp; the payoff is
+It is also the strongest form of the MLIR compliment: modularity is **leverage**, not an
+aesthetic property. Lattner built for reach beyond his own grasp. The payoff is
 that people he never met can attach to it. You did, three times. That pairs the
 "credible engineering" line with evidence instead of sentiment.
 
@@ -323,7 +323,7 @@ functions"* lands; *"our analysis is better than Rust's"* invites a fight you do
 **And keep F# out of the below-water sections entirely.** It never attempted
 cross-boundary analysis of this kind, so comparing it there is a category error, and it
 reads as ungracious to a room that came partly for F#. The honest summary is that on these
-properties F# is not a competitor at all; it is the lineage. Say nothing rather than
+properties F# is not a competitor at all. It is the lineage. Say nothing rather than
 something faintly diminishing.
 
 ---
@@ -376,8 +376,8 @@ backend, and bring model fine-tuning inside the same discipline as everything el
 **Why it is genuinely exciting.** Triton's pipeline is MLIR-native (Triton IR →
 TritonGPU → LLVM/PTX). An integration point at the dialect level would give you their
 kernel machinery without inheriting their frontend, which is the same move you already
-made twice with CIRCT and MLIR-AIE. It is not a fantasy; it is the pattern you have
-executed before.
+made twice with CIRCT and MLIR-AIE. It is the pattern you have executed before, not a
+fantasy.
 
 **Three honest caveats to hold in mind, even if you do not say them all:**
 
@@ -424,10 +424,10 @@ Who you are actually addressing, and with what:
 | life sciences, healthcare | *precision is the problem, not throughput* |
 | quant finance | *exactness under accumulation* |
 
-**The Jane Street line is already drawn for you** and it is worth knowing it is there.
+**The Jane Street line is already drawn for you.**
 Act II credits their Incremental as where the cold half matured industrially. If those
 people hear about this talk, it already speaks their vocabulary in one register and their
-precision concern in another. You do not need to court them; you need to not fumble it if
+precision concern in another. You do not need to court them. You need to not fumble it if
 they call.
 
 The forward-backward return is the demo hook. Anyone who has done orbital work knows both
@@ -467,9 +467,9 @@ If the talk collapses to one claim, make it this one, not the MLIR claim, not th
 lineage claim:
 
 > **There is no host language.** Performance-portability frameworks make a *kernel*
-> portable; the program around it stays C++ or Python. Here the Wayland client, the
+> portable. The program around it stays C++ or Python. Here the Wayland client, the
 > swapchain, the renderer and the GPU code object are all the same language, and the
 > renderer crosses to the device unannotated.
 
 It is demonstrable, it is uncontested, it is visible on stage, and it is the one thing in
-this landscape I could not find a peer for.
+this landscape for which I could not find a peer.

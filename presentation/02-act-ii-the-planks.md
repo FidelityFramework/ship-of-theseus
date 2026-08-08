@@ -16,7 +16,7 @@ Two disciplines govern this act:
 
 ### Slide: A ship has a waterline
 
-Before the plank list, give them the anatomy. This is the frame the whole act hangs on.
+Before the plank list, give them the anatomy. This is the frame the act hangs on.
 
 | part | what it is | what happened to it |
 | --- | --- | --- |
@@ -88,7 +88,7 @@ where a type is asserted rather than known.
 rather than syntactic.
 
 **But the setup carries weight.** Dimensional types mean `Fidelity.Physics` and its kin
-are not decoration; establishing the dimensional context is part of writing the program.
+are not decoration. Establishing the dimensional context is part of writing the program.
 Better inference, in exchange for a setup that matters.
 
 **And the target arrives as a library, not a pragma:**
@@ -160,7 +160,7 @@ Saturation has a **fold at two levels**, and the duality is not a coincidence:
 - **Combinator level**: `foldRight`/`foldLeft` *build* PSG sub-trees
 - **Orchestration level**: the saturation pass *is itself* a fold over decomposition sites
 
-Which is what makes it fan out:
+The two-level fold is why it fans out:
 
 ```text
                  Discovery nanopass
@@ -196,7 +196,7 @@ safely parallel:
 
 ### Slide: The feedback loop this is really for
 
-The prize is not throughput. It is **incremental compilation scope**: recompiling the
+The prize is **incremental compilation scope**, not throughput: recompiling the
 region a change actually touched, rather than the program.
 
 Two places that pays:
@@ -234,7 +234,7 @@ Two things get faster together:
 > They fixed something I need, and I'm going to take it."* Influence flowing back the
 > other way is the strongest possible evidence that the break was technical, not personal.
 >
-> Status: their work is in vetting; the adoption is planned. Say both.
+> Status: their work is in vetting. The adoption is planned. Say both.
 
 > **Speaker note.** *"I said 'and beyond' last year and waved at Tenstorrent and CGRAs.
 > This is what 'and beyond' actually required: not a new backend, a new middle."*
@@ -264,7 +264,7 @@ is mine: both are attached.
 >
 > This is the most credibility-positive thing you can say in Act II. Claiming less makes
 > the rest believable. It also sets up the strongest version of the MLIR compliment:
-> modularity is not an aesthetic property, it is **leverage**.
+> modularity is **leverage**, not an aesthetic property.
 
 ### Plank 4: what I kept from F\*, and what I was wrong about
 
@@ -301,7 +301,7 @@ decide:
 | a separate language to write obligations in | obligations carried **in-band**, as MLIR attributes |
 | verification as a phase | verification as a **fragment choice**: intervals, bounds, rank functions |
 
-That is what makes it plausible to run **at design time** rather than in a batch pass at
+That narrowing makes it plausible to run **at design time** rather than in a batch pass at
 the end. An obligation you deliberately kept inside a cheap fragment settles fast enough
 to sit in the editor next to a type error.
 
@@ -358,9 +358,9 @@ rewrite carries its **witness**, the evidence that it preserved what it claimed 
 Small passes and carried witnesses are the same design decision viewed from two sides:
 a pass small enough to witness is a pass you can prove.
 
-**Proofs at both ends.** Front end *and* middle end. Not a verification phase bolted
-beside the compiler, but obligations generated where the semantics are known and
-discharged where the structure is still visible.
+**Proofs at both ends.** Front end *and* middle end. Obligations generated where the
+semantics are known and discharged where the structure is still visible, rather than a
+verification phase bolted beside the compiler.
 
 > **Speaker note.** Do not teach Huet, nanopass or hypergraphs here: you do not have the
 > minutes and this room does not need them. Land one sentence: *"The compiler is a long
@@ -373,8 +373,8 @@ discharged where the structure is still visible.
 
 ### Slide: The dialects are the semantics
 
-MLIR is not a monolith you build *on*. It is a **dialect framework**, and which dialects
-you have is not decoration, it is the substance.
+MLIR is a **dialect framework**, not a monolith you build *on*. Which dialects you have
+is the substance, not decoration.
 
 | dialect | built by, and for | what I do with it |
 | --- | --- | --- |
@@ -388,12 +388,12 @@ than I am putting it to.
 What *is* mine is the **duality**: that Clef's computation expressions decompose into a
 DCont path for sequential effects and an Inet path for the pure parallel fraction. That
 decomposition is grounded algebraically: continuations form a **monad**, so the compiler
-may fuse and eliminate frames; interaction nets form a **symmetric monoidal category**, so
+may fuse and eliminate frames. Interaction nets form a **symmetric monoidal category**, so
 it may regroup and reorder freely.
 
 That is the actual pattern, and it is the same one as CIRCT and MLIR-AIE: *someone builds
-a dialect for a specific purpose; I use it generally.* The braid is not a library sitting
-on a shared IR: it is a property of the lowering, assembled out of other people's
+a dialect for a specific purpose; I use it generally.* The braid is a property of the
+lowering, not a library sitting on a shared IR. It is assembled out of other people's
 well-made parts.
 
 And it works **because** those authors were disciplined about shared edges. A dialect
@@ -455,7 +455,7 @@ Five things were centralized underneath:
 
 Concurrency has two temperatures, and most languages only give the first one a model.
 
-- **Hot**: push. `Observable`. Events arrive whether or not anyone is ready; the
+- **Hot**: push. `Observable`. Events arrive whether or not anyone is ready. The
   producer sets the pace.
 - **Cold**: pull. `Incremental<'T>`. Nothing computes until something downstream
   demands a value.
@@ -464,7 +464,7 @@ The first incremental system most people ever touched was a **spreadsheet**. Cha
 cell, dependents recompute in dependency order, nothing else recalculates. Nobody wrote
 a callback. No cell computed twice.
 
-> **Speaker note.** The spreadsheet is the best on-ramp in the whole talk: everyone in
+> **Speaker note.** The spreadsheet is the best on-ramp in the talk: everyone in
 > the room has used one, and it makes "cold" concrete in five seconds. Use it before any
 > vocabulary.
 
@@ -483,15 +483,15 @@ This is ML-family history, and the room should hear that it is not invented here
 - **Clef's `Incremental<'T>`**: the same inheritance, made *intrinsic* rather than
   supplied by a package.
 
-> **Speaker note.** Naming this lineage is not modesty, it is credibility. The people
+> **Speaker note.** Naming this lineage is credibility, not modesty. The people
 > most likely to challenge you are the people who know Acar's thesis. Claiming the
-> inheritance openly makes you one of them rather than a stranger to it.
+> inheritance openly makes you one of them rather than a stranger.
 
 ---
 
 ### Slide: The projection, or actors already draw this graph
 
-The observation the whole masthead rests on:
+The observation the masthead rests on:
 
 > Read an actor system through Erlang-shaped glasses and you see mailboxes, supervision,
 > delivery. Read the **same** system cold and a different structure surfaces.
@@ -557,7 +557,7 @@ The single best image in the talk. Draw it.
 
 Note the word doing the work in the first two rows. **Shape**, not substance.
 
-> **Speaker note.** The closing move of Act II, and it sets up the whole close:
+> **Speaker note.** The closing move of Act II, and it sets up the close:
 > *"Every plank got replaced. Above the water I replaced them with planks of the same
 > shape, so you'd still know how to sail her. Below the water nothing survived, and the
 > masthead was rebuilt entirely. Now, does she float?"*

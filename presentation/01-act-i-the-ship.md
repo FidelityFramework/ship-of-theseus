@@ -12,7 +12,7 @@ RGB following.
 > **Speaker note.** Do not explain it yet. Let it run while you say your name.
 > One line only: *"That board is running a functional program. No Verilog, no VHDL, no
 > hardware-specific syntax in the source. I'll come back to it at the end."*
-> Then switch to slides. Total: twenty seconds. Resist elaborating: the whole value is
+> Then switch to slides. Total: twenty seconds. Resist elaborating: the value is
 > the unanswered question you leave hanging for the next forty minutes.
 
 ---
@@ -61,7 +61,7 @@ What I showed in August 2025:
 - A 5.5 KB native `hello world` against .NET AOT's 3.5 MB
 - The promise of *"and beyond"*: GPU, and dataflow architectures past von Neumann
 
-> **Speaker note.** Move fast. The room that was here last year remembers; the room that
+> **Speaker note.** Move fast. The room that was here last year remembers. The room that
 > wasn't only needs the shape. Do **not** re-run the hello-world size comparison: it
 > was last year's punchline and repeating it spends three minutes buying nothing.
 
@@ -78,8 +78,8 @@ Strip the technology names off and the 2025 thesis reads:
 That sentence contains no F#, no F\*, no Firefly. **That is the form.** Everything
 else was a plank.
 
-> **Speaker note.** This is the hinge of the whole talk. Deliver it slowly. Everything
-> in Act II is "we replaced a plank"; everything in Act III is "the form held."
+> **Speaker note.** This is the hinge of the talk. Deliver it slowly. Everything
+> in Act II is "we replaced a plank". Everything in Act III is "the form held."
 
 ---
 
@@ -107,7 +107,7 @@ A year on, that edge is **longer, and it is a different kind of edge**:
 
 ## Slide: What changed my mind about the surface
 
-The thing that forced the language question was not aesthetics. It was **units**.
+The thing that forced the language question was **units**, not aesthetics.
 
 - In F#, units of measure are compiled away: zero cost, and a genuine strength.
 - On a microcontroller through the .NET runtime, they become state machines inside
@@ -115,7 +115,7 @@ The thing that forced the language question was not aesthetics. It was **units**
 - What I needed was for dimension to survive **into the lowering**, so the compiler can
   still reason about it when it is choosing a bit width for an FPGA.
 
-That is not a library problem. That is a type-universe problem.
+That is a type-universe problem rather than a library problem.
 
 > **Speaker note.** This is the cleanest bridge into Act II because it is concrete,
 > it is a real limitation rather than a slight, and it leads directly to the Native Type

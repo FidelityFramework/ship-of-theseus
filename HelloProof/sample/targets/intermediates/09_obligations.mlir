@@ -1,5 +1,5 @@
 module @obligations {
-  // storage_comma_space — storage for ", " is exactly its logical length 2 plus one terminator byte (3 = 2 + 1)
+  // storage_comma_space: storage for ", " is exactly its logical length 2 plus one terminator byte (3 = 2 + 1)
   // born at: /home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:33
   smt.solver () : () -> () {
     smt.set_logic "QF_LIA"
@@ -15,7 +15,7 @@ module @obligations {
     smt.assert %v7
     smt.check sat {} unknown {} unsat {}
   }
-  // view_comma_space — the view handed to write() for ", " is exactly 2 bytes and strictly inside its 3-byte storage (the terminator is never written)
+  // view_comma_space: the view handed to write() for ", " is exactly 2 bytes and strictly inside its 3-byte storage (the terminator is never written)
   // born at: /home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:33
   smt.solver () : () -> () {
     smt.set_logic "QF_LIA"
@@ -32,7 +32,7 @@ module @obligations {
     smt.assert %v8
     smt.check sat {} unknown {} unsat {}
   }
-  // sentinel_comma_space — the final storage byte of ", " is the 0x00 terminator
+  // sentinel_comma_space: the final storage byte of ", " is the 0x00 terminator
   // born at: /home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:33
   smt.solver () : () -> () {
     smt.set_logic "QF_BV"
@@ -46,7 +46,7 @@ module @obligations {
     smt.assert %v5
     smt.check sat {} unknown {} unsat {}
   }
-  // storage_bang — storage for "!" is exactly its logical length 1 plus one terminator byte (2 = 1 + 1)
+  // storage_bang: storage for "!" is exactly its logical length 1 plus one terminator byte (2 = 1 + 1)
   // born at: /home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:41
   smt.solver () : () -> () {
     smt.set_logic "QF_LIA"
@@ -62,7 +62,7 @@ module @obligations {
     smt.assert %v7
     smt.check sat {} unknown {} unsat {}
   }
-  // view_bang — the view handed to write() for "!" is exactly 1 bytes and strictly inside its 2-byte storage (the terminator is never written)
+  // view_bang: the view handed to write() for "!" is exactly 1 bytes and strictly inside its 2-byte storage (the terminator is never written)
   // born at: /home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:41
   smt.solver () : () -> () {
     smt.set_logic "QF_LIA"
@@ -79,7 +79,7 @@ module @obligations {
     smt.assert %v8
     smt.check sat {} unknown {} unsat {}
   }
-  // sentinel_bang — the final storage byte of "!" is the 0x00 terminator
+  // sentinel_bang: the final storage byte of "!" is the 0x00 terminator
   // born at: /home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:41
   smt.solver () : () -> () {
     smt.set_logic "QF_BV"
@@ -93,7 +93,7 @@ module @obligations {
     smt.assert %v5
     smt.check sat {} unknown {} unsat {}
   }
-  // storage_hello — storage for "Hello" is exactly its logical length 5 plus one terminator byte (6 = 5 + 1)
+  // storage_hello: storage for "Hello" is exactly its logical length 5 plus one terminator byte (6 = 5 + 1)
   // born at: /home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:15:25
   smt.solver () : () -> () {
     smt.set_logic "QF_LIA"
@@ -109,7 +109,7 @@ module @obligations {
     smt.assert %v7
     smt.check sat {} unknown {} unsat {}
   }
-  // view_hello — the view handed to write() for "Hello" is exactly 5 bytes and strictly inside its 6-byte storage (the terminator is never written)
+  // view_hello: the view handed to write() for "Hello" is exactly 5 bytes and strictly inside its 6-byte storage (the terminator is never written)
   // born at: /home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:15:25
   smt.solver () : () -> () {
     smt.set_logic "QF_LIA"
@@ -126,7 +126,7 @@ module @obligations {
     smt.assert %v8
     smt.check sat {} unknown {} unsat {}
   }
-  // sentinel_hello — the final storage byte of "Hello" is the 0x00 terminator
+  // sentinel_hello: the final storage byte of "Hello" is the 0x00 terminator
   // born at: /home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:15:25
   smt.solver () : () -> () {
     smt.set_logic "QF_BV"
@@ -140,7 +140,7 @@ module @obligations {
     smt.assert %v5
     smt.check sat {} unknown {} unsat {}
   }
-  // storage_enter_your_name — storage for "Enter your name: " is exactly its logical length 17 plus one terminator byte (18 = 17 + 1)
+  // storage_enter_your_name: storage for "Enter your name: " is exactly its logical length 17 plus one terminator byte (18 = 17 + 1)
   // born at: /home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:19:18
   smt.solver () : () -> () {
     smt.set_logic "QF_LIA"
@@ -156,7 +156,7 @@ module @obligations {
     smt.assert %v7
     smt.check sat {} unknown {} unsat {}
   }
-  // view_enter_your_name — the view handed to write() for "Enter your name: " is exactly 17 bytes and strictly inside its 18-byte storage (the terminator is never written)
+  // view_enter_your_name: the view handed to write() for "Enter your name: " is exactly 17 bytes and strictly inside its 18-byte storage (the terminator is never written)
   // born at: /home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:19:18
   smt.solver () : () -> () {
     smt.set_logic "QF_LIA"
@@ -173,7 +173,7 @@ module @obligations {
     smt.assert %v8
     smt.check sat {} unknown {} unsat {}
   }
-  // sentinel_enter_your_name — the final storage byte of "Enter your name: " is the 0x00 terminator
+  // sentinel_enter_your_name: the final storage byte of "Enter your name: " is the 0x00 terminator
   // born at: /home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:19:18
   smt.solver () : () -> () {
     smt.set_logic "QF_BV"
@@ -187,7 +187,7 @@ module @obligations {
     smt.assert %v5
     smt.check sat {} unknown {} unsat {}
   }
-  // layout_user_strings — the 4 user string storages, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly 29 bytes
+  // layout_user_strings: the 4 user string storages, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly 29 bytes
   // born at: HelloWorld.clef (all reachable string literals)
   smt.solver () : () -> () {
     smt.set_logic "QF_LIA"

@@ -7,7 +7,7 @@ A compiler turns source code into a program through a long series of rewrites, a
 The compiler emits [`../sample/targets/intermediates/06b_obligations.smt2`](../sample/targets/intermediates/06b_obligations.smt2) during compilation. The [`storage_hello` scope](../sample/targets/intermediates/06b_obligations.smt2#L55), verbatim:
 
 ```smt2
-; storage_hello — storage for "Hello" is exactly its logical length 5 plus one terminator byte (6 = 5 + 1)
+; storage_hello: storage for "Hello" is exactly its logical length 5 plus one terminator byte (6 = 5 + 1)
 ; born at: /home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:15:25
 (set-logic QF_LIA)
 (declare-const storage_hello Bool)

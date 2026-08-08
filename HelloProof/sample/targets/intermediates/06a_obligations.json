@@ -1,5 +1,5 @@
 {
-  "description": "Proof obligations coeffect \u2014 born in the PSG, design-time form",
+  "description": "Proof obligations coeffect: born in the PSG, design-time form",
   "obligations": [
     {
       "id": "storage_comma_space",

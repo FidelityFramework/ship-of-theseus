@@ -1,4 +1,4 @@
-; storage_comma_space — storage for ", " is exactly its logical length 2 plus one terminator byte (3 = 2 + 1)
+; storage_comma_space: storage for ", " is exactly its logical length 2 plus one terminator byte (3 = 2 + 1)
 ; born at: /home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:33
 (set-logic QF_LIA)
 (declare-const storage_comma_space Bool)
@@ -7,7 +7,7 @@
 (check-sat)
 (reset)
 
-; view_comma_space — the view handed to write() for ", " is exactly 2 bytes and strictly inside its 3-byte storage (the terminator is never written)
+; view_comma_space: the view handed to write() for ", " is exactly 2 bytes and strictly inside its 3-byte storage (the terminator is never written)
 ; born at: /home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:33
 (set-logic QF_LIA)
 (declare-const view_comma_space Bool)
@@ -16,7 +16,7 @@
 (check-sat)
 (reset)
 
-; sentinel_comma_space — the final storage byte of ", " is the 0x00 terminator
+; sentinel_comma_space: the final storage byte of ", " is the 0x00 terminator
 ; born at: /home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:33
 (set-logic QF_BV)
 (declare-const sentinel_comma_space Bool)
@@ -25,7 +25,7 @@
 (check-sat)
 (reset)
 
-; storage_bang — storage for "!" is exactly its logical length 1 plus one terminator byte (2 = 1 + 1)
+; storage_bang: storage for "!" is exactly its logical length 1 plus one terminator byte (2 = 1 + 1)
 ; born at: /home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:41
 (set-logic QF_LIA)
 (declare-const storage_bang Bool)
@@ -34,7 +34,7 @@
 (check-sat)
 (reset)
 
-; view_bang — the view handed to write() for "!" is exactly 1 bytes and strictly inside its 2-byte storage (the terminator is never written)
+; view_bang: the view handed to write() for "!" is exactly 1 bytes and strictly inside its 2-byte storage (the terminator is never written)
 ; born at: /home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:41
 (set-logic QF_LIA)
 (declare-const view_bang Bool)
@@ -43,7 +43,7 @@
 (check-sat)
 (reset)
 
-; sentinel_bang — the final storage byte of "!" is the 0x00 terminator
+; sentinel_bang: the final storage byte of "!" is the 0x00 terminator
 ; born at: /home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:12:41
 (set-logic QF_BV)
 (declare-const sentinel_bang Bool)
@@ -52,7 +52,7 @@
 (check-sat)
 (reset)
 
-; storage_hello — storage for "Hello" is exactly its logical length 5 plus one terminator byte (6 = 5 + 1)
+; storage_hello: storage for "Hello" is exactly its logical length 5 plus one terminator byte (6 = 5 + 1)
 ; born at: /home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:15:25
 (set-logic QF_LIA)
 (declare-const storage_hello Bool)
@@ -61,7 +61,7 @@
 (check-sat)
 (reset)
 
-; view_hello — the view handed to write() for "Hello" is exactly 5 bytes and strictly inside its 6-byte storage (the terminator is never written)
+; view_hello: the view handed to write() for "Hello" is exactly 5 bytes and strictly inside its 6-byte storage (the terminator is never written)
 ; born at: /home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:15:25
 (set-logic QF_LIA)
 (declare-const view_hello Bool)
@@ -70,7 +70,7 @@
 (check-sat)
 (reset)
 
-; sentinel_hello — the final storage byte of "Hello" is the 0x00 terminator
+; sentinel_hello: the final storage byte of "Hello" is the 0x00 terminator
 ; born at: /home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:15:25
 (set-logic QF_BV)
 (declare-const sentinel_hello Bool)
@@ -79,7 +79,7 @@
 (check-sat)
 (reset)
 
-; storage_enter_your_name — storage for "Enter your name: " is exactly its logical length 17 plus one terminator byte (18 = 17 + 1)
+; storage_enter_your_name: storage for "Enter your name: " is exactly its logical length 17 plus one terminator byte (18 = 17 + 1)
 ; born at: /home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:19:18
 (set-logic QF_LIA)
 (declare-const storage_enter_your_name Bool)
@@ -88,7 +88,7 @@
 (check-sat)
 (reset)
 
-; view_enter_your_name — the view handed to write() for "Enter your name: " is exactly 17 bytes and strictly inside its 18-byte storage (the terminator is never written)
+; view_enter_your_name: the view handed to write() for "Enter your name: " is exactly 17 bytes and strictly inside its 18-byte storage (the terminator is never written)
 ; born at: /home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:19:18
 (set-logic QF_LIA)
 (declare-const view_enter_your_name Bool)
@@ -97,7 +97,7 @@
 (check-sat)
 (reset)
 
-; sentinel_enter_your_name — the final storage byte of "Enter your name: " is the 0x00 terminator
+; sentinel_enter_your_name: the final storage byte of "Enter your name: " is the 0x00 terminator
 ; born at: /home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:19:18
 (set-logic QF_BV)
 (declare-const sentinel_enter_your_name Bool)
@@ -106,7 +106,7 @@
 (check-sat)
 (reset)
 
-; layout_user_strings — the 4 user string storages, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly 29 bytes
+; layout_user_strings: the 4 user string storages, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly 29 bytes
 ; born at: HelloWorld.clef (all reachable string literals)
 (set-logic QF_LIA)
 (declare-const layout_user_strings Bool)

@@ -1,4 +1,4 @@
-# Visuals — the ship sequence
+# Visuals: the ship sequence
 
 The Act II anatomy diagram, and the slide sequence that replaces its planks.
 
@@ -8,8 +8,8 @@ The Act II anatomy diagram, and the slide sequence that replaces its planks.
 
 **Do not generate one image per frame.** Image models do not reproduce a subject
 consistently across generations. Five prompts differing only in their labels will give you
-five subtly different ships — a different sheer line, a different number of planks, a
-different rudder — and the moment the hull changes shape between slides, the entire
+five subtly different ships (a different sheer line, a different number of planks, a
+different rudder), and the moment the hull changes shape between slides, the entire
 metaphor collapses. The audience is being asked to notice that *the ship did not change*.
 
 So:
@@ -31,7 +31,7 @@ Worth being deliberate about, because it is the reason this diagram earns a sequ
 rather than a single slide.
 
 The drawing never changes. Only the names do. By the last frame every label has been
-replaced and the ship is line-for-line the image you started with — which is the argument
+replaced and the ship is line-for-line the image you started with, which is the argument
 of the talk, made without a sentence of narration:
 
 > **Identity is in the form, not the material.**
@@ -46,19 +46,19 @@ close lands twice as hard.
 | file | what it is |
 | --- | --- |
 | `ship-base-prompt.md` | the generation prompt, with variants and a negative prompt |
-| `label-sequence.md` | the six frames — exact label text, anchor positions, transitions |
+| `label-sequence.md` | the six frames: exact label text, anchor positions, transitions |
 
 ---
 
 ## Deck mechanics
 
 - **Aspect** 16:9, ship centred, generous left/right margins for labels.
-- **Waterline** must sit at a consistent height — it is the horizontal the whole anatomy
+- **Waterline** must sit at a consistent height: it is the horizontal the whole anatomy
   hangs on. Consider drawing it yourself as a deck-native line over the image so it is
   crisp and you can extend it edge-to-edge.
 - **Colour** the demos are Braidpoint orange on black. Generate light-on-transparent so
   the ship sits on your dark background without a plate behind it.
-- **Transitions** cross-fade text only, ~400 ms. Do not animate the ship — any motion
+- **Transitions** cross-fade text only, ~400 ms. Do not animate the ship: any motion
   undercuts the "it did not change" point.
 - **The rudder handle label never fades.** That is the punchline of the close; it should
   be the one piece of text that is on screen unchanged from frame 0 to frame 5.

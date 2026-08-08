@@ -1,4 +1,4 @@
-# The base ship — generation prompt
+# The base ship: generation prompt
 
 Generate **once**. Everything else is text in the deck. See `README.md` for why.
 
@@ -8,7 +8,7 @@ Generate **once**. Everything else is text in the deck. See `README.md` for why.
 
 > A 2D side-profile technical line drawing of a small wooden sailing ship, rendered as
 > clean single-weight vector line art in the style of an engineering elevation or a patent
-> illustration. Strict orthographic side view — no perspective, no three-quarter angle.
+> illustration. Strict orthographic side view: no perspective, no three-quarter angle.
 >
 > A single straight horizontal waterline crosses the full width of the image at about
 > forty percent of the hull's height. The hull below the waterline is drawn completely
@@ -21,7 +21,7 @@ Generate **once**. Everything else is text in the deck. See `README.md` for why.
 >
 > At the bow, a carved figurehead on the prow. At the stern, a rudder drawn as two
 > connected parts: a tiller handle above deck level, and the rudder blade below the
-> waterline. One bare mast, no sails, no rigging detail — the hull is the subject.
+> waterline. One bare mast, no sails, no rigging detail: the hull is the subject.
 >
 > The ship rests in **dry dock**: a simple timber cradle of three or four angled shoring
 > posts supporting the hull below the waterline, drawn in the same line weight and clearly
@@ -42,22 +42,22 @@ Generate **once**. Everything else is text in the deck. See `README.md` for why.
 
 ## What the drawing must contain, checked against the anatomy
 
-If a generation is missing any of these, re-roll — the labels have nowhere to attach.
+If a generation is missing any of these, re-roll: the labels have nowhere to attach.
 
 | element | why it must be there | label it carries |
 | --- | --- | --- |
-| **figurehead at the prow** | the masthead — what the ship declares itself to be | concurrency substrate |
+| **figurehead at the prow** | the masthead: what the ship declares itself to be | concurrency substrate |
 | **waterline, edge to edge** | the whole anatomy hangs on it | the axis itself |
 | **countable planks above** | the visible, touchable surface | syntax, the handle |
 | **countable planks below** | what actually moves the ship | PSG, nanopass, lowering, proofs |
-| **tiller above deck** | the handle you grab | `MailboxProcessor` — *never changes* |
+| **tiller above deck** | the handle you grab | `MailboxProcessor` (*never changes*) |
 | **rudder blade below water** | what the handle is connected to | the braid: DCont + INet |
-| **dry-dock cradle** | she has not sailed yet — removed in the final frame | *(no label)* |
+| **dry-dock cradle** | she has not sailed yet (removed in the final frame) | *(no label)* |
 
 ### Why the cradle matters
 
 It is the cheapest possible launch. Because it is a **separate, non-overlapping** element,
-the final frame simply masks it out — no regeneration, no second image, and the hull stays
+the final frame simply masks it out: no regeneration, no second image, and the hull stays
 pixel-identical. She leaves the dock without the drawing changing.
 
 **Insist on non-overlapping in the generation.** If the shoring posts cross the hull lines,

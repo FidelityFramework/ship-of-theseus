@@ -1,10 +1,10 @@
-# Act II — The Planks and the Waterline
+# Act II: The Planks and the Waterline
 
 **0:16–0:34 (18 min).** Answers: *Which planks were replaced, and what forced each one?*
 
 Two disciplines govern this act:
 
-1. **Every plank gets a forcing function.** Not "we improved it" — *"here is the thing
+1. **Every plank gets a forcing function.** Not "we improved it": *"here is the thing
    that could not be done, and here is what had to change."* A replacement without a
    forcing function sounds like restlessness. With one, it sounds like engineering.
 2. **Sort by the waterline, not by chronology.** The audience cares about which parts
@@ -20,7 +20,7 @@ Before the plank list, give them the anatomy. This is the frame the whole act ha
 
 | part | what it is | what happened to it |
 | --- | --- | --- |
-| **Masthead** | what the ship declares itself to be | **rebuilt entirely** — concurrency |
+| **Masthead** | what the ship declares itself to be | **rebuilt entirely**: concurrency |
 | **Above the waterline** | the planks you can see and touch | **same shape, new wood** |
 | **Below the waterline** | what actually moves the ship | **nothing survived** |
 | **The rudder** | the handle you grab, and the blade you don't | **handle same, blade new** |
@@ -39,22 +39,22 @@ Before the plank list, give them the anatomy. This is the frame the whole act ha
 >
 > | depth | who you are comparing to | register |
 > | --- | --- | --- |
-> | above the waterline | **F#** — syntax, the handle, ergonomics | warm, lineage-respecting |
-> | below the waterline | **Rust** — what the analysis can see | technical, evidence-led |
+> | above the waterline | **F#**: syntax, the handle, ergonomics | warm, lineage-respecting |
+> | below the waterline | **Rust**: what the analysis can see | technical, evidence-led |
 > | masthead | nobody, really | it is its own thing |
 >
-> F# above, Rust below. Comparing F# on below-water properties is a category error — it
-> never tried to do this — and it reads as ungracious to a room that partly came for F#.
+> F# above, Rust below. Comparing F# on below-water properties is a category error (it
+> never tried to do this) and it reads as ungracious to a room that partly came for F#.
 
 ---
 
-## Above the waterline — recognizable, and visibly not the same
+## Above the waterline: recognizable, and visibly not the same
 
 ### Slide: You would know how to sail it
 
 - ML-family syntax, Hindley–Milner inference
 - Algebraic data types, computation expressions
-- `let mutable`, `while`, arrays — **multi-paradigm, not purist**
+- `let mutable`, `while`, arrays: **multi-paradigm, not purist**
 - The actor handle: spawn, post, reply
 
 ```fsharp
@@ -78,13 +78,13 @@ Four visible departures from F#, F\* and OCaml alike:
 
 **No nulls.** Everything optional is `option`. There is no `null`, no
 `Unchecked.defaultof`, no `isNull` guard. That uniformity is carried by the **flat
-closure** representation — the same choice that serves the concurrency substrate.
+closure** representation, the same choice that serves the concurrency substrate.
 
-**No OO — including the "O" in OCaml.** No classes, no inheritance, no object system.
+**No OO, including the "O" in OCaml.** No classes, no inheritance, no object system.
 Which means **no blind up-cast or down-cast**: no `:>`, no `:?>`, no boxing round-trip
 where a type is asserted rather than known.
 
-**Inference is better** — genuinely better than F#'s, because the type universe is native
+**Inference is better**: genuinely better than F#'s, because the type universe is native
 rather than syntactic.
 
 **But the setup carries weight.** Dimensional types mean `Fidelity.Physics` and its kin
@@ -109,30 +109,30 @@ The board is an `open`. The hardware design is a **record**.
 > **Speaker note.** That last code block does a lot of work and it is worth dwelling on
 > for fifteen seconds: *"That's the FPGA design. It's a record with three fields. The
 > board is a module you open. There is no hardware syntax here because hardware isn't a
-> syntax — it's a target."* It also pre-loads Act III so the HelloArty demo needs less
+> syntax: it's a target."* It also pre-loads Act III so the HelloArty demo needs less
 > setup when you get there.
 >
 > The no-null / no-cast pair is the slide the F# people will react to most. Two costs
-> they pay daily, gone — and gone *because* of a representation choice below the water,
+> they pay daily, gone, and gone *because* of a representation choice below the water,
 > not because of a lint rule.
 
 ---
 
-## Below the waterline — nothing survived
+## Below the waterline: nothing survived
 
 ### Slide: The four hull planks
 
 | 2025 | 2026 | forced by |
 | --- | --- | --- |
-| F# surface | **Clef** — own grammar and semantics | dimension must survive lowering |
+| F# surface | **Clef**: own grammar and semantics | dimension must survive lowering |
 | F# Compiler Services | **NTU + PSG** | `SynType` cannot describe a native type |
 | Firefly | **Composer** | the middle end became the product |
 | F\* alongside | **obligations carried in-band** | proofs must ride the lowering, not sit beside it |
 
-### Plank 1 — the type universe
+### Plank 1: the type universe
 
 F# Compiler Services hands you a *syntactic* type. It knows `int`. It does not know
-*32-bit two's complement, this alignment, this target* — and it certainly does not know
+*32-bit two's complement, this alignment, this target*, and it certainly does not know
 *this value is in metres*.
 
 For CPU codegen you can paper over that. For an FPGA you cannot: the compiler must infer
@@ -142,13 +142,13 @@ a **bit width**, and a width is a fact about range and dimension, not about synt
 > universe is your own, the language is your own. The surface syntax was the last thing
 > to change, not the first."*
 
-### Plank 2 — two graphs, not one
+### Plank 2: two graphs, not one
 
 Control flow lowers toward LLVM. Data flow lowers toward GPU and FPGA. A pipeline with
 only control flow cannot express the second. The **PSG** carries both in parallel.
 
 **And the thing that builds it has a name: Baker.** CCS and Baker are a nanopass front
-end — elaboration and saturation — producing a PSG that is witnessed and lowered to MLIR.
+end (elaboration and saturation) producing a PSG that is witnessed and lowered to MLIR.
 Three layers of combinator: primitives, patterns, recipes.
 
 ---
@@ -157,8 +157,8 @@ Three layers of combinator: primitives, patterns, recipes.
 
 Saturation has a **fold at two levels**, and the duality is not a coincidence:
 
-- **Combinator level** — `foldRight`/`foldLeft` *build* PSG sub-trees
-- **Orchestration level** — the saturation pass *is itself* a fold over decomposition sites
+- **Combinator level**: `foldRight`/`foldLeft` *build* PSG sub-trees
+- **Orchestration level**: the saturation pass *is itself* a fold over decomposition sites
 
 Which is what makes it fan out:
 
@@ -174,21 +174,21 @@ Which is what makes it fan out:
                   Saturated PSG
 ```
 
-**Three properties make that safe** — and they are the same three that make anything
+**Three properties make that safe**, and they are the same three that make anything
 safely parallel:
 
 | property | why it holds |
 | --- | --- |
 | **disjoint sites** | each application is a unique node; workers never compete |
-| **additive results** | workers produce *new* nodes — no mutation of existing structure |
+| **additive results** | workers produce *new* nodes: no mutation of existing structure |
 | **commutative merge** | apply order does not matter, up to node-ID assignment |
 
 > **Speaker note.** Two beats worth having, and both are short.
 >
-> *"The compiler folds its results back in through a MailboxProcessor — the same actor
+> *"The compiler folds its results back in through a MailboxProcessor, the same actor
 > construct the language hands you. It's written in the idiom it compiles."*
 >
-> And the status clause, unprompted: *"The PSG and Baker are built and running — that's
+> And the status clause, unprompted: *"The PSG and Baker are built and running: that's
 > what produced both demos. **Multi-threaded** saturation is what those three properties
 > are for; the primitives are in place and it isn't settled yet."*
 
@@ -196,12 +196,12 @@ safely parallel:
 
 ### Slide: The feedback loop this is really for
 
-The prize is not throughput. It is **incremental compilation scope** — recompiling the
+The prize is not throughput. It is **incremental compilation scope**: recompiling the
 region a change actually touched, rather than the program.
 
 Two places that pays:
 
-- **design time** — the analysis that flags a deep combinational chain arrives while you
+- **design time**: the analysis that flags a deep combinational chain arrives while you
   type, not after synthesis
 - **the build cycle** — when a change reaches the lower strata of the middle and back
   ends, you re-derive what moved

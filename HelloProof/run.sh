@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# HelloProof — one command, the whole trail.
+# HelloProof: one command, the whole trail.
 #
 #   compile (pinned Composer snapshot, -k)
 #     → compiler generates proof obligations (06a ledger, 06b SMT-LIB, 09 smt-dialect MLIR)
@@ -7,7 +7,7 @@
 #     → build-time dispatch   (mlir-opt / mlir-translate --export-smtlib / cvc5 on 09)
 #     → harness extended obligations (emitted MLIR + ELF analysis)
 #     → per-obligation Alethe certificates
-#     → Rocq coda (targets/rocq/MemoryMap.v — obligations reproved in the ELF binary)
+#     → Rocq coda (targets/rocq/MemoryMap.v: obligations reproved in the ELF binary)
 #
 # Everything is pre-built and captured before travel. Nothing compiles on site.
 set -euo pipefail

@@ -1,6 +1,6 @@
-# The label sequence — eight frames
+# The label sequence: eight frames
 
-One ship image. Eight slides. Only text moves — until the last one, where she launches.
+One ship image. Eight slides. Only text moves, until the last one, where she launches.
 
 Every frame uses the **identical** ship asset. Duplicate the slide, change the text boxes,
 set a cross-fade on the text only.
@@ -10,7 +10,7 @@ set a cross-fade on the text only.
 ## Anchor positions
 
 Place eight text boxes once, on frame 0, and never move them again. Leader lines from each
-label to its element — thin, same weight as the drawing.
+label to its element: thin, same weight as the drawing.
 
 | # | anchor | side | position |
 | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ label to its element — thin, same weight as the drawing.
 
 ---
 
-## Frame 0 — the 2025 ship
+## Frame 0: the 2025 ship
 
 Introduce the anatomy. Say the waterline out loud before any label lands.
 
@@ -47,7 +47,7 @@ Introduce the anatomy. Say the waterline out loud before any label lands.
 
 ---
 
-## Frame 1 — above the waterline
+## Frame 1: above the waterline
 
 Cross-fade **2** only.
 
@@ -55,12 +55,12 @@ Cross-fade **2** only.
 | --- | --- | --- |
 | 2 | ~~F# surface~~ | **Clef** |
 
-> *"Same shape. New wood. If you write F#, you'd still know how to sail her — but look
+> *"Same shape. New wood. If you write F#, you'd still know how to sail her, but look
 > closely and it isn't the same plank."*
 
 ---
 
-## Frame 2 — the front end
+## Frame 2: the front end
 
 Cross-fade **4**.
 
@@ -72,19 +72,19 @@ Cross-fade **4**.
 
 ---
 
-## Frame 3 — the middle end
+## Frame 3: the middle end
 
 Cross-fade **5**.
 
 | # | from | to |
 | --- | --- | --- |
-| 5 | ~~Firefly~~ | **Composer — nanopass, witnessed lowering** |
+| 5 | ~~Firefly~~ | **Composer: nanopass, witnessed lowering** |
 
 > *"The middle end stopped being plumbing and became the product."*
 
 ---
 
-## Frame 4 — verification
+## Frame 4: verification
 
 Cross-fade **6**.
 
@@ -96,21 +96,21 @@ Cross-fade **6**.
 
 ---
 
-## Frame 5 — the masthead and the rudder blade
+## Frame 5: the masthead and the rudder blade
 
 Cross-fade **1** and **8** together. This is the biggest single change and it lands last.
 
 | # | from | to |
 | --- | --- | --- |
 | 1 | ~~async + agents~~ | **thunk · lazy · flat closures · `Incremental<'T>` · cold by default** |
-| 8 | ~~.NET thread pool~~ | **the braid — DCont + INet** |
+| 8 | ~~.NET thread pool~~ | **the braid: DCont + INet** |
 
 > *"The masthead is what a ship declares itself to be. That's the part I rebuilt entirely.
-> And the rudder — you grab the same handle. What it's connected to is nothing like F#."*
+> And the rudder: you grab the same handle. What it's connected to is nothing like F#."*
 
 ---
 
-## Frame 6 — the handle
+## Frame 6: the handle
 
 **No cross-fade.** Dim every label to 30% except **7**, which stays full.
 
@@ -122,15 +122,15 @@ Cross-fade **1** and **8** together. This is the biggest single change and it la
 > **Every plank replaced. One year.**
 
 > **Speaker note.** *"That label has been on screen since the first frame. It's the only
-> thing I didn't change — and it's the only part you'd have your hands on."*
+> thing I didn't change, and it's the only part you'd have your hands on."*
 
 ---
 
-## Frame 7 — she leaves the dock
+## Frame 7: she leaves the dock
 
 **The payoff, and the only frame where the image changes.**
 
-- **Remove the dry-dock cradle.** Mask it out — nothing else moves.
+- **Remove the dry-dock cradle.** Mask it out: nothing else moves.
 - The waterline now reads as water rather than as a reference line.
 - All labels off, or heavily dimmed.
 
@@ -139,18 +139,18 @@ Caption:
 > **The planks were replaced so she could sail.**
 
 > **Speaker note.** This is the whole talk in one image change, and it is why the hull was
-> never animated before now — six frames of *nothing moving* is what makes this land.
+> never animated before now: six frames of *nothing moving* is what makes this land.
 >
 > *"Here's the thing about the Ship of Theseus. Everyone remembers the paradox and forgets
 > why the ship was preserved in the first place: because it kept being sailed. Planks get
 > replaced because a vessel is in service. If we're arguing about whether it's the same
 > ship, we're both standing on the dock."*
 >
-> Then straight into **ThreeBody** — this frame is its setup, not a conclusion.
+> Then straight into **ThreeBody**: this frame is its setup, not a conclusion.
 
 **Mechanically:** the cradle must be its own layer or a clean masked region. If it
 overlaps the hull lines, masking leaves holes in the planking. See
-`ship-base-prompt.md` — the generation prompt asks for touching-but-not-overlapping for
+`ship-base-prompt.md`: the generation prompt asks for touching-but-not-overlapping for
 exactly this reason.
 
 ---

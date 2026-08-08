@@ -169,7 +169,7 @@
       "kind": "input-copy-bound",
       "logic": "QF_LIA",
       "source": "07_output.mlir:15 (readln copy size)",
-      "statement": "for ANY successful read of r bytes (1 \u003C= r \u003C= 1024), the trimmed copy allocates r-1 bytes, which stays within the 1024-byte input bound \u2014 a symbolic theorem over all runs, not a constant check"
+      "statement": "for ANY successful read of r bytes (1 \u003C= r \u003C= 1024), the trimmed copy allocates r-1 bytes, which stays within the 1024-byte input bound: a symbolic theorem over all runs, not a constant check"
     }
   ],
   "sample": "sample/HelloWorld.fs"

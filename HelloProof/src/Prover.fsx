@@ -1,4 +1,4 @@
-/// HelloProof — proof obligations for a compiled Clef program, dispatched twice.
+/// HelloProof: proof obligations for a compiled Clef program, dispatched twice.
 ///
 /// Design time:  obligations are born in the PSG (with source positions) and the
 ///               compiler's own intermediates, emitted as SMT-LIB 2, discharged by cvc5.
@@ -29,7 +29,7 @@ let interDir = Path.Combine(sampleDir, "targets", "intermediates")
 let binPath = Path.Combine(sampleDir, "targets", "helloworld")
 let outDir = Path.Combine(root, "targets")
 // certificates: the design-time (PSG) and build-time (lowering) sets live in
-// separate directories (12 ids overlap by design — same obligations, two
+// separate directories (12 ids overlap by design: same obligations, two
 // provenances), and the tree is rebuilt each run so no stale certs survive
 let certRoot = Path.Combine(outDir, "certs")
 let harnessCertDir = Path.Combine(certRoot, "build-time")
@@ -155,7 +155,7 @@ let slug (g: Global) =
         let words = Regex.Matches(c.ToLowerInvariant(), "[a-z0-9]+") |> Seq.map (fun m -> m.Value) |> Seq.truncate 3
         if Seq.isEmpty words then g.Name else String.Join("_", words)
 
-// slugs are display names, not identities — uniquify so distinct globals with
+// slugs are display names, not identities: uniquify so distinct globals with
 // colliding slugs ("hello world" vs "Hello, World") never share an anchor name
 let slugOf =
     let seen = System.Collections.Generic.Dictionary<string, int>()
@@ -327,7 +327,7 @@ let obligations =
                          "smt.assert %neg" ] }
         yield { Id = "read_copy_bound"
                 Kind = "input-copy-bound"; Logic = "QF_LIA"
-                Statement = sprintf "for ANY successful read of r bytes (1 <= r <= %d), the trimmed copy allocates r-1 bytes, which stays within the %d-byte input bound — a symbolic theorem over all runs, not a constant check" readLen readLen
+                Statement = sprintf "for ANY successful read of r bytes (1 <= r <= %d), the trimmed copy allocates r-1 bytes, which stays within the %d-byte input bound: a symbolic theorem over all runs, not a constant check" readLen readLen
                 Source = mlirAt copyLine "readln copy size"
                 Smt = [ "(declare-const r Int)"
                         "(assert (>= r 1))"
@@ -383,7 +383,7 @@ let smtText =
     obligations
     |> List.map (fun ob ->
         String.Join("\n",
-            [ sprintf "; %s — %s" ob.Id ob.Statement
+            [ sprintf "; %s: %s" ob.Id ob.Statement
               sprintf "; born at: %s" ob.Source
               sprintf "(set-logic %s)" ob.Logic
               sprintf "(declare-const %s Bool)" ob.Id ]
@@ -402,7 +402,7 @@ let mlirFile = Path.Combine(outDir, "obligations.mlir")
 let mlirModule =
     let scope (ob: Obligation) =
         String.Join("\n",
-            [ sprintf "// %s — %s" ob.Id ob.Statement
+            [ sprintf "// %s: %s" ob.Id ob.Statement
               sprintf "// born at: %s" ob.Source
               "smt.solver () : () -> () {"
               sprintf "  smt.set_logic \"%s\"" ob.Logic ]
@@ -445,7 +445,7 @@ let certResults =
 
 // ================================================================ 7. DESIGN-TIME OBLIGATIONS (PSG)
 // The ProofObligations nanopass in Composer births these; SMTTransfer emits the
-// build-time form. The harness only DISPATCHES — nothing here is synthesized.
+// build-time form. The harness only DISPATCHES: nothing here is synthesized.
 
 type CompilerOb = { Id: string; Statement: string; Source: string; Logic: string }
 
@@ -489,7 +489,7 @@ let compilerCerts =
     File.ReadAllText(compilerSmtPath).Split("\n\n")
     |> Array.toList
     |> List.choose (fun scopeText ->
-        // each scope's header comment is "; <id> — <statement>"
+        // each scope's header comment is "; <id>: <statement>"
         let idm = Regex.Match(scopeText, "; ([a-z0-9_]+) —")
         if not idm.Success then None else
         let id = idm.Groups[1].Value
@@ -504,7 +504,7 @@ let compilerCerts =
 // ================================================================ 8. ROCQ CODA
 // The binary's ACTUAL memory map, extracted from the ELF and stated as Rocq
 // definitions; the obligations reproved against those concrete addresses by
-// lia/reflexivity. Independent re-verification — the form a certification lab
+// lia/reflexivity. Independent re-verification: the form a certification lab
 // would run with its own tools.
 
 let rocqDir = Path.Combine(outDir, "rocq")
@@ -534,7 +534,7 @@ let rocqText =
         [ for (addr, size) in paddingRegions ->
             let bytes = [| for i in 0 .. size - 1 -> rodataBytes[int (addr - rodataAddr) + i] |]
             if bytes |> Array.exists ((<>) 0) then
-                failwithf "padding at 0x%x is not zero-filled — rodata accounting is wrong" addr
+                failwithf "padding at 0x%x is not zero-filled: rodata accounting is wrong" addr
             (addr, size, bytes) ]
     let allExtents =
         (namedExtents
@@ -545,7 +545,7 @@ let rocqText =
         "rodata_addr, rodata_size, "
         + String.Join(", ", allExtents |> List.collect (fun e -> [extName e + "_addr"; extName e + "_size"]))
 
-    line "(* HelloProof — the compiled binary's memory map, extracted from the ELF,"
+    line "(* HelloProof: the compiled binary's memory map, extracted from the ELF,"
     line "   with the compiler's proof obligations reproved against it in Rocq."
     line "   Generated by Prover.fsx from readelf/objdump of targets/helloworld. *)"
     line ""
@@ -584,7 +584,7 @@ let rocqText =
     line ""
     line "(* extents in address order tile the section exactly: the first starts"
     line "   at the base, each begins where the previous ends, the last ends at"
-    line "   the section limit — 'every byte accounted' as a theorem, not a sum *)"
+    line "   the section limit: 'every byte accounted' as a theorem, not a sum *)"
     line "Lemma rodata_tiled :"
     let tilingParts =
         [ sprintf "  %s_addr = rodata_addr" (extName allExtents[0]) ]
@@ -649,7 +649,7 @@ let rocqStatus =
 
 // ================================================================ 9. SUMMARY
 
-// ── Thuja ANSI bridge — same pattern as Composer's CLI/Output.fs: Thuja's
+// ── Thuja ANSI bridge: same pattern as Composer's CLI/Output.fs: Thuja's
 // Color vocabulary bridged to SGR escapes, so the palette carries forward
 // to a TUI mode. NO_COLOR (https://no-color.org/) disables.
 let useColor = Environment.GetEnvironmentVariable "NO_COLOR" |> isNull

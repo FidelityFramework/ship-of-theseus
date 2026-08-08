@@ -1,6 +1,6 @@
 # HelloProof
 
-HelloProof compiles an simple Clef command line program to a native binary and carries proof obligations all the way to the binary. The compiler records the obligations as it compiles. cvc5 discharges them twice, once from compiler-emitted SMT-LIB and again at build time in MLIR. cvc5 *also* emits a certificate for every proof. Rocq then uses that to re-prove the results against the binary's **actual memory map**. One command runs the the entire gaunlet, including full compilation, proof exercise, and automated execution to show the console output, all in about seven seconds.
+HelloProof compiles a simple Clef command line program to a native binary and carries proof obligations all the way to the binary. The compiler records the obligations as it compiles. cvc5 discharges them twice, once from compiler-emitted SMT-LIB and again at build time in MLIR. cvc5 *also* emits a certificate for every proof. Rocq then uses that to re-prove the results against the binary's **actual memory map**. One command runs the entire gauntlet, including full compilation, proof exercise, and automated execution to show the console output, all in about seven seconds.
 
 ```fsharp
 module Examples.HelloWorldFullCurried

@@ -57,6 +57,10 @@ Funding: 1:00 from Act I (cut-list #1, and the unbuilt lineage-diagram asset at 
 - slide-materials.md:37: the obligations-in-band row points at a file that does not exist in this repo; replace with the real 09_obligations.mlir citation, status [have]. Add five capstone asset rows to the Close table ([make]: video, four stills). APPLY.
 - qa-preparation.md: rewrite the "how much actually runs" answer to lead with "thirty-one obligations, end to end, in about seven seconds, and you watched it", keeping the wait-for honesty clause verbatim. Add entries for unsat-is-good (crib sheet), who-checks-the-checker (trusted base ch.6), and the hoped-for question "what happens when a proof fails?" (sat arrives with a counterexample. The demo is falsifiable by a one-character edit). APPLY.
 
+## The Annotation Prop (sample/HelloWorld.fst)
+
+Two tabs in one folder: HelloWorld.fst, the 2025 shape (refinement types and contracts at every site, each tagged with the obligation id and CWE reference the 2026 build now generates for the same fact), and HelloWorld.clef, bare. The technical line the prop carries: dependent and refinement types force annotations because general inference is undecidable there, so the annotation burden is structural, and it undoes ML-style inference. Clef keeps full inference because the properties travel as generated obligations in decidable fragments beside the type system. Staging per the runbook rule: prefer a side-by-side still of the two files as a deck asset; a live editor flip is an extra rehearsed switch if wanted. Slot: the plank-4 correction beat ("I said you'd need dependent types; you don't") or the capstone setup slide. The spoken line is YOUR HAND.
+
 ## Targets Beyond CPU (Q&A ammunition)
 
 The generalization answer, grounded. Obligation birth is in CCS/PSG before targeting. The re-discharge is Alex in the Composer MiddleEnd, a parallel residual, also target-independent. Per target the work is one obligation vocabulary and one artifact extractor.

@@ -84,6 +84,81 @@ never offer the editor's green as the audit record: design-time discharge earns
 ergonomics, build-time regeneration earns evidence, and conflating the two loci is the
 trap the solver-trust questioner is holding (bank, solverTrust Q6).
 
+### Where the shift-left claim sits in the landscape
+
+Someone in this room uses Dafny or SPARK, and someone was in last year's talk watching
+F*'s language server. Know the landscape precisely, because underselling their tools
+loses the room and overselling yours loses it faster. As of my reading:
+
+| toolchain | design-time surface | who writes the spec | far end |
+| --- | --- | --- | --- |
+| CompCert (+ Valex) | none for your program: the theorem is the compiler's, paid once | nobody: no per-program properties exist | strong, within its scope |
+| CakeML | none: HOL4 theorem-prover work | proof engineers | theorem reaches the bytes; your properties are not in it |
+| seL4 / Isabelle | PIDE is a real prover IDE | a proof team, on a parallel artifact | binary validated, one program |
+| SPARK / GNATprove | editor-invoked prove-region, seconds to minutes | developer contracts and invariants | qualified, unproven compiler |
+| Dafny | genuinely strong: continuous caret verification | developer specs, heavy | extraction to C#/Java/Go, unverified |
+| F* | strong LSP, shown on this stage last year | heaviest: refinements, patterns, tactics | KaRaMeL extraction: the export gap |
+
+The pattern, stated as the answer shape: **the verified-compiler family has nothing
+per-program to shift left; the auto-active family shifted an annotation artifact left
+and left the export gap at its far end.** The claim here differs on both axes at once,
+and only both together are new.
+
+The question to expect from last year's audience: *"F* already gave you design-time
+proofs. What changed?"*
+
+> *"F*'s language server is the part I kept: I showed it here because the experience of
+> proofs arriving while you type is the right experience. Two things undid it for me.
+> The annotation burden: the proofs were about a specification artifact I had to write
+> and maintain beside the program. And the far end: what shipped left through an
+> extraction the proofs never followed. The design keeps the surface and removes both:
+> the obligations arise from the type substrate, with no annotation artifact beside the
+> program, and the same named obligations ride into the build and are re-discharged
+> against what was actually emitted. Dispatch through lowering is the part I could not
+> have had with F*, and it's the part this whole demo is about."*
+
+Deliver the Dafny and SPARK credit warmly if they come up: continuous verification in
+Dafny's IDE is the best in the field and SPARK is the industrial standard for this
+audience. The divergence is the same both times: their developer writes the
+specification; here the specification language was folded into the type system so the
+obligations exist without being authored, and that is also the honest answer to why the
+property classes are narrower than theirs.
+
+If the F*-and-Dafny kinship comes up, your discovery story is the sayable, not a
+lineage lecture. (Scan-only background, never delivered as your scholarship: the two
+are children of one MSR school, Eiffel's contract vocabulary automated by ESC/Java and
+given the weakest-precondition discipline by Spec# and Boogie, with F* joining from the
+ML refinement-type line. You did not walk that history and should not narrate it.)
+
+> *"Someone once attributed F*'s annotation pattern to Dafny inspiration. I have no
+> idea whether that's true, but it's how I found Dafny. And what I found was Leino's
+> school arriving at a conclusion I'd already reached on my own: automated discharge as
+> the only mode, no proof session as the escape hatch. That was a nice stamp on the
+> thesis. The step I take past it is enforcement: Dafny commits to automation, but its
+> specs can still wander to where the solver gives up; I restricted the property
+> language until discharge is decidable. Convergent direction, different strength."*
+
+The accuracy guard inside that answer: never say Dafny is decidable-only. Its spec
+language admits quantifiers and nonlinear arithmetic, and its users know its
+brittleness under quantifier instantiation firsthand. Automation-first is theirs;
+decidability-enforced is yours; the stamp is real at exactly that width.
+
+The structural contrast stands on its own, no history required:
+
+> *"Dafny keeps the specification in contracts beside the code. F* moves it into the
+> types, and you author it there. The move here is one rung further: the specification
+> folds into the type algebra itself, so for the core disciplines there is nothing to
+> author at all. Three rungs: contracts beside the code, specs in the types, specs in
+> the algebra. Each rung trades expressiveness for burden, and the third rung is why
+> the surface can be a language server instead of a proof session."*
+
+Two footnotes for accuracy under fire: Dafny does have subset types (predicate-
+constrained, with witnesses), so say "keeps specification in contracts," never "has no
+refinements." And your published Dafny commentary lives in the blog record (the rocq
+post makes the compiler-boundary point about it); the whitepapers' comparison set is
+F*, Idris, Agda, Lean, so credit the blog, not the papers, if asked where you've
+treated it.
+
 ---
 
 ## House positions: hold these consistently across every answer
@@ -114,6 +189,55 @@ trap the solver-trust questioner is holding (bank, solverTrust Q6).
    that one obligation set, not an editor approximation plus a real check later. Design
    time is the economics, build time is the evidence, and the editor's green is never
    offered as the audit record.
+
+---
+
+## The vocabulary card: solver, checker, prover, verifier
+
+Four words the room uses precisely. Position 1 depends on keeping them apart.
+
+- **Solver** (cvc5): a search engine. Hunts for a satisfying assignment; answers sat or
+  unsat. The answers are asymmetric: sat arrives with a model anyone can plug in and
+  confirm; unsat is a bare claim that the search was exhaustive. Your discharge is
+  refutation-based, so every passing verdict sits on the evidence-free side. That
+  asymmetry is the entire reason proof production exists; say it unprompted.
+- **Checker** (Carcara-class, for Alethe): verifies a found object. Walks a given
+  derivation step by step against a fixed rule set. No search, linear in proof size,
+  small enough to audit, qualify, or formally verify. This is what the trust story is
+  designed to bottom out in.
+- **Prover**: ambiguous, split it when you use it. An automated prover (Vampire, E) is
+  proof search, solver-shaped, big and untrusted. A proof assistant (Rocq, Isabelle,
+  Lean) is a construction environment wrapped around a checker: tactics may be
+  arbitrarily wild because a small kernel re-verifies everything they produce. That is
+  the de Bruijn criterion, and it is why "Rocq checked it" and "cvc5 said unsat" are
+  different species of sentence: the Rocq coda already lives on the checker side.
+- **Verifier**, in the eBPF sense: neither of the above. An analyzer that re-derives
+  properties itself from the delivered artifact, no certificate handed to it. That is
+  why eBPF is your model for independent re-judgment of the shipped thing, not for
+  certificate checking.
+
+The one-sentence version, and it is stage-worthy: *"Finding is exponential, checking is
+linear, and the whole trust strategy is arbitraging that asymmetry: do the hard search
+with a big untrusted engine, keep the trust in a small checker. Proof-carrying code,
+the de Bruijn criterion, and the qualify-a-small-checker move under DO-330 are the same
+insight in three literatures."*
+
+**The Rorschach rule.** Which term a questioner polices tells you their school before
+they tell you their employer. Treat a vocabulary objection as a diagnostic, not an
+attack, and answer from the matching station in their dialect:
+
+| the word they push on | their school | reach for |
+| --- | --- | --- |
+| "proof" for solver output | proof assistants (de Bruijn) | checker-not-solver; the Rocq coda |
+| "verified" | CompCert / seL4 / certification | the claim-shape trade; bucket discipline |
+| "certificate" | PCC and proof-production lineage | Alethe as terminal artifact; never in-flight |
+| "sound and complete" | logic and solver internals | fragment versus implementation, split cleanly |
+| "decidable," "polynomial" | complexity-aware | fragments chosen cheap; the latency budget |
+| "credit," "qualification" | DO-178C / ISO 26262 auditors | zero claimed today; the DO-330 map |
+| "witness" | PL and type theory | artifact terms; verification conditions in flight |
+
+It cuts the other way too: your nouns are being read the same way. The noun discipline
+in this file is not pedantry; it is what each school hears as a membership signal.
 
 ---
 

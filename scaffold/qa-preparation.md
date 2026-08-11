@@ -277,7 +277,7 @@ you cannot make on someone else's behalf.
 > *"No. I'm in platform systems there: I build the in-house AI tooling for the teams,
 > not the flight-critical work. What it gives me is a view of how people who compute
 > under those constraints actually build, and that's informed the direction here. But
-> this is SpeakEZ's work, not theirs."*
+> this is Braidpoint's work, not theirs."*
 
 See `background/candid-notes.md` §8. The risk is not misstatement. It is the inference
 the room draws if you leave the boundary unstated.

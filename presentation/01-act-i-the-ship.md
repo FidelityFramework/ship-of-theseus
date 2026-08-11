@@ -20,7 +20,7 @@ RGB following.
 ## Slide: Title
 
 **The Clef Programming Language: A Ship of Theseus Story**
-Houston Haynes · SpeakEZ Technologies · Carolina Code Conference 2026
+Houston Haynes · Braidpoint · Carolina Code Conference 2026
 
 > **Speaker note.** "Last year I stood here and showed you Firefly, an F# compiler
 > going native to CPU, GPU and beyond. This year almost none of that code still exists."

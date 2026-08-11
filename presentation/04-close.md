@@ -284,8 +284,8 @@ source documents named beneath it.
 
 ## Slide: Thank you / contact
 
-Houston Haynes · SpeakEZ Technologies · Asheville, NC
-`speakez.ai` · `clef-lang.com`
+Houston Haynes · Braidpoint · Asheville, NC
+`braidpoint.tech` · `clef-lang.com`
 
 QR codes: Clef site · Fixed-Point Scaffolding preprint · these demos' repos
 

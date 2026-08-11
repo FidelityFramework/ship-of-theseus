@@ -107,17 +107,46 @@ A year on, that edge is **longer, and it is a different kind of edge**:
 
 ## Slide: What changed my mind about the surface
 
-The thing that forced the language question was **units**, not aesthetics.
+The thing that forced the language question was **units**, not aesthetics. And the units thread has a provenance: **dimensional types were Don Syme's suggestion.**
+
+- The work is **Andrew Kennedy's**: dimension folded into type inference itself, checked and inferred like any other type. F# ships it as units of measure.
+- Years before that, Syme's call-out of **Wadler's "Theorems for Free!"** is what started this whole effort. Wadler showed that a type, on its own, yields theorems about the code it governs: proofs nobody sat down to write.
+
+What the thread ran into:
 
 - In F#, units of measure are compiled away: zero cost, and a genuine strength.
-- On a microcontroller through the .NET runtime, they become state machines inside
-  allocated runtime units: real cost, at exactly the tier that cannot afford it.
-- What I needed was for dimension to survive **into the lowering**, so the compiler can
-  still reason about it when it is choosing a bit width for an FPGA.
+- On a microcontroller through the .NET runtime, they become state machines inside allocated runtime units: real cost, at exactly the tier that cannot afford it.
+- What I needed was for dimension to survive **into the lowering**, so the compiler can still reason about it when it is choosing a bit width for an FPGA.
 
 That is a type-universe problem rather than a library problem.
 
-> **Speaker note.** This is the cleanest bridge into Act II because it is concrete,
-> it is a real limitation rather than a slight, and it leads directly to the Native Type
-> Universe. It also plants dimensional types, which Act III's fixed-point renderer pays
-> off: no floats anywhere in that image.
+> **Speaker note.** The provenance is the strongest shared-edge evidence in the act: the person most identified with F# supplied both seeds, the proof idea and the type idea. Spoken plainly: *"Dimensional types were Don Syme's suggestion — Andrew Kennedy's work, the same work F# ships as units of measure. And it wasn't the first of his pointers to land. His call-out of Wadler's 'Theorems for Free' years earlier is what started all of this for me: the idea that a type can hand you a proof you never had to write. So the departure didn't begin as a rejection of F#. It began as two of Don Syme's suggestions, taken seriously. Where I took them is mine to answer for, not his."* The last clause is load-bearing: pointers are not endorsement, and the room must not leave thinking you claimed one.
+>
+> The two pointers meet in the DTS+DMM whitepaper: a dimension variable is a type variable the program cannot inspect, so dimensional consistency arrives as one of Wadler's free theorems. One sentence of that on stage at most; the paper carries the rest.
+>
+> This is the cleanest bridge into Act II because it is concrete, it is a real limitation rather than a slight, and it leads directly to the Native Type Universe. It also plants dimensional types, which Act III's fixed-point renderer pays off: no floats anywhere in that image.
+
+---
+
+## Slide: The thread ends in memory
+
+Dimension sits at the head of a chain, and each link consumes the one before it:
+
+| link | determines |
+| --- | --- |
+| dimension | the range a value can take |
+| range | numeric representation |
+| representation | word width, memory footprint |
+| footprint, plus escape | allocation strategy |
+
+Follow it to the end and the units thread is a **memory management** thread. That direction is why the whitepaper reads the way it does: *Dimensional Type Systems and Deterministic Memory Management*, one paper, in that order. Cut the chain anywhere and information stops flowing across the cut.
+
+**Memory safety was job one.** The framework is arranged so that safety arrives as a foregone conclusion of the chain, not as a separate discipline.
+
+> **Speaker note.** One ramp word before the table: *escape* is whether a value outlives the function that created it. That classification is what turns a footprint into an allocation decision.
+>
+> The spoken line, and it is the honest history: *"Kennedy's types are about physical meaning. But look at what dimension buys the compiler. Dimension bounds range. Range selects representation. Representation fixes width and footprint. Footprint plus escape decides allocation. Dimensional types led me to deterministic memory management: that is the direction this framework was designed in, and it is why memory safety was job one, arranged from the start to be a foregone conclusion."*
+>
+> The claims-ledger hedge rides along: the chain as stated is the design and the motivation. What runs today is the deterministic tail — both demos execute with no GC, no managed heap, no runtime — and the close's roadmap names units-through-the-lowering as the acid test still ahead. If asked how much of the dimensional head runs, answer plainly.
+>
+> Act III picks the thread back up: lifetime, sharing and escape appear on the graph slide as properties that span functions, which is this same chain read as analysis.

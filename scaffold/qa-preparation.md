@@ -214,6 +214,14 @@ deadlock. Note the irony gently: it is a *liveness*-based formulation of borrow
 checking, where "liveness" means dataflow liveness, not the progress properties
 "fearless concurrency" implies.
 
+### "Have you talked to Don Syme about this? What does he think?"
+
+Act I's provenance beat invites this, warmly, from the F# contingent. The boundary: pointers are not endorsement. Never imply his blessing, and never speak for him.
+
+> *"The pointers were real, and naming them is credit given where it's due. What he thinks of where I took them is his to say, not mine."*
+
+If pressed on whether he has seen Clef: answer factually, whatever the fact is that week, and stop there. "I don't know" is a complete answer.
+
 ### "Is any of this open source? Can I use it?"
 
 Answer plainly and do not oversell readiness. Open core is the model. Say what is

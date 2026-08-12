@@ -115,6 +115,8 @@ The board is an `open`. The hardware design is a **record**.
 > The no-null / no-cast pair is the slide the F# people will react to most. Two costs
 > they pay daily, gone, and gone *because* of a representation choice below the water,
 > not because of a lint rule.
+>
+> If the type-theory people push on "inference is better", the frame to name: not HM with units bolted on, but a Kennedy-based universe with the exceptions removed, where the design effort went into preserving automatic generalisation and decidability. Act I's triangulation slide planted this. Here it is the absences doing the arguing.
 
 ---
 

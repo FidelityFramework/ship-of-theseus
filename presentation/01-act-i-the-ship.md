@@ -145,9 +145,9 @@ The thing that forced the language question was **units**, not aesthetics. And t
 
 What the thread ran into:
 
-- In F#, units of measure are compiled away: zero cost, and a genuine strength.
+- In F#, units are a **design-time constraint**: the effects are preserved (the arithmetic that compiles is the checked arithmetic) but the structure is erased at the IL boundary, because the CLR has no representation for it. Zero cost, and a genuine strength.
 - On a microcontroller through the .NET runtime, they become state machines inside allocated runtime units: real cost, at exactly the tier that cannot afford it.
-- What I needed was for dimension to survive **into the lowering**, so the compiler can still reason about it when it is choosing a bit width for an FPGA.
+- What I needed was for the **structure** to survive into the lowering, not just the effects, so the compiler can still reason about dimension when it is choosing a bit width for an FPGA.
 
 That is a type-universe problem rather than a library problem.
 
@@ -158,6 +158,8 @@ And the position, once taken, was confirmed from two directions that had never m
 
 The engineering confirmation carried as much weight as the theory.
 
+And Clef steps directly into that frame rather than extending toward it: the **native type universe is Kennedy-based and makes no exceptions for it**. The design effort went into preserving what makes the frame work, inference and the decidable framing.
+
 > **Speaker note.** The provenance is the strongest shared-edge evidence in the act: the person most identified with F# supplied both seeds, the proof idea and the type idea. Spoken plainly: *"Dimensional types were Don Syme's suggestion — Andrew Kennedy's work, the same work F# ships as units of measure. And it wasn't the first of his pointers to land. His call-out of Wadler's 'Theorems for Free' years earlier is what started all of this for me: the idea that a type can hand you a proof you never had to write. So the departure didn't begin as a rejection of F#. It began as two of Don Syme's suggestions, taken seriously. Where I took them is mine to answer for, not his."* The last clause is load-bearing: pointers are not endorsement, and the room must not leave thinking you claimed one.
 >
 > The two pointers meet in the DTS+DMM whitepaper: a dimension variable is a type variable the program cannot inspect, so dimensional consistency arrives as one of Wadler's free theorems. One sentence of that on stage at most; the paper carries the rest.
@@ -167,6 +169,12 @@ The engineering confirmation carried as much weight as the theory.
 > The triangulation beat, spoken (~30 seconds, and it comes out of this slide's existing dwell, not new time): *"When I concluded dimension had to be its own system rather than a corner of dependent types, confirmation came from two directions that had never met. Don Syme affirmed Kennedy's position to me directly: for an HM-class language, keep dimensional types distinct, because automatic generalisation is what you can't afford to lose. And when I went looking for precedent in engineering practice, it was already there: Ada and VHDL have carried dimension and range through to synthesis for decades, in flight software and engine controllers, doing double duty as correctness check and synthesis guidance. The theory and the engineering record agree, and they were never talking to each other. The engineering half weighed as much with me as the theory."*
 >
 > **The quiet hook, and keep it quiet**: Ada and VHDL are the dog whistle for the high-reliability crowd. People who write for airframes and engine controllers hear their own lineage named without being pitched at. Do **not** say DO-178C or ISO 26262 out loud here: naming the standard is pitching, naming the ancestry is kinship. If they come to you afterward, the certification vocabulary lives in Q&A prep, hedges attached.
+>
+> The identity sentence, if the type-theory people want one: *"This is not HM with units bolted on. F# had to grant exceptions around Kennedy's system: null arriving from C#, `obj` and boxing, casts that assert rather than know. And what the exceptions didn't take, the IL boundary did: the effects of the check survive, the structure is erased, because the CLR has no place to put it. Clef removes the exceptions and moves the erasure horizon: the structure survives until it has finished informing the lowering, then erases as zero-cost."* Act II's "wood is different" slide is this sentence cashed out, one absence at a time.
+>
+> The erasure-horizon symmetry is the fair-to-F# version and worth having ready: Clef erases dimension too, eventually, as a zero-cost abstraction. The difference is the horizon: after the structure has informed widths, representations and obligations, not before. Erasure at the IL boundary was the right call for the CLR. The CLR is why the horizon sits where it sits.
+>
+> Status discipline rides along unchanged: the no-exceptions half is structural fact about the language. Kennedy-based as enforcement depth is the units-of-measure hedge in the ledger, and the close's roadmap names it as the acid test.
 >
 > **Discipline on the correspondence**: paraphrase only. It is private correspondence, so no verbatim words on a slide or spoken as a quotation without his explicit OK, and the standing rule on this slide extends to it: pointers are not endorsement. The position you attribute is Kennedy's, affirmed by Syme for HM-class languages. Nothing more.
 >

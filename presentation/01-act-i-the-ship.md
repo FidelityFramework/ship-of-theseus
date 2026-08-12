@@ -94,8 +94,7 @@ A year on, that edge is **longer, and it is a different kind of edge**:
 
 - It is no longer *"F# that compiles elsewhere."* Clef has its own grammar, its own
   semantics, its own type universe.
-- The shared edge is **conceptual lineage**: Hindley–Milner inference, algebraic data
-  types, computation expressions, `MailboxProcessor`'s actor shape by way of Erlang.
+- The shared edge is **conceptual lineage**: Hindley–Milner inference, algebraic data types, computation expressions, `MailboxProcessor`'s actor shape by way of Erlang.
 - And this year it is also an **operational seam**: the next ninety seconds have Fable on one side of it and Clef on the other.
 - OCaml is still upstream of all of it. So is Gabriel's LISP, further back.
 
@@ -152,11 +151,28 @@ What the thread ran into:
 
 That is a type-universe problem rather than a library problem.
 
+And the position, once taken, was confirmed from two directions that had never met:
+
+- **The theory.** Dimensional types as a **distinct** system is Kennedy's position, not just his implementation. In recent correspondence Don Syme affirmed it for HM-class languages: dimensions stay their own system rather than a corner of dependent types, because automatic generalisation is the thing you cannot afford to lose.
+- **The engineering record, found separately.** Ada's derived types and VHDL's physical types have carried dimension and range through compilation and synthesis for forty years, in flight software, engine controllers and silicon: the rooms where software is certified rather than merely shipped. There the information does double duty: correctness checking and synthesis guidance. That is exactly the double duty DTS asks of it.
+
+The engineering confirmation carried as much weight as the theory.
+
 > **Speaker note.** The provenance is the strongest shared-edge evidence in the act: the person most identified with F# supplied both seeds, the proof idea and the type idea. Spoken plainly: *"Dimensional types were Don Syme's suggestion — Andrew Kennedy's work, the same work F# ships as units of measure. And it wasn't the first of his pointers to land. His call-out of Wadler's 'Theorems for Free' years earlier is what started all of this for me: the idea that a type can hand you a proof you never had to write. So the departure didn't begin as a rejection of F#. It began as two of Don Syme's suggestions, taken seriously. Where I took them is mine to answer for, not his."* The last clause is load-bearing: pointers are not endorsement, and the room must not leave thinking you claimed one.
 >
 > The two pointers meet in the DTS+DMM whitepaper: a dimension variable is a type variable the program cannot inspect, so dimensional consistency arrives as one of Wadler's free theorems. One sentence of that on stage at most; the paper carries the rest.
 >
 > This is the cleanest bridge into Act II because it is concrete, it is a real limitation rather than a slight, and it leads directly to the Native Type Universe. It also plants dimensional types, which Act III's fixed-point renderer pays off: no floats anywhere in that image.
+>
+> The triangulation beat, spoken (~30 seconds, and it comes out of this slide's existing dwell, not new time): *"When I concluded dimension had to be its own system rather than a corner of dependent types, confirmation came from two directions that had never met. Don Syme affirmed Kennedy's position to me directly: for an HM-class language, keep dimensional types distinct, because automatic generalisation is what you can't afford to lose. And when I went looking for precedent in engineering practice, it was already there: Ada and VHDL have carried dimension and range through to synthesis for decades, in flight software and engine controllers, doing double duty as correctness check and synthesis guidance. The theory and the engineering record agree, and they were never talking to each other. The engineering half weighed as much with me as the theory."*
+>
+> **The quiet hook, and keep it quiet**: Ada and VHDL are the dog whistle for the high-reliability crowd. People who write for airframes and engine controllers hear their own lineage named without being pitched at. Do **not** say DO-178C or ISO 26262 out loud here: naming the standard is pitching, naming the ancestry is kinship. If they come to you afterward, the certification vocabulary lives in Q&A prep, hedges attached.
+>
+> **Discipline on the correspondence**: paraphrase only. It is private correspondence, so no verbatim words on a slide or spoken as a quotation without his explicit OK, and the standing rule on this slide extends to it: pointers are not endorsement. The position you attribute is Kennedy's, affirmed by Syme for HM-class languages. Nothing more.
+>
+> The public artifact carrying the Ada/VHDL argument is the "Doubling Down on DMM and DTS" post on clef-lang.com. Point the room there rather than expanding on stage.
+>
+> The triangulation is also the ground under plank 4's correction beat ("I told you this needed dependent types. You don't."). When that lands in Act II, it is this slide being cashed in.
 
 ---
 

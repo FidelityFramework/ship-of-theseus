@@ -309,6 +309,14 @@ Zero slides carry it on purpose: the talk's flagship claim points the other way 
 
 If they push on "so there IS C underneath": the libraries are the platform's (GTK, WebKit, libwayland, ROCm). The claim was never "no C in the address space." It is "no host language and no runtime underneath the program." The vendor's stack is linked because every desktop program on earth links it, and the "whole program" slide already says so about HIP.
 
+### "Does this help with certification?" (the automotive / aerospace follow-up)
+
+The Ada/VHDL beat in Act I will bring this person to you afterward. The answer has a spine and a hard boundary, in that order:
+
+> *"Designed with that world's constraints in mind, not qualified for it. Three things point that way. Every dimensional category lives in a decidable fragment, so the solver always answers yes or no: no fuel heuristics, no 'unknown'. Obligations carry source positions, so the evidence traces back to the line of intent. And the division of authority is explicit: the compiler owns structural facts, the qualified tool owns its verdicts, you declare the policy connecting them. That last one is the posture your world already runs on."*
+
+Then the boundary, unprompted, because this audience trusts boundaries more than claims: *"Nothing here is qualified, and I'm not going to imply otherwise. Tool qualification is its own multi-year discipline. What I can show you is the shape of evidence the build already produces."* Point at HelloProof if it has been shown, and at the proof-trace chapters for the deep read.
+
 ---
 
 ## Questions you should hope for

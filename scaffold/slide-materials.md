@@ -19,9 +19,7 @@ Legend: **[have]** exists · **[make]** needs producing · **[find]** exists som
 | Long shared edge | WrenHello live, plus fallback still: counter with the inspector console showing the round trip | **[make]** capture at presentation resolution |
 | Units | Side-by-side: F# UoM compiled away vs .NET runtime state machine | **[find]** last year's Wilderness Labs slide |
 
-**Note on the lineage diagram.** Cut (cut-list #1), and its slot now belongs to
-WrenHello. The app's dark theme with orange accents already matches the
-Braidpoint-orange-on-black deck discipline, so it will not read as a stranger.
+**Note on the lineage diagram.** Cut (cut-list #1), and its slot now belongs to WrenHello. The app's dark theme with orange accents already matches the Braidpoint-orange-on-black deck discipline, so it will not read as a stranger.
 
 ---
 

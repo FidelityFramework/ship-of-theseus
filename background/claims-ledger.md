@@ -24,6 +24,7 @@ comfortable with it after the most informed person in the room responded.
 | "The counter lives in the native binary. Every click round-trips the bridge, and the console shows it." | Demonstrable on stage: `→ Adjust` / `← CounterChanged` in the inspector log. |
 | "The UI is welded into the binary's `.rodata`: no web server, no files on disk. The whole application is a 77 KB executable on the system WebView." | Measured: `targets/WrenHello`, 76,888 bytes, UI embedded by `scripts/weld.js`. Keep the system-WebView clause attached: the browser engine being the OS's is the architecture's point, not a caveat. |
 | "What the program never calls never ships: the compiled graph is what the program reaches." | WrenHello at 77 KB with the UI welded in, and last year's 5.5 KB hello world, are the same measured fact at two scales. |
+| "Ada and VHDL have carried dimension and range through compilation and synthesis for decades, as correctness check and synthesis guidance." | Public record: Ada derived types, VHDL physical types. The argument is published in "Doubling Down on DMM and DTS" on clef-lang.com, so the room can be pointed at it. |
 
 ---
 
@@ -40,6 +41,8 @@ comfortable with it after the most informed person in the room responded.
 | "MAX is actor-shaped." | Lead with "without knowing the code." It is a reading, not a claim about their implementation. |
 | "The bridge is Signals → BAREWire → WebSocket." (WrenHello's splash chip) | The chip states the **designed** architecture. Running today: the WebView script-message channel carrying the same shared types. Sanctioned sentence: *"The chip states the target architecture. Today the transport is the WebView's script channel, and the swap to BAREWire frames touches neither the contract nor the UI."* |
 | "Tree-shaking is automatic." | Reachability drives it, and the numbers are real. But the GPU kernel build keeps a hand-maintained tree-shake anchor today (runbook, known drift point). Say "reachability drives it", not "fully automatic everywhere". |
+| "Don Syme affirmed keeping dimensional types distinct." | Paraphrase of private correspondence (2026). The position is Kennedy's, affirmed by Syme **for HM-class languages** because generalisation must survive. Never verbatim on a slide or spoken as a quotation without his OK, and never as endorsement of Clef: pointers are not endorsement. |
+| "Designed with the certification world's constraints in mind." | The three supports: decidable fragments (the solver always answers), obligations with source positions (traceability), explicit division of authority with qualified tools. Always paired with the boundary: nothing is qualified, and tool qualification is its own discipline. On stage, name domains and ancestry (Ada, VHDL, flight software, engine controllers), never standards. |
 
 ---
 
@@ -57,6 +60,8 @@ comfortable with it after the most informed person in the room responded.
 | Any performance comparison against hand-tuned CUDA/HIP. | Not measured. Say so if asked. |
 | "BAREWire is running in WrenHello" or "the counter talks over a WebSocket." | Neither is true today. The transport is WebKit script messages, and the README says so in plain text: anyone who opens the repo can quote it back. |
 | WrenHello's Electron comparison numbers (150–300 MB, cold-start times), spoken as measurements. | Class estimates from the README, not measurements of this app. The measured number you own is 77 KB. |
+| The rest of the Syme correspondence: his read on HM and automatic generalisation in the era of AI-generated code, "a swamp for language designers", the implementation-difficulty remarks. | Private, and out of context it reads as Syme disparaging his own language's foundation. It is not load-bearing for any argument in the talk, and quoting it would spend his goodwill to buy nothing. |
+| "DO-178C ready", "ISO 26262 ready", "certifiable", or any spoken standard name in Act I. | Nothing is qualified and no certification body has looked at any of this. Naming a standard from the stage is a claim of readiness whether you intend it or not. The ancestry (Ada, VHDL) carries the signal without the exposure. |
 
 ---
 

@@ -204,6 +204,8 @@ The sharp part is *what* the inference reads:
 > **Speaker note.** Bring Act I's units thread home: *"This is why the type universe had
 > to change. A syntactic `int` can't tell you a width. A native type carrying range and
 > dimension can."* Plank 1's forcing function, discharged on stage.
+>
+> One clause of kinship for the hardware people, and it closes Act I's Ada/VHDL beat: *"VHDL has done this with physical types for decades. The new part is that it starts in an ML-family language and reaches every substrate."*
 
 ---
 

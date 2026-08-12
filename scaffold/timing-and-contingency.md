@@ -45,9 +45,7 @@ Pre-committed. When you are behind, you cut the next item without deliberating.
    > "You still have to know your domain" and "FPGA is where you can SEE it" are the two
    > you keep if the room is skeptical. The width/range and numeric-selection slides are
    > the two you keep if it is technical.
-3. **The eclipse detail slide** (Act III). **Spent: pre-cut to fund WrenHello.** The
-   eclipse still happens on screen. You simply do not narrate the occlusion percentages.
-   (The number stays so later cut-list references hold.)
+3. **The eclipse detail slide** (Act III). **Spent: pre-cut to fund WrenHello.** The eclipse still happens on screen. You simply do not narrate the occlusion percentages. (The number stays so later cut-list references hold.)
 4. **The PSG two-graph slide** (Act II). Painful, because it is the intellectual core of
    plank 2, but Act III demonstrates its consequence, and a demonstrated consequence
    beats an explained mechanism.
@@ -73,9 +71,7 @@ struck-through planks (Close), or the final line.
 Rehearse each of these as a spoken sentence, not as a plan.
 
 **WrenHello will not launch, or the bridge is dead.**
-Same sentence, same calm: *"I've got this captured. Let me show you what it looks like
-running."* Fallback #5. It is minute eleven of a sixty-minute talk: do not spend one
-more second on it, and do not mention it again.
+Same sentence, same calm: *"I've got this captured. Let me show you what it looks like running."* Fallback #5. It is minute eleven of a sixty-minute talk: do not spend one more second on it, and do not mention it again.
 
 **HelloWayland will not launch.**
 > *"I've got this captured. Let me show you what it looks like running."*

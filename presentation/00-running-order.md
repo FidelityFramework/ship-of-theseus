@@ -55,9 +55,7 @@ Four switches, each rehearsed as its own motion:
 3. **0:34**: slides → desktop, HelloWayland CPU and GPU side by side.
 4. **0:44**: desktop → Arty board again, now with the Monitor program running.
 
-Switches 1 and 4 are the same motion, and so are switches 2 and 3. That is deliberate,
-twice over: every risky motion is performed once before it matters. The cold open
-rehearses the board switch, and WrenHello rehearses the desktop switch.
+Switches 1 and 4 are the same motion, and so are switches 2 and 3. That is deliberate, twice over: every risky motion is performed once before it matters. The cold open rehearses the board switch, and WrenHello rehearses the desktop switch.
 
 ---
 

@@ -81,7 +81,7 @@ floats and no libm anywhere in that image.**
 
 ---
 
-### Slide: The eclipse (if time allows, first cut candidate)
+### Slide: The eclipse (pre-cut: funds WrenHello. The eclipse still happens on screen, unnarrated)
 
 The two dots darken as the swoop passes between them and the light.
 
@@ -153,6 +153,8 @@ src/
 > against the same contract. That is Liskov's conjecture (*"maybe we need languages
 > that are a little bit more complete now so that we can write the whole thing in the
 > language"*) with a hardware boundary in the middle instead of a process boundary.
+>
+> Call the Act I plant back by name: *"You clicked this discipline at minute eleven: one contract file, owned by neither side, compiled by both. Same move here, and the boundary in the middle is now a clock domain instead of a WebView."*
 
 ---
 
@@ -395,3 +397,5 @@ SVG rasterization boundary, the model, the renderer, the GPU code object.
 > claim in the talk: *"Performance-portability frameworks make a **kernel** portable.
 > The program around it is still C++ or Python. There is no other language here. No
 > interpreter, no CLR, no managed heap, no GC."*
+>
+> If WrenHello comes up, the distinction is deliberate and worth saying: WrenHello is the bridge posture, another ecosystem kept on the far side of a contract, which is what a bridge is for. HelloWayland is the no-host-language claim. One demo shows the seam, the other shows there does not have to be one.

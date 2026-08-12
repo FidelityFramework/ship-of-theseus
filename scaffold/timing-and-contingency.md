@@ -16,7 +16,8 @@ Last year ran over. This is the document that prevents a repeat, by deciding the
 | checkpoint | you should be here | if you are late |
 | --- | --- | --- |
 | 0:06 | Title done, Act I starting | cut the lineage diagram |
-| 0:16 | Act I done | cut the "long shared edge" slide, keep units |
+| 0:11 | shared-edge slide up, WrenHello about to launch | if late: fallback #5 still plus one sentence, saves 90 s |
+| 0:16 | Act I done | behind here means WrenHello overran: the payback is cut-list #2, decide it now |
 | 0:34 | Act II done, switching to demo | **cut Act II's PSG slide, not the demos** |
 | 0:44 | HelloWayland done | skip the eclipse detail, go straight to Arty |
 | 0:47 | Arty running, mechanism explained | drop the numeric-selection slide; close on "whole program" |
@@ -44,8 +45,9 @@ Pre-committed. When you are behind, you cut the next item without deliberating.
    > "You still have to know your domain" and "FPGA is where you can SEE it" are the two
    > you keep if the room is skeptical. The width/range and numeric-selection slides are
    > the two you keep if it is technical.
-3. **The eclipse detail slide** (Act III). The eclipse still happens on screen. You
-   simply stop narrating the occlusion percentages.
+3. **The eclipse detail slide** (Act III). **Spent: pre-cut to fund WrenHello.** The
+   eclipse still happens on screen. You simply do not narrate the occlusion percentages.
+   (The number stays so later cut-list references hold.)
 4. **The PSG two-graph slide** (Act II). Painful, because it is the intellectual core of
    plank 2, but Act III demonstrates its consequence, and a demonstrated consequence
    beats an explained mechanism.
@@ -69,6 +71,11 @@ struck-through planks (Close), or the final line.
 ## What to do if a demo fails
 
 Rehearse each of these as a spoken sentence, not as a plan.
+
+**WrenHello will not launch, or the bridge is dead.**
+Same sentence, same calm: *"I've got this captured. Let me show you what it looks like
+running."* Fallback #5. It is minute eleven of a sixty-minute talk: do not spend one
+more second on it, and do not mention it again.
 
 **HelloWayland will not launch.**
 > *"I've got this captured. Let me show you what it looks like running."*

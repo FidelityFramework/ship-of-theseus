@@ -64,6 +64,8 @@ What I showed in August 2025:
 > **Speaker note.** Move fast. The room that was here last year remembers. The room that
 > wasn't only needs the shape. Do **not** re-run the hello-world size comparison: it
 > was last year's punchline and repeating it spends three minutes buying nothing.
+>
+> Compress harder now that WrenHello lands two slides later: the 2025 stack is about to be on screen, alive, so this slide only needs the list. Thirty seconds of the savings fund the demo.
 
 ---
 
@@ -92,9 +94,9 @@ A year on, that edge is **longer, and it is a different kind of edge**:
 
 - It is no longer *"F# that compiles elsewhere."* Clef has its own grammar, its own
   semantics, its own type universe.
-- The shared edge is now **conceptual lineage**, not shared code: Hindley–Milner
-  inference, algebraic data types, computation expressions, `MailboxProcessor`'s actor
-  shape by way of Erlang.
+- The shared edge is **conceptual lineage**: Hindley–Milner inference, algebraic data
+  types, computation expressions, `MailboxProcessor`'s actor shape by way of Erlang.
+- And this year it is also an **operational seam**: the next ninety seconds have Fable on one side of it and Clef on the other.
 - OCaml is still upstream of all of it. So is Gabriel's LISP, further back.
 
 > **Speaker note.** For the F# people in the room, this is the emotionally loaded slide.
@@ -102,6 +104,36 @@ A year on, that edge is **longer, and it is a different kind of edge**:
 > wanted something F# was never trying to be, and the .NET runtime is load-bearing for
 > almost everything F# is good at."* Do not disparage. Several people in that room have
 > shipped more F# than you have.
+
+---
+
+### Demo: WrenHello (~0:11, hard cap 90 seconds)
+
+Switch: slides → desktop. One window: a counter, with the web inspector console already docked beneath it.
+
+State the claim before the first click, same rule as Act III:
+
+> One contract file, two compilers. The buttons are F#, compiled by Fable into SolidJS. The counter lives in a native binary compiled by Composer. `src/Shared/Protocol.fs` is compiled by **both**, so the two worlds agree by construction.
+
+The ninety seconds:
+
+1. Click **+5**, **+5**, **+1**. The number moves, and the console shows every round trip: `→ Adjust`, `← CounterChanged`. The sum is computed in the native binary, not in the page.
+2. The weld, and what the size means: *"There is no web server here and no files on disk. The UI is welded into the binary's `.rodata`, and the whole application is a 77-kilobyte executable on the system WebView. That is not compression: the binary carries the compute graph this program reaches. What you never call never ships."*
+3. The plant, one sentence, then switch back to slides: *"File that contract away: one file, owned by neither side, compiled by both. It comes back near the end with a hardware boundary in the middle."*
+
+> **Speaker note.** This is an exhibit you point at, not a demo you explore. If it cannot be done in ninety rehearsed seconds, it is the fallback still (runbook part 7). Last year's overrun came from a web demo eating the middle of the talk, and this is the same genus of demo: the cap is the discipline that makes it safe here.
+>
+> For the F# room, this is the warmest evidence in the act: *"Fable is not a museum piece in this story. It is load-bearing, this year, in this app."* The demo does what the slide above it says: the edge is lineage, and it is also a seam that holds weight.
+>
+> **Claim discipline** (ledger rows added): the splash chip names the bridge as designed, Signals → BAREWire → WebSocket. What runs today is the WebView script-message channel carrying the same shared types. Do not say BAREWire is running here. If it comes up: *"The chip states the target architecture. Today the transport is the WebView's script channel, and the swap to BAREWire frames touches neither the contract nor the UI."* BAREWire's demonstrated home in this talk is HelloArty.
+>
+> **Scope guard**: this demo claims the *edge*. HelloWayland claims *no host language*. Do not let them blur: WrenHello deliberately keeps another ecosystem on the far side of the seam, which is what a bridge is for. Act III's "whole program, in one language" slide carries the counterpart claim.
+>
+> The size sentence is a plant: Act II's BCL slide names the mechanism (reachability over the PSG against the belt-and-suspenders library model) and calls this number back. Keep it to the one sentence here.
+>
+> Optional clause, only if the room is systems-flavored: the GTK and WebKit bindings in the backend are `FidelityExtern` declarations with callbacks resolved by symbol name, the same pattern as HelloWayland's Wayland listeners, and the class of binding Farscape exists to generate. One clause, not a slide.
+>
+> The switch to the desktop is the same motion as the HelloWayland switch at 0:34. Performing it here, cold, is the rehearsal, exactly as the cold open rehearses the board switch.
 
 ---
 

@@ -12,9 +12,9 @@ HelloProof goes in the Close, and the paradox resolution lands on it. Act III's 
 | --- | --- |
 | 0:00 to 0:03 | Cold open, board breathing (unchanged) |
 | 0:03 to 0:06 | Title (unchanged) |
-| 0:06 to 0:15 | Act I, 9 min: lineage diagram pre-cut (cut-list #1), thesis lands ~0:10 |
-| 0:15 to 0:31 | Act II, 16 min: plank 4 compressed, ends on the promissory note toward the capstone |
-| 0:31 to 0:41 | Act III demo 1: HelloWayland, unchanged |
+| 0:06 to 0:16:30 | Act I, 10.5 min: lineage diagram pre-cut (cut-list #1), thesis lands ~0:10, WrenHello live at ~0:11 (90 s hard cap) |
+| 0:16:30 to 0:32:30 | Act II, 16 min: plank 4 compressed, ends on the promissory note toward the capstone |
+| 0:32:30 to 0:41 | Act III demo 1: HelloWayland, eclipse narration pre-cut (cut-list #3) |
 | 0:41 to 0:44 | Act III demo 2: HelloArty, the three-slide spine |
 | 0:44 to 0:45 | Close: the whole ship, struck through (never-cut) |
 | 0:45 to 0:46 | The wrong-question turn, now ending on the pivot into the demo |
@@ -27,7 +27,7 @@ HelloProof goes in the Close, and the paradox resolution lands on it. Act III's 
 | 0:54 to 0:55 | Final line + contact |
 | 0:55 to 1:00 | Overrun absorber (unchanged) |
 
-Funding: 1:00 from Act I (cut-list #1, and the unbuilt lineage-diagram asset at slide-materials.md:19-22 is struck from the build list), 2:00 from plank 4's connective tissue (the 2025-to-2026 fragment table dwell compresses to the correction beat plus one sentence), 1:00 from cutting "What is next" (cut-list #5; its wait-for line survives inside capstone narration). Close-internal: round cone and the negative-cost table move to appendix slides, the bridge slide and the Triton one-liner leave the spoken order (Triton relocates to plank 3). Round cone stays in-deck as the demo-failure absorber per timing:89-92. APPLY: 00-running-order.md budget table and switch points, 03-act-iii header re-time, timing-and-contingency.md checkpoint card (which is stale today: 04-close.md:3 says 5 min while timing:8-13 already granted 8).
+Funding: 1:00 from Act I (cut-list #1, and the unbuilt lineage-diagram asset at slide-materials.md:19-22 is struck from the build list), 2:00 from plank 4's connective tissue (the 2025-to-2026 fragment table dwell compresses to the correction beat plus one sentence), 1:00 from cutting "What is next" (cut-list #5; its wait-for line survives inside capstone narration). WrenHello (landed 2026-08-11) adds 2:00 in Act I, funded by promoting cut-list #3 (the eclipse detail narration, 1:30; the render still shows) and compressing "Last year's ship" by 0:30 now that the 2025 stack appears alive two slides later. Net zero: the Close block holds at 0:44 to 0:55. Close-internal: round cone and the negative-cost table move to appendix slides, the bridge slide and the Triton one-liner leave the spoken order (Triton relocates to plank 3). Round cone stays in-deck as the demo-failure absorber per timing:89-92. APPLY: 00-running-order.md budget table and switch points, 03-act-iii header re-time, timing-and-contingency.md checkpoint card (which is stale today: 04-close.md:3 says 5 min while timing:8-13 already granted 8).
 
 ## Narrative Changes
 
@@ -62,7 +62,7 @@ Honesty edge: the CRA requires integrity protection and technical documentation,
 
 ## Demo Operations
 
-- Runbook Part 7 (drafted in full by the ops review, ready to append to demo-runbook.md after line 158): record `./run.sh` at presentation resolution on the presenting machine (~40-60s natural speed including the typed name), embed in-deck in position, screenshot as fallback asset #5, four stills as asset #6 (interaction, design-time table with PRESERVED, build-time table, ROCQ CHECKED with legend), pins verification from PINS.md, freeze-updates warning, six-item pre-travel checklist including "certs count = 31" and "cold-boot run green". APPLY.
+- Runbook Part 8 (drafted in full by the ops review as "Part 7"; renumber on landing, since WrenHello now occupies Part 7 and fallback asset #5): record `./run.sh` at presentation resolution on the presenting machine (~40-60s natural speed including the typed name), embed in-deck in position, screenshot as fallback asset #6, four stills as asset #7 (interaction, design-time table with PRESERVED, build-time table, ROCQ CHECKED with legend), pins verification from PINS.md, freeze-updates warning, six-item pre-travel checklist including "certs count = 31" and "cold-boot run green". APPLY.
 - slide-materials.md:37: the obligations-in-band row points at a file that does not exist in this repo; replace with the real 09_obligations.mlir citation, status [have]. Add five capstone asset rows to the Close table ([make]: video, four stills). APPLY.
 - qa-preparation.md: rewrite the "how much actually runs" answer to lead with "thirty-one obligations, end to end, in about seven seconds, and you watched it", keeping the wait-for honesty clause verbatim. Add entries for unsat-is-good (primer), who-checks-the-checker (trusted base ch.6), and the hoped-for question "what happens when a proof fails?" (sat arrives with a counterexample. The demo is falsifiable by a one-character edit). APPLY.
 

@@ -301,6 +301,14 @@ Good question, real answer, and it ties to Act I:
 
 That last clause closes a loop from last year's talk. Use it.
 
+### "How do you talk to GTK, WebKit, Wayland? Where's the FFI story?"
+
+Zero slides carry it on purpose: the talk's flagship claim points the other way ("no host language"). WrenHello is the concrete exhibit if it comes up:
+
+> *"Declared externs, resolved by symbol name. WrenHello's backend binds webkit2gtk with `FidelityExtern` declarations, and its message handler is a top-level Clef function the C side finds via dlsym, the same callback pattern HelloWayland uses for its Wayland listeners. Farscape is the tool that generates that class of binding from C headers, so the bridge meets C where it is. It's phase one of the BAREWire connector story."*
+
+If they push on "so there IS C underneath": the libraries are the platform's (GTK, WebKit, libwayland, ROCm). The claim was never "no C in the address space." It is "no host language and no runtime underneath the program." The vendor's stack is linked because every desktop program on earth links it, and the "whole program" slide already says so about HIP.
+
 ---
 
 ## Questions you should hope for

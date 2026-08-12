@@ -329,9 +329,15 @@ from the other side of a call.
 **That is all gone**, and its absence is why the planks above the waterline could change
 shape at all. You cannot remove `null` from a language that must accept it from C#.
 
+And the library model goes with it. .NET libraries ship **belt and suspenders**: the assembly carries everything the runtime might touch, because reflection and late binding mean it cannot know. Trimming exists, but it is subtraction after the fact, arguing with reflection about what is safe to remove. The PSG works in the other direction: the compiled graph is built from what the program actually **reaches**, so a library's surface can stay broad while the compute graph stays small. Optionality in the library, none of it in the binary.
+
+**WrenHello is the number on stage**: a desktop application, UI welded in, 77 KB. Last year's 5.5 KB hello world was the same fact at smaller scale.
+
 > **Speaker note.** Say the generous version: *"Those compromises are why F# succeeded:
 > they bought twenty years of ecosystem. I just don't have to pay for them, because I'm
 > not going anywhere near that ecosystem's object model."*
+>
+> The tree-shaking beat lands here, not at the demo. At 0:11 it was one plain sentence, and this is where it gets its mechanism: *"Reachability over the program graph is the tree-shaker. Nothing rides along on suspenders."* If pushed on fairness: .NET AOT trims, and trimming is real engineering. The difference is direction: subtract from everything, versus never add what is not demanded.
 
 ---
 

@@ -20,6 +20,10 @@ comfortable with it after the most informed person in the room responded.
 | "HelloArty compiles from idiomatic Clef with no hardware-specific syntax until the backend." | HelloArty README; the compiler infers widths and machine classification. |
 | "Naming the true structure made the code both more correct and cheaper." | Five measured instances, documented. |
 | "Rust's borrow checker proves memory properties, not progress." | Uncontested; Rust says so itself. |
+| "One contract file, two compilers: `Shared/Protocol.fs` is compiled by Fable for the UI and by Composer for the native binary." | Literally true, and the point of WrenHello. Show the file if asked. |
+| "The counter lives in the native binary. Every click round-trips the bridge, and the console shows it." | Demonstrable on stage: `→ Adjust` / `← CounterChanged` in the inspector log. |
+| "The UI is welded into the binary's `.rodata`: no web server, no files on disk. The whole application is a 77 KB executable on the system WebView." | Measured: `targets/WrenHello`, 76,888 bytes, UI embedded by `scripts/weld.js`. Keep the system-WebView clause attached: the browser engine being the OS's is the architecture's point, not a caveat. |
+| "What the program never calls never ships: the compiled graph is what the program reaches." | WrenHello at 77 KB with the UI welded in, and last year's 5.5 KB hello world, are the same measured fact at two scales. |
 
 ---
 
@@ -34,6 +38,8 @@ comfortable with it after the most informed person in the room responded.
 | "Units of measure survive into the lowering." | This is the design and the motivation. Be honest about how much is running today. |
 | "Negative cost of abstraction." | Always attach the mechanism, or it is a slogan: these were negative-cost *because the abstraction was the true structure*. |
 | "MAX is actor-shaped." | Lead with "without knowing the code." It is a reading, not a claim about their implementation. |
+| "The bridge is Signals → BAREWire → WebSocket." (WrenHello's splash chip) | The chip states the **designed** architecture. Running today: the WebView script-message channel carrying the same shared types. Sanctioned sentence: *"The chip states the target architecture. Today the transport is the WebView's script channel, and the swap to BAREWire frames touches neither the contract nor the UI."* |
+| "Tree-shaking is automatic." | Reachability drives it, and the numbers are real. But the GPU kernel build keeps a hand-maintained tree-shake anchor today (runbook, known drift point). Say "reachability drives it", not "fully automatic everywhere". |
 
 ---
 
@@ -49,6 +55,8 @@ comfortable with it after the most informed person in the room responded.
 | "Our abstractions are free." | Overreach. They were free *here*, for a stated reason. |
 | "Mojo's def/fn split shows they don't understand functional programming." | You are multi-paradigm. The critique is bifurcation, not purity. Stay on the axis you can hold. |
 | Any performance comparison against hand-tuned CUDA/HIP. | Not measured. Say so if asked. |
+| "BAREWire is running in WrenHello" or "the counter talks over a WebSocket." | Neither is true today. The transport is WebKit script messages, and the README says so in plain text: anyone who opens the repo can quote it back. |
+| WrenHello's Electron comparison numbers (150–300 MB, cold-start times), spoken as measurements. | Class estimates from the README, not measurements of this app. The measured number you own is 77 KB. |
 
 ---
 

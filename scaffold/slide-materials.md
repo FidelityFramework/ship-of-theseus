@@ -16,12 +16,12 @@ Legend: **[have]** exists · **[make]** needs producing · **[find]** exists som
 | The paradox | Ship illustration (plain, not clip-art) | **[make]** → `visuals/ship-base-prompt.md`. Generate **once**. All labels are deck text |
 | Last year's ship | Four-box diagram: F# / FCS / F\* / MLIR→LLVM | **[make]** |
 | The thesis | Text only, large | - |
-| Long shared edge | Lineage diagram: OCaml → F# → Clef, with Erlang and Haskell edges | **[find]** last year's deck had a version of this. Update it |
+| Long shared edge | WrenHello live, plus fallback still: counter with the inspector console showing the round trip | **[make]** capture at presentation resolution |
 | Units | Side-by-side: F# UoM compiled away vs .NET runtime state machine | **[find]** last year's Wilderness Labs slide |
 
-**Note on the lineage diagram.** Last year you tracked name-drops cumulatively through
-the talk and it landed well. Consider reprising it *once*, at the end of Act I, rather
-than as a running gag: the joke costs time you now need for demos.
+**Note on the lineage diagram.** Cut (cut-list #1), and its slot now belongs to
+WrenHello. The app's dark theme with orange accents already matches the
+Braidpoint-orange-on-black deck discipline, so it will not read as a stranger.
 
 ---
 

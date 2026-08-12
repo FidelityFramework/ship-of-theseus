@@ -10,10 +10,10 @@ Bring back the anatomy from Act II, every row crossed out.
 
 | | ~~2025~~ | 2026 |
 | --- | --- | --- |
-| masthead | ~~async + agents~~ | thunk, lazy, flat closures, `Incremental<'T>`, cold-by-default |
+| masthead | ~~eager up-front~~ | thunk, lazy, flat closures, `Incremental<'T>`, cold-by-default |
 | above water | ~~F# surface~~ | Clef: same shape, new wood |
 | below water | ~~FCS · Firefly · F\*~~ | PSG · nanopass · witnessed lowering · proofs both ends |
-| rudder handle | `MailboxProcessor` | **unchanged in shape** |
+| rudder handle | `async` | **Mailboxprocessor** (DCont/INet) |
 | rudder blade | ~~.NET thread pool~~ | the braid: DCont + INet |
 
 Every plank replaced. One year.

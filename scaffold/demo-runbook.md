@@ -136,6 +136,7 @@ is the most avoidable way to lose ninety seconds.
 | 2 | Video of the Arty board breathing, 30 s loop | board, power, or capture-feed failure |
 | 3 | Stills: the eclipse at −30°, 0°, +30° | if motion does not read on the projector |
 | 4 | Screenshot of both `.fidproj` files side by side | if live file browsing is too small to read |
+| 5 | Screenshot: WrenHello with the inspector console showing the `→ Adjust` / `← CounterChanged` round trip | WebKitGTK, bridge, or window failure at 0:11 |
 
 Capture all four at presentation resolution, on the machine you will present from, and
 put them in the slide deck **in position**, not in a folder you would have to find.
@@ -149,6 +150,7 @@ put them in the slide deck **in position**, not in a folder you would have to fi
 ## Part 6: Pre-flight checklist (morning of)
 
 - [ ] Both binaries run from a **cold boot**, not a warm shell with env vars set
+- [ ] WrenHello runs from a cold boot: counter round-trips, inspector docked, console legible
 - [ ] `.hsaco` timestamp is newer than the last `Trace.clef` edit
 - [ ] Arty bitstream loaded, board breathing on venue power
 - [ ] Capture feed switches cleanly, both directions, three times
@@ -156,3 +158,36 @@ put them in the slide deck **in position**, not in a folder you would have to fi
 - [ ] Laptop panel is the presentation display (not the 4K): vsync
 - [ ] Notifications, screensaver, idle-lock all disabled
 - [ ] Terminal font size legible from the back of the room
+
+---
+
+## Part 7: WrenHello (Act I, the shared-edge counter)
+
+A different animal from the other demos: ninety seconds, early, and the job is the claim rather than the spectacle. The governing rule applies unchanged: the binary is built and verified before travel. **Hard cap: 90 seconds.** It is an exhibit you point at, not a demo you explore. If the click sequence cannot be done in ninety rehearsed seconds, present fallback #5 instead.
+
+### Build (only when sources change)
+
+Three stages, strictly in order: Fable/Vite builds the UI, the weld embeds it, Composer compiles the binary.
+
+```bash
+cd ~/repos/WrenHello
+npm run build                        # fable → vite → weld (dist/index.html → src/Backend/EmbeddedAssets.fs)
+composer compile WrenHello.fidproj   # → targets/WrenHello, UI riding in .rodata
+```
+
+**The weld is part of the build, not an optimization.** Edit anything under `src/Frontend/` and skip the weld, and the binary serves the stale UI with no error anywhere. `EmbeddedAssets.fs` is generated: never hand-edit it. (WrenHello builds with the installed `composer` tool per its README, unlike HelloWayland's pin. Verify this on a cold rebuild before travel, not the week of.)
+
+### Running
+
+```bash
+cd ~/repos/WrenHello && ./targets/WrenHello
+```
+
+- Requires the system WebKitGTK (webkit2gtk-4.1). Verify on the presenting machine.
+- Open the inspector **before** the talk: right-click → Inspect Element, dock it below, Console tab, font legible from the back row. The round-trip log is half the demo.
+- Rehearse the exact click script: **+5, +5, +1**, pause on the console, the weld-and-size sentence, the contract plant, switch back to slides.
+- Window placement is rehearsed the same as HelloWayland: fumbling at 0:11 spends the ninety seconds on nothing.
+
+### The honesty line
+
+The splash chip reads "Bridge: Signals → BAREWire → WebSocket", which is the **designed** architecture. What runs today is the WebView script-message channel carrying the same `Shared/Protocol.fs` types. The claims ledger has the sanctioned sentence. Do not improvise a stronger one at 0:11.

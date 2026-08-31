@@ -1,5 +1,10 @@
+; solver scope 6
 (set-logic QF_LIA)
 (declare-const storage_hello Bool)
-(assert (= storage_hello (= 6 (+ 5 1))))
-(assert (not storage_hello))
+(assert (let ((tmp (+ 5 1)))
+        (let ((tmp_0 (= 6 tmp)))
+        (let ((tmp_1 (= storage_hello tmp_0)))
+        tmp_1))))
+(assert (let ((tmp_2 (not storage_hello)))
+        tmp_2))
 (check-sat)

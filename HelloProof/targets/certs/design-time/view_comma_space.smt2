@@ -5,4 +5,3 @@
 (assert (= view_comma_space (and (= 2 2) (< 2 3))))
 (assert (not view_comma_space))
 (check-sat)
-

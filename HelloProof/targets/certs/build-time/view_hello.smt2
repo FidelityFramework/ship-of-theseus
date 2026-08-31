@@ -1,5 +1,11 @@
+; solver scope 7
 (set-logic QF_LIA)
 (declare-const view_hello Bool)
-(assert (= view_hello (and (= 5 5) (< 5 6))))
-(assert (not view_hello))
+(assert (let ((tmp (< 5 6)))
+        (let ((tmp_0 (= 5 5)))
+        (let ((tmp_1 (and tmp_0 tmp)))
+        (let ((tmp_2 (= view_hello tmp_1)))
+        tmp_2)))))
+(assert (let ((tmp_3 (not view_hello)))
+        tmp_3))
 (check-sat)

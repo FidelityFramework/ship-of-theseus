@@ -5,4 +5,3 @@
 (assert (= view_enter_your_name (and (= 17 17) (< 17 18))))
 (assert (not view_enter_your_name))
 (check-sat)
-

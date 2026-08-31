@@ -5,4 +5,3 @@
 (assert (= storage_comma_space (= 3 (+ 2 1))))
 (assert (not storage_comma_space))
 (check-sat)
-

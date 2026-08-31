@@ -1,5 +1,11 @@
+; solver scope 1
 (set-logic QF_LIA)
 (declare-const view_comma_space Bool)
-(assert (= view_comma_space (and (= 2 2) (< 2 3))))
-(assert (not view_comma_space))
+(assert (let ((tmp (< 2 3)))
+        (let ((tmp_0 (= 2 2)))
+        (let ((tmp_1 (and tmp_0 tmp)))
+        (let ((tmp_2 (= view_comma_space tmp_1)))
+        tmp_2)))))
+(assert (let ((tmp_3 (not view_comma_space)))
+        tmp_3))
 (check-sat)

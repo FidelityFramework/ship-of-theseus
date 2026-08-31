@@ -1,5 +1,11 @@
+; solver scope 10
 (set-logic QF_LIA)
 (declare-const view_enter_your_name Bool)
-(assert (= view_enter_your_name (and (= 17 17) (< 17 18))))
-(assert (not view_enter_your_name))
+(assert (let ((tmp (< 17 18)))
+        (let ((tmp_0 (= 17 17)))
+        (let ((tmp_1 (and tmp_0 tmp)))
+        (let ((tmp_2 (= view_enter_your_name tmp_1)))
+        tmp_2)))))
+(assert (let ((tmp_3 (not view_enter_your_name)))
+        tmp_3))
 (check-sat)

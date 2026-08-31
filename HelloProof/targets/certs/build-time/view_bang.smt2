@@ -1,5 +1,11 @@
+; solver scope 4
 (set-logic QF_LIA)
 (declare-const view_bang Bool)
-(assert (= view_bang (and (= 1 1) (< 1 2))))
-(assert (not view_bang))
+(assert (let ((tmp (< 1 2)))
+        (let ((tmp_0 (= 1 1)))
+        (let ((tmp_1 (and tmp_0 tmp)))
+        (let ((tmp_2 (= view_bang tmp_1)))
+        tmp_2)))))
+(assert (let ((tmp_3 (not view_bang)))
+        tmp_3))
 (check-sat)

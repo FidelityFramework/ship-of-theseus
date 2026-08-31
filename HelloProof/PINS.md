@@ -18,4 +18,4 @@ Machine-specific paths baked into the sample:
 - `sample/HelloWorld.fidproj` references `/home/hhh/repos/Fidelity.Platform/...` by absolute path.
 - The Composer snapshot resolves MLIR pass plugins at `~/repos/mlir-plugins/build/` (or `$FIDELITY_MLIR_PLUGINS`)
 
-Known-good full run: 2026-08-08. 13 design-time (PSG) + 18 build-time (lowering) obligations, all `unsat` at design time and through lowering, obligation identity preserved, all Alethe certificates emitted, `targets/rocq/MemoryMap.v` CHECKED under Rocq 9.1.1.
+Known-good full run: 2026-08-30 (post course-correction). The 13-obligation record (PSG-born) dispatched at design time and through the `smt`-dialect export, identity preserved, 13/13 reconciled against the emitted MLIR and linked ELF, exception report of 6 artifact-side entries (5 detected leaks + `rodata_map` realization) all `unsat`, 32 Alethe certificates (record certs from compiler artifacts only), `targets/rocq/MemoryMap.v` CHECKED under Rocq 9.1.1.

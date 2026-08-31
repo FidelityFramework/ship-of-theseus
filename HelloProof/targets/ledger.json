@@ -4,30 +4,35 @@
       {
         "address": "0x402010",
         "content": "\n",
+        "ledgered": false,
         "name": "str_252472541",
         "storage": 2
       },
       {
         "address": "0x402012",
         "content": ", ",
+        "ledgered": true,
         "name": "str_2312110321",
         "storage": 3
       },
       {
         "address": "0x402015",
         "content": "!",
+        "ledgered": true,
         "name": "str_604802540",
         "storage": 2
       },
       {
         "address": "0x402017",
         "content": "Hello",
+        "ledgered": true,
         "name": "str_4116459851",
         "storage": 6
       },
       {
         "address": "0x402020",
         "content": "Enter your name: ",
+        "ledgered": true,
         "name": "str_231668709",
         "storage": 18
       }
@@ -43,190 +48,247 @@
       "symbol": "_IO_stdin_used"
     }
   },
-  "generated": "HelloProof Prover.fsx",
-  "obligations": [
+  "exceptions": [
     {
+      "class": "LEAK",
       "id": "storage_newline",
-      "kind": "storage-reservation",
       "logic": "QF_LIA",
       "refs": [
         "CWE-131"
       ],
       "source": "07_output.mlir:38 (@str_252472541)",
-      "statement": "storage for \u0022\\n\u0022 is exactly its logical length 1 plus one terminator byte (2 = 1 \u002B 1)"
+      "statement": "storage for \u0022\\n\u0022 is exactly its logical length 1 plus one terminator byte (2 = 1 \u002B 1) \u2014 no design-time twin: this fact reached the artifact from below the graph",
+      "verdict": "unsat"
     },
     {
+      "class": "LEAK",
       "id": "view_newline",
-      "kind": "view-containment",
       "logic": "QF_LIA",
       "refs": [
         "CWE-787"
       ],
       "source": "07_output.mlir:43 (reinterpret_cast)",
-      "statement": "the view handed to write() for \u0022\\n\u0022 is exactly 1 bytes and strictly inside its 2-byte storage (the terminator is never written)"
+      "statement": "the view handed to write() for \u0022\\n\u0022 is exactly 1 bytes and strictly inside its 2-byte storage \u2014 no design-time twin",
+      "verdict": "unsat"
     },
     {
+      "class": "LEAK",
       "id": "sentinel_newline",
-      "kind": "terminator-sentinel",
       "logic": "QF_BV",
       "refs": [
         "CWE-170"
       ],
       "source": "07_output.mlir:38 (@str_252472541)",
-      "statement": "the final storage byte of \u0022\\n\u0022 is the 0x00 terminator (byte value 0x00)"
+      "statement": "the final storage byte of \u0022\\n\u0022 is the 0x00 terminator (byte value 0x00) \u2014 no design-time twin",
+      "verdict": "unsat"
     },
     {
-      "id": "storage_comma_space",
-      "kind": "storage-reservation",
-      "logic": "QF_LIA",
-      "refs": [
-        "CWE-131"
-      ],
-      "source": "07_output.mlir:54 (@str_2312110321)",
-      "statement": "storage for \u0022, \u0022 is exactly its logical length 2 plus one terminator byte (3 = 2 \u002B 1)"
-    },
-    {
-      "id": "view_comma_space",
-      "kind": "view-containment",
-      "logic": "QF_LIA",
-      "refs": [
-        "CWE-787"
-      ],
-      "source": "07_output.mlir:58 (reinterpret_cast)",
-      "statement": "the view handed to write() for \u0022, \u0022 is exactly 2 bytes and strictly inside its 3-byte storage (the terminator is never written)"
-    },
-    {
-      "id": "sentinel_comma_space",
-      "kind": "terminator-sentinel",
-      "logic": "QF_BV",
-      "refs": [
-        "CWE-170"
-      ],
-      "source": "07_output.mlir:54 (@str_2312110321)",
-      "statement": "the final storage byte of \u0022, \u0022 is the 0x00 terminator (byte value 0x00)"
-    },
-    {
-      "id": "storage_bang",
-      "kind": "storage-reservation",
-      "logic": "QF_LIA",
-      "refs": [
-        "CWE-131"
-      ],
-      "source": "07_output.mlir:55 (@str_604802540)",
-      "statement": "storage for \u0022!\u0022 is exactly its logical length 1 plus one terminator byte (2 = 1 \u002B 1)"
-    },
-    {
-      "id": "view_bang",
-      "kind": "view-containment",
-      "logic": "QF_LIA",
-      "refs": [
-        "CWE-787"
-      ],
-      "source": "07_output.mlir:97 (reinterpret_cast)",
-      "statement": "the view handed to write() for \u0022!\u0022 is exactly 1 bytes and strictly inside its 2-byte storage (the terminator is never written)"
-    },
-    {
-      "id": "sentinel_bang",
-      "kind": "terminator-sentinel",
-      "logic": "QF_BV",
-      "refs": [
-        "CWE-170"
-      ],
-      "source": "07_output.mlir:55 (@str_604802540)",
-      "statement": "the final storage byte of \u0022!\u0022 is the 0x00 terminator (byte value 0x00)"
-    },
-    {
-      "id": "storage_hello",
-      "kind": "storage-reservation",
-      "logic": "QF_LIA",
-      "refs": [
-        "CWE-131"
-      ],
-      "source": "07_output.mlir:120 (@str_4116459851)",
-      "statement": "storage for \u0022Hello\u0022 is exactly its logical length 5 plus one terminator byte (6 = 5 \u002B 1)"
-    },
-    {
-      "id": "view_hello",
-      "kind": "view-containment",
-      "logic": "QF_LIA",
-      "refs": [
-        "CWE-787"
-      ],
-      "source": "07_output.mlir:130 (reinterpret_cast)",
-      "statement": "the view handed to write() for \u0022Hello\u0022 is exactly 5 bytes and strictly inside its 6-byte storage (the terminator is never written)"
-    },
-    {
-      "id": "sentinel_hello",
-      "kind": "terminator-sentinel",
-      "logic": "QF_BV",
-      "refs": [
-        "CWE-170"
-      ],
-      "source": "07_output.mlir:120 (@str_4116459851)",
-      "statement": "the final storage byte of \u0022Hello\u0022 is the 0x00 terminator (byte value 0x00)"
-    },
-    {
-      "id": "storage_enter_your_name",
-      "kind": "storage-reservation",
-      "logic": "QF_LIA",
-      "refs": [
-        "CWE-131"
-      ],
-      "source": "07_output.mlir:121 (@str_231668709)",
-      "statement": "storage for \u0022Enter your name: \u0022 is exactly its logical length 17 plus one terminator byte (18 = 17 \u002B 1)"
-    },
-    {
-      "id": "view_enter_your_name",
-      "kind": "view-containment",
-      "logic": "QF_LIA",
-      "refs": [
-        "CWE-787"
-      ],
-      "source": "07_output.mlir:124 (reinterpret_cast)",
-      "statement": "the view handed to write() for \u0022Enter your name: \u0022 is exactly 17 bytes and strictly inside its 18-byte storage (the terminator is never written)"
-    },
-    {
-      "id": "sentinel_enter_your_name",
-      "kind": "terminator-sentinel",
-      "logic": "QF_BV",
-      "refs": [
-        "CWE-170"
-      ],
-      "source": "07_output.mlir:121 (@str_231668709)",
-      "statement": "the final storage byte of \u0022Enter your name: \u0022 is the 0x00 terminator (byte value 0x00)"
-    },
-    {
+      "class": "realization",
       "id": "rodata_map",
-      "kind": "memory-map-disjointness",
       "logic": "QF_LIA",
       "refs": [
         "CWE-787",
         "CWE-125"
       ],
       "source": "07_output.mlir lines 38,54,55,120,121",
-      "statement": "the 5 emitted string globals, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly 31 bytes"
+      "statement": "the 5 emitted string globals, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly 31 bytes (schema over the realization; concrete addresses audited by the Rocq coda)",
+      "verdict": "unsat"
     },
     {
+      "class": "LEAK",
       "id": "read_bound",
-      "kind": "input-buffer-bound",
       "logic": "QF_LIA",
       "refs": [
         "CWE-120"
       ],
       "source": "07_output.mlir:12 (readln @read call)",
-      "statement": "the read() syscall is limited to 1024 bytes into a buffer allocated with exactly 1024 bytes: the kernel can never write past the buffer"
+      "statement": "the read() syscall is limited to 1024 bytes into a buffer allocated with exactly 1024 bytes \u2014 no design-time twin: the bound lives in witness code, not the graph",
+      "verdict": "unsat"
     },
     {
+      "class": "LEAK",
       "id": "read_copy_bound",
-      "kind": "input-copy-bound",
       "logic": "QF_LIA",
       "refs": [
         "CWE-120",
         "CWE-787"
       ],
       "source": "07_output.mlir:15 (readln copy size)",
-      "statement": "for ANY successful read of r bytes (1 \u003C= r \u003C= 1024), the trimmed copy allocates r-1 bytes, which stays within the 1024-byte input bound: a symbolic theorem over all runs, not a constant check"
+      "statement": "for ANY successful read of r bytes (1 \u003C= r \u003C= 1024), the trimmed copy allocates r-1 bytes, within the 1024-byte bound \u2014 no design-time twin",
+      "verdict": "unsat"
     }
   ],
-  "sample": "sample/HelloWorld.fs"
+  "generated": "HelloProof Prover.fsx (reconciliation; authors nothing with a graph-side account)",
+  "record": [
+    {
+      "build": "unsat",
+      "design": "unsat",
+      "id": "storage_comma_space",
+      "kind": "storage-reservation",
+      "logic": "QF_LIA",
+      "reconciled": "emitted @str_2312110321: memref\u003C3xi8\u003E at 07:54",
+      "refs": [
+        "CWE-131"
+      ],
+      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:33",
+      "statement": "storage for \u0022, \u0022 is exactly its logical length 2 plus one terminator byte (3 = 2 \u002B 1)"
+    },
+    {
+      "build": "unsat",
+      "design": "unsat",
+      "id": "view_comma_space",
+      "kind": "view-containment",
+      "logic": "QF_LIA",
+      "reconciled": "reinterpret_cast sizes: [2] at 07:58",
+      "refs": [
+        "CWE-787"
+      ],
+      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:33",
+      "statement": "the view handed to write() for \u0022, \u0022 is exactly 2 bytes and strictly inside its 3-byte storage (the terminator is never written)"
+    },
+    {
+      "build": "unsat",
+      "design": "unsat",
+      "id": "sentinel_comma_space",
+      "kind": "terminator-sentinel",
+      "logic": "QF_BV",
+      "reconciled": "final byte of @str_2312110321 = 0x00",
+      "refs": [
+        "CWE-170"
+      ],
+      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:33",
+      "statement": "the final storage byte of \u0022, \u0022 is the 0x00 terminator"
+    },
+    {
+      "build": "unsat",
+      "design": "unsat",
+      "id": "storage_bang",
+      "kind": "storage-reservation",
+      "logic": "QF_LIA",
+      "reconciled": "emitted @str_604802540: memref\u003C2xi8\u003E at 07:55",
+      "refs": [
+        "CWE-131"
+      ],
+      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:41",
+      "statement": "storage for \u0022!\u0022 is exactly its logical length 1 plus one terminator byte (2 = 1 \u002B 1)"
+    },
+    {
+      "build": "unsat",
+      "design": "unsat",
+      "id": "view_bang",
+      "kind": "view-containment",
+      "logic": "QF_LIA",
+      "reconciled": "reinterpret_cast sizes: [1] at 07:97",
+      "refs": [
+        "CWE-787"
+      ],
+      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:41",
+      "statement": "the view handed to write() for \u0022!\u0022 is exactly 1 bytes and strictly inside its 2-byte storage (the terminator is never written)"
+    },
+    {
+      "build": "unsat",
+      "design": "unsat",
+      "id": "sentinel_bang",
+      "kind": "terminator-sentinel",
+      "logic": "QF_BV",
+      "reconciled": "final byte of @str_604802540 = 0x00",
+      "refs": [
+        "CWE-170"
+      ],
+      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:41",
+      "statement": "the final storage byte of \u0022!\u0022 is the 0x00 terminator"
+    },
+    {
+      "build": "unsat",
+      "design": "unsat",
+      "id": "storage_hello",
+      "kind": "storage-reservation",
+      "logic": "QF_LIA",
+      "reconciled": "emitted @str_4116459851: memref\u003C6xi8\u003E at 07:120",
+      "refs": [
+        "CWE-131"
+      ],
+      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:9:25",
+      "statement": "storage for \u0022Hello\u0022 is exactly its logical length 5 plus one terminator byte (6 = 5 \u002B 1)"
+    },
+    {
+      "build": "unsat",
+      "design": "unsat",
+      "id": "view_hello",
+      "kind": "view-containment",
+      "logic": "QF_LIA",
+      "reconciled": "reinterpret_cast sizes: [5] at 07:130",
+      "refs": [
+        "CWE-787"
+      ],
+      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:9:25",
+      "statement": "the view handed to write() for \u0022Hello\u0022 is exactly 5 bytes and strictly inside its 6-byte storage (the terminator is never written)"
+    },
+    {
+      "build": "unsat",
+      "design": "unsat",
+      "id": "sentinel_hello",
+      "kind": "terminator-sentinel",
+      "logic": "QF_BV",
+      "reconciled": "final byte of @str_4116459851 = 0x00",
+      "refs": [
+        "CWE-170"
+      ],
+      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:9:25",
+      "statement": "the final storage byte of \u0022Hello\u0022 is the 0x00 terminator"
+    },
+    {
+      "build": "unsat",
+      "design": "unsat",
+      "id": "storage_enter_your_name",
+      "kind": "storage-reservation",
+      "logic": "QF_LIA",
+      "reconciled": "emitted @str_231668709: memref\u003C18xi8\u003E at 07:121",
+      "refs": [
+        "CWE-131"
+      ],
+      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:13:18",
+      "statement": "storage for \u0022Enter your name: \u0022 is exactly its logical length 17 plus one terminator byte (18 = 17 \u002B 1)"
+    },
+    {
+      "build": "unsat",
+      "design": "unsat",
+      "id": "view_enter_your_name",
+      "kind": "view-containment",
+      "logic": "QF_LIA",
+      "reconciled": "reinterpret_cast sizes: [17] at 07:124",
+      "refs": [
+        "CWE-787"
+      ],
+      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:13:18",
+      "statement": "the view handed to write() for \u0022Enter your name: \u0022 is exactly 17 bytes and strictly inside its 18-byte storage (the terminator is never written)"
+    },
+    {
+      "build": "unsat",
+      "design": "unsat",
+      "id": "sentinel_enter_your_name",
+      "kind": "terminator-sentinel",
+      "logic": "QF_BV",
+      "reconciled": "final byte of @str_231668709 = 0x00",
+      "refs": [
+        "CWE-170"
+      ],
+      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:13:18",
+      "statement": "the final storage byte of \u0022Enter your name: \u0022 is the 0x00 terminator"
+    },
+    {
+      "build": "unsat",
+      "design": "unsat",
+      "id": "layout_user_strings",
+      "kind": "memory-map-disjointness",
+      "logic": "QF_LIA",
+      "reconciled": "4 ledgered globals, storages sum 29",
+      "refs": [
+        "CWE-787",
+        "CWE-125"
+      ],
+      "source": "HelloWorld.clef (all reachable string literals)",
+      "statement": "the 4 user string storages, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly 29 bytes"
+    }
+  ]
 }

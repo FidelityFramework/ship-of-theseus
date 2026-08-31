@@ -1,5 +1,10 @@
+; solver scope 0
 (set-logic QF_LIA)
 (declare-const storage_comma_space Bool)
-(assert (= storage_comma_space (= 3 (+ 2 1))))
-(assert (not storage_comma_space))
+(assert (let ((tmp (+ 2 1)))
+        (let ((tmp_0 (= 3 tmp)))
+        (let ((tmp_1 (= storage_comma_space tmp_0)))
+        tmp_1))))
+(assert (let ((tmp_2 (not storage_comma_space)))
+        tmp_2))
 (check-sat)

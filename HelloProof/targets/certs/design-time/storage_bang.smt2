@@ -5,4 +5,3 @@
 (assert (= storage_bang (= 2 (+ 1 1))))
 (assert (not storage_bang))
 (check-sat)
-

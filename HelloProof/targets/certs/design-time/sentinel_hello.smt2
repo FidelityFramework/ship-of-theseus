@@ -5,4 +5,3 @@
 (assert (= sentinel_hello (= #x00 #x00)))
 (assert (not sentinel_hello))
 (check-sat)
-

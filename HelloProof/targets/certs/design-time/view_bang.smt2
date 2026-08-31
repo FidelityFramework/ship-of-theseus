@@ -5,4 +5,3 @@
 (assert (= view_bang (and (= 1 1) (< 1 2))))
 (assert (not view_bang))
 (check-sat)
-

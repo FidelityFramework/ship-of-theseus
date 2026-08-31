@@ -1,6 +1,6 @@
 # HelloProof
 
-HelloProof compiles a simple Clef command line program to a native binary and carries proof obligations all the way to the binary. The compiler places the obligations as it compiles. cvc5 discharges them twice, once from Clef Compiler Services managed SMT-LIB instance. And again SMT-LIB is run at build time in the MLIR MiddleEnd. cvc5 *also* emits a certificate for every proof, to reside next to the binary. Rocq then can be used to re-prove the results against the compiled binary's **actual memory map**. This demo script runs the gauntlet, including full compilation, execution of the app, and confirmation of the full proof exercise in about seven seconds.
+HelloProof compiles a simple Clef command line program to a native binary and carries proof obligations all the way to the binary. The compiler authors the obligations — once, in the Program Semantic Graph — and emits them in two forms: solver-ready SMT-LIB at design time, and `smt` dialect MLIR carried through the middle end. cvc5 discharges both forms, and emits a certificate for every proof. A reconciliation pass then checks the emitted program and the linked ELF against the compiler's ledger, entry by entry, and Rocq re-proves the results against the binary's **actual memory map**. Every obligation dispatched here is the compiler's own artifact: the sidecar script authors nothing that has a graph-side account. The demo runs the gauntlet, including full compilation, execution of the app, and the full proof exercise in about seven seconds.
 
 ```fsharp
 module Examples.HelloWorldFullCurried
@@ -24,23 +24,24 @@ let main argv =
 
 The sample is the "enter your name" program from last year's talk: currying, partial application, string interpolation, console input. Same sailor, new ship.
 
-![One run of run.sh: the compile, the interaction, 13 design-time and 18 build-time obligations all unsat, obligation identity preserved, and MemoryMap.v checked by Rocq](images/screenshot.png)
+![One run of run.sh: the compile, the interaction, the 13-obligation record dispatched at both stages, reconciliation of the artifact against the record, the exception report, and MemoryMap.v checked by Rocq](images/screenshot.png)
+*(screenshot predates the reconciliation summary; recapture pending)*
 
 ## The Six Stages
 
 `./run.sh` provides a coherent process to demonstrate the proof of concept:
 
-1. **Obligations resident in the PSG.** During `Composer compile -k`, the ProofObligations nanopass observes the Program Semantic Graph (PSG) and records each obligation together with its source position. `storage_hello` cites `HelloWorld.clef:9:25`, the partial-application site.
+1. **Obligations born in the PSG.** During `Composer compile -k`, the ProofObligations nanopass observes the Program Semantic Graph (PSG) and authors each obligation with its source position. This is the record: the single point of authorship. `storage_hello` cites `HelloWorld.clef:9:25`, the partial-application site.
 
 2. **Design-time dispatch.** The compiler emits the obligations as solver-ready SMT-LIB (`06b_obligations.smt2`) and cvc5 discharges them. Each obligation is a named Boolean anchor whose negation is asserted, so `unsat` means the obligation holds.
 
 3. **The re-discharge.** The same obligation records travel into MLIR's `smt` dialect as compiler IR (`09_obligations.mlir`), emitted by the same middle-end that emits the program. Stock `mlir-translate --export-smtlib` exports them and cvc5 re-discharges them. The anchor names come through byte-identical, and the summary verifies that identity on every run.
 
-4. **Lowering analysis.** A harness prover derives build-time obligations from the emitted MLIR and the linked ELF: the platform's newline string, the rodata memory map, and the input bounds. Start with `read_copy_bound`, a theorem quantified over every successful outcome of the program's read call.
+4. **Reconciliation.** A clerk pass extracts the artifact's values — emitted `memref.global` storages, view-cast sizes, sentinel bytes, the ELF placement — and checks them against the record, entry by entry. Extraction is clerical, not authorial: the propositions come from the ledger, the values from the artifact. Observable facts found in the artifact with **no design-time twin** are posted to an exception report as **detected leaks** — semantic content that reached the artifact from below the graph (today: the platform newline trio and the `readln` input bounds, whose residency work is on the record). Realization facts (`rodata_map`) are encoding-class and lawfully artifact-side.
 
-5. **Certificates.** cvc5 emits an Alethe proof object for every obligation into `targets/certs/`, split into the design-time (PSG) and build-time (lowering) sets. Anyone with an Alethe checker can re-verify them.
+5. **Certificates.** cvc5 emits an Alethe proof object into `targets/certs/`: `design-time/` from the compiler's 06b scopes, `build-time/` from the actual exported `smt`-dialect scopes — both compiler artifacts — and `artifact/` for the exception report's own checks. Anyone with an Alethe checker can re-verify them.
 
-6. **The Rocq coda.** The harness extracts the memory map from the ELF and states it as Rocq definitions in `targets/rocq/MemoryMap.v`. The model covers every byte of `.rodata`: glibc's four-byte `_IO_stdin_used` stamp, the string globals, and the zero-filled alignment paddings. Rocq re-proves the obligations against the concrete addresses: storage sizes, terminator sentinels, pairwise disjointness, section containment, and a tiling lemma showing the extents cover the section exactly. A certification lab could run this step with its own tools and reach the same verdicts.
+6. **The Rocq coda.** The clerk extracts the memory map from the ELF and states it as Rocq definitions in `targets/rocq/MemoryMap.v`. The model covers every byte of `.rodata`: glibc's four-byte `_IO_stdin_used` stamp, the string globals, and the zero-filled alignment paddings. Rocq re-proves the obligations against the concrete addresses: storage sizes, terminator sentinels, pairwise disjointness, section containment, and a tiling lemma showing the extents cover the section exactly. A certification lab could run this step with its own tools and reach the same verdicts.
 
 ## Reading Order
 
@@ -51,12 +52,13 @@ The sample is the "enter your name" program from last year's talk: currying, par
 | `sample/targets/intermediates/06b_obligations.smt2` | design-time form, compiler-emitted SMT-LIB |
 | `sample/targets/intermediates/09_obligations.mlir` | build-time form, compiler-emitted `smt` dialect IR |
 | `targets/exported_compiler.smt2` | the build-time form after `mlir-translate --export-smtlib` |
-| `targets/ledger.json` | harness ledger plus the ELF model: extents, addresses, owners |
-| `targets/certs/design-time/`, `targets/certs/build-time/` | per-obligation Alethe certificates |
+| `targets/artifact_checks.smt2` | the exception report's checks: detected leaks and the realization schema |
+| `targets/ledger.json` | the reconciliation ledger: the record with verdicts and artifact facts, the exceptions, the ELF model |
+| `targets/certs/{design-time,build-time,artifact}/` | per-obligation Alethe certificates (both record forms are compiler artifacts) |
 | `targets/rocq/MemoryMap.v` | the ELF memory map as Rocq definitions, obligations reproved under Rocq 9.1 |
 | [`proof-trace/`](proof-trace/) | the guided walk: a primer and seven chapters, every claim anchored to these artifacts |
 
-`PINS.md` records the toolchain. The harness is the single file `src/Prover.fsx`, readable top to bottom.
+`PINS.md` records the toolchain. The reconciliation clerk is the single file `src/Prover.fsx`, readable top to bottom; it authors no obligation that has a graph-side account.
 
 ## Deliberate Scope
 
@@ -64,8 +66,9 @@ The obligations are tailored to a specific scope here: string storage discipline
 
 Three things are demonstrated in 'tier 2' here.
 
-- Memory-safety evidence arrives with zero developer annotations: the program above carries no assertion and no contract in the source code, and every obligation was generated **by the toolchain**.
-- The framework holds together across design time and build time: the same obligations, under the same names, discharged at both stages of the lowering pipeline. 
+- Memory-safety evidence arrives with zero developer annotations: the program above carries no assertion and no contract in the source code, and every obligation in the record was authored **by the compiler, from the PSG**.
+- The framework holds together across design time and build time: the same obligations, under the same names, discharged at both stages of the lowering pipeline, then reconciled against the emitted program and the linked ELF.
+- The exception report is the law doing its job in public: the flattening has zero observable degrees of freedom, so an observable fact in the artifact with no design-time twin is a detected leak, named and kept on the record until its residency work lands. The demo does not present leaks as proofs of the design; it presents them as the audit finding them.
 - And as a bonus, the Rocq check runs as a separate step directly against the binary 'ELF' using the generated `.v` file. While it's *not* directly part of the Fidelity Framework toolchain, it is a hat-tip toward supporting independent verification and certification: providing artifacts that a third party can substantiate with independent tools and process ceremonies.
 
 In the developer's course of business, the output and tool ceremony wouldn't normally be this verbose. The demo is a bit over-instrumented by design. The output should be viewed as part of an intentional architecture that will make for a smooth, transparent process. The proof mechanism that runs during design-time should be relatively quiet and take its place in the LSP and related tooling and surface compiler diagnostics along with other Clef Compiler Services such as type checking and width inference.

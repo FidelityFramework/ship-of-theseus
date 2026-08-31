@@ -54,8 +54,8 @@ Engineers who run serious solver workloads, SCIP and its relatives, know the cos
 
 ```sh
 sed -n '5,16p' ../sample/targets/intermediates/07_output.mlir
-awk '/^; read_/,/\(reset\)/' ../targets/obligations.smt2 | cvc5 --lang smt2 -
+awk '/^; read_/,/\(reset\)/' ../targets/artifact_checks.smt2 | cvc5 --lang smt2 -
 grep -n -A1 "read_copy_bound" ../targets/rocq/MemoryMap.v
 ```
 
-Both bounds sit in the [build-time set](../targets/obligations.smt2#L155), since they are derived from the lowered IR. Each scope carries its `07_output.mlir` line in its header comment.
+Both bounds sit in the [exception report](../targets/artifact_checks.smt2), derived from the lowered IR — and that placement is itself a finding. The 1024 and the trimmed copy live today in the compiler's lowering path, not in platform source the PSG can see, so these obligations have no design-time twin: under the residency law they are detected leaks, on the record until the `readln` discipline moves into platform-library source. Each scope carries its `07_output.mlir` line in its header comment.

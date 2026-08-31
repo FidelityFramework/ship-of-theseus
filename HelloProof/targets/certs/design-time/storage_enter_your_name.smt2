@@ -5,4 +5,3 @@
 (assert (= storage_enter_your_name (= 18 (+ 17 1))))
 (assert (not storage_enter_your_name))
 (check-sat)
-

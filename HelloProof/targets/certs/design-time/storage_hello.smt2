@@ -5,4 +5,3 @@
 (assert (= storage_hello (= 6 (+ 5 1))))
 (assert (not storage_hello))
 (check-sat)
-

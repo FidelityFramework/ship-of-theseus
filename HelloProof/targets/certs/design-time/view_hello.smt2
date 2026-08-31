@@ -5,4 +5,3 @@
 (assert (= view_hello (and (= 5 5) (< 5 6))))
 (assert (not view_hello))
 (check-sat)
-

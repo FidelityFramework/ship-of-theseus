@@ -13,5 +13,3 @@
 (assert (= layout_user_strings (and (or (<= (+ b0 3) b1) (<= (+ b1 2) b0)) (or (<= (+ b0 3) b2) (<= (+ b2 6) b0)) (or (<= (+ b0 3) b3) (<= (+ b3 18) b0)) (or (<= (+ b1 2) b2) (<= (+ b2 6) b1)) (or (<= (+ b1 2) b3) (<= (+ b3 18) b1)) (or (<= (+ b2 6) b3) (<= (+ b3 18) b2)) (= (+ b3 18) (+ b0 29)))))
 (assert (not layout_user_strings))
 (check-sat)
-
-

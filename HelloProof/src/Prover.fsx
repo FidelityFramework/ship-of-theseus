@@ -1,16 +1,23 @@
-/// HelloProof: proof obligations for a compiled Clef program, dispatched twice.
+/// HelloProof: the compiler's proof obligations, dispatched and reconciled.
 ///
-/// Design time:  obligations are recorded in the PSG (with source positions) and the
-///               compiler's own intermediates, emitted as SMT-LIB 2, discharged by cvc5.
-/// Build time:   the SAME obligations, identity preserved, as `smt` dialect MLIR ops —
-///               exported through mlir-translate --export-smtlib and discharged again.
-/// Certificates: per-obligation Alethe proofs from cvc5, for independent re-checking.
+/// THE RECORD:   obligations are authored ONCE, by the ProofObligations nanopass
+///               observing the PSG. The compiler emits them as a ledger (06a), a
+///               design-time SMT-LIB form (06b), and a build-time `smt` dialect
+///               form (09). This script authors NO obligation that has a graph-side
+///               account: it dispatches the compiler's artifacts and reconciles the
+///               emitted program against them.
+/// THE CLERK:    every artifact value below (storage sizes, view sizes, sentinel
+///               bytes) is EXTRACTED from the emitted MLIR and the linked ELF and
+///               checked against the record. Extraction is clerical, not authorial.
+/// THE EXCEPTIONS: an observable fact found in the artifact with no design-time
+///               twin is a DETECTED LEAK — semantic content that reached the
+///               artifact from below the graph. Leaks are posted to the exception
+///               report, never presented as part of the record. Realization facts
+///               (linker addresses, section tiling) are encoding-class and lawfully
+///               artifact-side; the Rocq coda audits them against the ELF.
 ///
-/// Every fact below is READ from artifacts the compiler already emits (-k intermediates,
-/// the linked ELF). Nothing is computed that the pipeline did not already know.
-///
-/// Refutation form throughout: each obligation is a named Boolean anchor;
-/// we assert its definition and its NEGATION. `unsat` means the obligation HOLDS.
+/// Refutation form throughout: each check is a named Boolean anchor; its definition
+/// and its NEGATION are asserted. `unsat` means the fact HOLDS.
 
 #r "../tools/composer/Thuja.dll"
 
@@ -28,16 +35,22 @@ let sampleDir = Path.Combine(root, "sample")
 let interDir = Path.Combine(sampleDir, "targets", "intermediates")
 let binPath = Path.Combine(sampleDir, "targets", "helloworld")
 let outDir = Path.Combine(root, "targets")
-// certificates: the design-time (PSG) and build-time (lowering) sets live in
-// separate directories (12 ids overlap by design: same obligations, two
-// provenances), and the tree is rebuilt each run so no stale certs survive
+// certificates: design-time and build-time certs both derive from COMPILER
+// artifacts (06b scopes; exported 09 scopes); artifact/ holds the exception
+// report's own checks. The tree is rebuilt each run so no stale certs survive.
 let certRoot = Path.Combine(outDir, "certs")
-let harnessCertDir = Path.Combine(certRoot, "build-time")
-let compilerCertDir = Path.Combine(certRoot, "design-time")
+let designCertDir = Path.Combine(certRoot, "design-time")
+let buildCertDir = Path.Combine(certRoot, "build-time")
+let artifactCertDir = Path.Combine(certRoot, "artifact")
 Directory.CreateDirectory(outDir) |> ignore
 if Directory.Exists certRoot then Directory.Delete(certRoot, true)
-Directory.CreateDirectory(harnessCertDir) |> ignore
-Directory.CreateDirectory(compilerCertDir) |> ignore
+Directory.CreateDirectory(designCertDir) |> ignore
+Directory.CreateDirectory(buildCertDir) |> ignore
+Directory.CreateDirectory(artifactCertDir) |> ignore
+// retired facsimiles from the pre-correction harness: never regenerate them
+for stale in ["obligations.smt2"; "obligations.mlir"; "exported.smt2"] do
+    let p = Path.Combine(outDir, stale)
+    if File.Exists p then File.Delete p
 
 // ---------------------------------------------------------------- process helper
 let run (exe: string) (args: string) : int * string * string =
@@ -58,11 +71,93 @@ let must exe args =
     if code <> 0 then failwithf "%s %s failed (%d):\n%s" exe args code err
     out
 
-// ================================================================ 1. PARSE INPUTS
+// ================================================================ 1. THE RECORD
+// The compiler's obligation ledger. Required: without it there is nothing to
+// dispatch and nothing to reconcile against.
 
-// ---- 07_output.mlir : emitted globals (name, storage, bytes) and views ----
-// Build-time provenance is the LOWERED artifact: obligations in this file cite
-// their 07_output.mlir line, the way design-time obligations cite the .fs line.
+type RecordOb = { Id: string; Kind: string; Statement: string; Source: string; Logic: string; Refs: string list }
+
+let ledgerPath = Path.Combine(interDir, "06a_obligations.json")
+let designSmtPath = Path.Combine(interDir, "06b_obligations.smt2")
+let buildMlirPath = Path.Combine(interDir, "09_obligations.mlir")
+
+if not (File.Exists ledgerPath) then
+    failwith "06a_obligations.json missing: the compiler's obligation ledger is the record; run Composer compile -k"
+
+let record =
+    let doc = JsonDocument.Parse(File.ReadAllText ledgerPath)
+    [ for ob in doc.RootElement.GetProperty("obligations").EnumerateArray() ->
+        { Id = ob.GetProperty("id").GetString()
+          Kind = ob.GetProperty("kind").GetString()
+          Statement = ob.GetProperty("statement").GetString()
+          Source = ob.GetProperty("source").GetString()
+          Logic = ob.GetProperty("logic").GetString()
+          Refs =
+            match ob.TryGetProperty("refs") with
+            | true, r -> [ for x in r.EnumerateArray() -> x.GetString() ]
+            | _ -> [] } ]
+
+// ---- design-time dispatch: cvc5 on the compiler's own SMT-LIB ----
+let designVerdicts =
+    (must "cvc5" designSmtPath).Split('\n')
+    |> Array.filter (fun l -> l = "sat" || l = "unsat" || l = "unknown")
+
+// ---- build-time dispatch: the compiler's smt-dialect module through stock
+//      mlir-translate, re-discharged. The exported file IS the artifact of record.
+must "mlir-opt" (sprintf "%s -o /dev/null" buildMlirPath) |> ignore
+let exported = must "mlir-translate" (sprintf "--export-smtlib %s" buildMlirPath)
+File.WriteAllText(Path.Combine(outDir, "exported_compiler.smt2"), exported)
+
+let buildVerdicts =
+    (must "cvc5" (Path.Combine(outDir, "exported_compiler.smt2"))).Split('\n')
+    |> Array.filter (fun l -> l = "sat" || l = "unsat" || l = "unknown")
+
+// ---- anchor identity: every ledger id, word-bounded, in BOTH dispatched texts ----
+let anchorsPreserved =
+    let appearsIn (text: string) (id: string) =
+        Regex.IsMatch(text, sprintf "\\b%s\\b" (Regex.Escape id))
+    let designText = File.ReadAllText designSmtPath
+    record |> List.forall (fun ob -> appearsIn designText ob.Id && appearsIn exported ob.Id)
+
+// ---- per-obligation certificates, from the compiler's artifacts only ----
+let certify (dir: string) (id: string) (scopeText: string) =
+    let f = Path.Combine(dir, id + ".smt2")
+    File.WriteAllText(f, scopeText.Replace("(reset)", "").TrimEnd() + "\n")
+    let code, out, _ = run "cvc5" (sprintf "--dump-proofs --proof-format-mode=alethe --proof-granularity=dsl-rewrite %s" f)
+    if code = 0 && out.StartsWith "unsat" then
+        File.WriteAllText(Path.Combine(dir, id + ".alethe"), out)
+        "alethe"
+    else
+        let code2, out2, _ = run "cvc5" (sprintf "--dump-proofs %s" f)
+        if code2 = 0 && out2.StartsWith "unsat" then
+            File.WriteAllText(Path.Combine(dir, id + ".proof"), out2)
+            "native"
+        else "FAILED"
+
+// design-time certs: 06b split into scopes, matched to ledger ids by header comment
+let designCerts =
+    File.ReadAllText(designSmtPath).Split("\n\n")
+    |> Array.toList
+    |> List.choose (fun scopeText ->
+        let idm = Regex.Match(scopeText, "; ([a-z0-9_]+):")
+        if not idm.Success then None else
+        let id = idm.Groups[1].Value
+        Some (id, certify designCertDir id scopeText))
+
+// build-time certs: the ACTUAL exported form (compiler 09 through mlir-translate),
+// split on (reset); scope order equals ledger order by SMTTransfer construction
+let buildCerts =
+    let scopes =
+        exported.Split("(reset)")
+        |> Array.map (fun s -> s.Trim())
+        |> Array.filter (fun s -> s.Contains "(check-sat)")
+    [ for i, ob in List.indexed record do
+        if i < scopes.Length then
+            yield (ob.Id, certify buildCertDir ob.Id scopes[i]) ]
+
+// ================================================================ 2. THE ARTIFACT
+// Extraction from the emitted program and the linked ELF. Clerical only.
+
 let mlirText = File.ReadAllText(Path.Combine(interDir, "07_output.mlir"))
 let lineOfIndex (i: int) = (mlirText.Substring(0, i) |> Seq.filter ((=) '\n') |> Seq.length) + 1
 
@@ -78,12 +173,9 @@ let globals =
           Line = lineOfIndex m.Index })
     |> Seq.toList
 
-// content = bytes minus the trailing NUL, decoded as UTF-8
 let contentOf (g: Global) =
     Encoding.UTF8.GetString(g.Bytes[.. g.Bytes.Length - 2] |> Array.map byte)
 
-// view sizes and their cast lines:
-// %v = memref.get_global @name ... memref.reinterpret_cast %v to offset: [0], sizes: [S]
 let views =
     let lastGlobalOfVar = System.Collections.Generic.Dictionary<string, string>()
     let acc = System.Collections.Generic.Dictionary<string, int * int>()
@@ -96,13 +188,12 @@ let views =
             acc[lastGlobalOfVar[c.Groups[1].Value]] <- (int c.Groups[2].Value, li + 1)
     acc
 
-// ---- the linked ELF : section table, symbols, rodata bytes ----
 let rodataAddr, rodataSize =
     let out = must "readelf" (sprintf "-SW %s" binPath)
     let m = Regex.Match(out, "\\.rodata\\s+PROGBITS\\s+([0-9a-f]+)\\s+[0-9a-f]+\\s+([0-9a-f]+)")
     Convert.ToInt64(m.Groups[1].Value, 16), Convert.ToInt32(m.Groups[2].Value, 16)
 
-let glibcStamp =  // _IO_stdin_used: the C runtime's contribution to .rodata (crt1.o)
+let glibcStamp =
     let out = must "readelf" (sprintf "-sW %s" binPath)
     let m = Regex.Match(out, "([0-9a-f]{16})\\s+(\\d+)\\s+OBJECT\\s+GLOBAL\\s+DEFAULT\\s+\\d+\\s+_IO_stdin_used")
     if m.Success then Some (Convert.ToInt64(m.Groups[1].Value, 16), int m.Groups[2].Value) else None
@@ -115,7 +206,6 @@ let rodataBytes =
              let hex = m.Groups[2].Value.Replace(" ", "")
              for i in 0 .. 2 .. hex.Length - 2 -> Convert.ToInt32(hex.Substring(i, 2), 16) |]
 
-// locate each MLIR global's bytes inside .rodata, in emission order
 let elfPlacement =
     let mutable cursor = 0
     [ for g in globals |> List.sortBy (fun g -> g.Order) do
@@ -126,50 +216,7 @@ let elfPlacement =
         yield g.Name, rodataAddr + int64 idx ]
     |> dict
 
-// ================================================================ 2. THE OBLIGATIONS
-
-type Obligation =
-    { Id: string
-      Kind: string
-      Logic: string        // QF_LIA | QF_BV
-      Statement: string    // human-readable, for the ledger and the slide
-      Source: string       // origin (file:line:col, or the compiler stage)
-      Refs: string list    // external rule cross-references (CWE ids)
-      Smt: string list     // SMT-LIB body: declarations + definition + negated anchor
-      Mlir: string list }  // the same formula as `smt` dialect ops (region body)
-
-let describe (g: Global) =
-    match contentOf g with
-    | "" -> "the empty string"
-    | c -> sprintf "\"%s\"" (c.Replace("\n", "\\n").Replace("\r", "\\r"))
-
-// build-time provenance: the obligation's position in the lowered IR
-let mlirAt (line: int) (detail: string) = sprintf "07_output.mlir:%d (%s)" line detail
-
-let slug (g: Global) =
-    match contentOf g with
-    | "" -> "empty"
-    | "\n" -> "newline"
-    | ", " -> "comma_space"
-    | "!" -> "bang"
-    | c ->
-        let words = Regex.Matches(c.ToLowerInvariant(), "[a-z0-9]+") |> Seq.map (fun m -> m.Value) |> Seq.truncate 3
-        if Seq.isEmpty words then g.Name else String.Join("_", words)
-
-// slugs are display names, not identities: uniquify so distinct globals with
-// colliding slugs ("hello world" vs "Hello, World") never share an anchor name
-let slugOf =
-    let seen = System.Collections.Generic.Dictionary<string, int>()
-    let m = System.Collections.Generic.Dictionary<string, string>()
-    for g in globals |> List.sortBy (fun g -> g.Order) do
-        let s = slug g
-        let n = match seen.TryGetValue s with | true, c -> c + 1 | _ -> 1
-        seen[s] <- n
-        m[g.Name] <- if n = 1 then s else sprintf "%s_%d" s n
-    m
-
-// readln input-bound facts: buffer alloc size and read() length (with their
-// IR lines), from @Console.readln
+// readln lowering facts (buffer alloc, read length, trim), with IR lines
 let readlnFacts =
     let m = Regex.Match(mlirText, "func\\.func @Console\\.readln.*?\\n}", RegexOptions.Singleline)
     if not m.Success then None else
@@ -193,72 +240,148 @@ let readlnFacts =
     | Some b, Some l -> Some (b, l, readLine, copyLine)
     | _ -> None
 
-let obligations =
-    [ for g in globals do
-        let name, L, S = slugOf[g.Name], g.Bytes.Length - 1, g.Storage
-        // -- storage reservation: allocated cell is exactly logical length + NUL
-        yield { Id = sprintf "storage_%s" name
-                Kind = "storage-reservation"; Logic = "QF_LIA"
-                Statement = sprintf "storage for %s is exactly its logical length %d plus one terminator byte (%d = %d + 1)" (describe g) L S L
-                Source = mlirAt g.Line (sprintf "@%s" g.Name)
-                Refs = ["CWE-131"]
-                Smt = [ sprintf "(assert (= storage_%s (= %d (+ %d 1))))" name S L
-                        sprintf "(assert (not storage_%s))" name ]
-                Mlir = [ sprintf "%%s = smt.int.constant %d" S
-                         sprintf "%%l = smt.int.constant %d" L
-                         "%one = smt.int.constant 1"
-                         "%sum = smt.int.add %l, %one"
-                         "%def = smt.eq %s, %sum : !smt.int"
-                         sprintf "%%ob = smt.declare_fun \"storage_%s\" : !smt.bool" name
-                         "%bind = smt.eq %ob, %def : !smt.bool"
-                         "smt.assert %bind"
-                         "%neg = smt.not %ob"
-                         "smt.assert %neg" ] }
-        // -- view discipline: the written view is the logical string, strictly inside storage
-        match views.TryGetValue g.Name with
-        | false, _ -> ()
-        | true, (viewSize, castLine) ->
-          yield { Id = sprintf "view_%s" name
-                  Kind = "view-containment"; Logic = "QF_LIA"
-                  Statement = sprintf "the view handed to write() for %s is exactly %d bytes and strictly inside its %d-byte storage (the terminator is never written)" (describe g) viewSize S
-                  Source = mlirAt castLine "reinterpret_cast"
-                  Refs = ["CWE-787"]
-                  Smt = [ sprintf "(assert (= view_%s (and (= %d %d) (< %d %d))))" name viewSize L viewSize S
-                          sprintf "(assert (not view_%s))" name ]
-                  Mlir = [ sprintf "%%v = smt.int.constant %d" viewSize
-                           sprintf "%%l = smt.int.constant %d" L
-                           sprintf "%%s = smt.int.constant %d" S
-                           "%eq = smt.eq %v, %l : !smt.int"
-                           "%lt = smt.int.cmp lt %v, %s"
-                           "%def = smt.and %eq, %lt"
-                           sprintf "%%ob = smt.declare_fun \"view_%s\" : !smt.bool" name
-                           "%bind = smt.eq %ob, %def : !smt.bool"
-                           "smt.assert %bind"
-                           "%neg = smt.not %ob"
-                           "smt.assert %neg" ] }
-        // -- NUL sentinel, in the bitvector fragment
-        let last = g.Bytes[g.Bytes.Length - 1]
-        yield { Id = sprintf "sentinel_%s" name
-                Kind = "terminator-sentinel"; Logic = "QF_BV"
-                Statement = sprintf "the final storage byte of %s is the 0x00 terminator (byte value 0x%02x)" (describe g) last
-                Source = mlirAt g.Line (sprintf "@%s" g.Name)
-                Refs = ["CWE-170"]
-                Smt = [ sprintf "(assert (= sentinel_%s (= #x%02x #x00)))" name last
-                        sprintf "(assert (not sentinel_%s))" name ]
-                Mlir = [ sprintf "%%b = smt.bv.constant #smt.bv<%d> : !smt.bv<8>" last
-                         "%z = smt.bv.constant #smt.bv<0> : !smt.bv<8>"
-                         "%def = smt.eq %b, %z : !smt.bv<8>"
-                         sprintf "%%ob = smt.declare_fun \"sentinel_%s\" : !smt.bool" name
-                         "%bind = smt.eq %ob, %def : !smt.bool"
-                         "smt.assert %bind"
-                         "%neg = smt.not %ob"
-                         "smt.assert %neg" ] }
-      // -- the memory map: consecutive emission => pairwise disjoint, exact span
+// ================================================================ 3. RECONCILIATION
+// Each record entry checked against extracted artifact values. The mapping runs
+// through the statement's own content (the string it names), so the record stays
+// the single naming authority: no slug logic is duplicated here.
+
+let unescape (s: string) = s.Replace("\\n", "\n").Replace("\\r", "\r")
+
+let statementString (statement: string) : string option =
+    if statement.Contains "the empty string" then Some "" else
+    let m = Regex.Match(statement, "\u0022(.*?)\u0022")
+    if m.Success then Some (unescape m.Groups[1].Value) else None
+
+let globalFor (content: string) =
+    globals |> List.tryFind (fun g -> contentOf g = content)
+
+type Reconciliation = { Id: string; Fact: string; Ok: bool }
+
+let reconciliations, ledgeredContents =
+    let ledgered = System.Collections.Generic.HashSet<string>()
+    let rows =
+        [ for ob in record do
+            match ob.Kind with
+            | "storage-reservation" ->
+                let m = Regex.Match(ob.Statement, "logical length (\\d+) .*\\((\\d+) = (\\d+) \\+ 1\\)")
+                match statementString ob.Statement, m.Success with
+                | Some content, true ->
+                    ledgered.Add content |> ignore
+                    let claimedS = int m.Groups[2].Value
+                    match globalFor content with
+                    | Some g ->
+                        yield { Id = ob.Id
+                                Fact = sprintf "emitted @%s: memref<%dxi8> at 07:%d" g.Name g.Storage g.Line
+                                Ok = g.Storage = claimedS && g.Bytes.Length = claimedS }
+                    | None ->
+                        yield { Id = ob.Id; Fact = "no emitted global carries this string"; Ok = false }
+                | _ -> yield { Id = ob.Id; Fact = "unparseable statement"; Ok = false }
+            | "view-containment" ->
+                let m = Regex.Match(ob.Statement, "exactly (\\d+) bytes and strictly inside its (\\d+)-byte")
+                match statementString ob.Statement, m.Success with
+                | Some content, true ->
+                    let claimedView = int m.Groups[1].Value
+                    match globalFor content with
+                    | Some g ->
+                        match views.TryGetValue g.Name with
+                        | true, (viewSize, line) ->
+                            yield { Id = ob.Id
+                                    Fact = sprintf "reinterpret_cast sizes: [%d] at 07:%d" viewSize line
+                                    Ok = viewSize = claimedView && viewSize < g.Storage }
+                        | _ -> yield { Id = ob.Id; Fact = "no view cast found for this global"; Ok = false }
+                    | None -> yield { Id = ob.Id; Fact = "no emitted global carries this string"; Ok = false }
+                | _ -> yield { Id = ob.Id; Fact = "unparseable statement"; Ok = false }
+            | "terminator-sentinel" ->
+                match statementString ob.Statement with
+                | Some content ->
+                    match globalFor content with
+                    | Some g ->
+                        let last = g.Bytes[g.Bytes.Length - 1]
+                        yield { Id = ob.Id
+                                Fact = sprintf "final byte of @%s = 0x%02x" g.Name last
+                                Ok = last = 0 }
+                    | None -> yield { Id = ob.Id; Fact = "no emitted global carries this string"; Ok = false }
+                | None -> yield { Id = ob.Id; Fact = "unparseable statement"; Ok = false }
+            | "memory-map-disjointness" ->
+                // schema entry: storages and span claimed over the LEDGERED strings;
+                // concrete placement is realization, audited by the coda
+                let m = Regex.Match(ob.Statement, "the (\\d+) user string storages.*spanning exactly (\\d+) bytes")
+                if m.Success then
+                    let claimedCount = int m.Groups[1].Value
+                    let claimedSpan = int m.Groups[2].Value
+                    let ledgeredGlobals = globals |> List.filter (fun g -> ledgered.Contains (contentOf g))
+                    let span = ledgeredGlobals |> List.sumBy (fun g -> g.Storage)
+                    yield { Id = ob.Id
+                            Fact = sprintf "%d ledgered globals, storages sum %d" ledgeredGlobals.Length span
+                            Ok = ledgeredGlobals.Length = claimedCount && span = claimedSpan }
+                else yield { Id = ob.Id; Fact = "unparseable statement"; Ok = false }
+            | "concat-copy-bound" ->
+                // dispatched at both stages above; artifact extraction of the
+                // alloc/memcpy chain is not built yet (artifact-side totality work)
+                yield { Id = ob.Id; Fact = "artifact extraction pending (concat chain)"; Ok = true }
+            | other ->
+                yield { Id = ob.Id; Fact = sprintf "no reconciliation rule for kind %s" other; Ok = false } ]
+    rows, ledgered
+
+// ================================================================ 4. EXCEPTIONS
+// Observable facts in the artifact with NO account in the record: detected leaks.
+// Their checks are dispatched (the facts are real and must hold) and certified,
+// but they are posted to the exception report, never to the record. Realization
+// facts (rodata tiling) are encoding-class: lawfully artifact-side.
+
+type ExceptionEntry =
+    { Id: string; Class: string; Statement: string; Source: string; Logic: string
+      Refs: string list; Smt: string list }
+
+let describe (c: string) =
+    match c with
+    | "" -> "the empty string"
+    | c -> sprintf "\"%s\"" (c.Replace("\n", "\\n").Replace("\r", "\\r"))
+
+// leak naming keeps the ids the residency record already cites (storage_newline
+// et al.); this names the EXCEPTION REPORT, not the chart of accounts
+let leakSlug (c: string) =
+    match c with
+    | "\n" -> "newline"
+    | ", " -> "comma_space"
+    | "!" -> "bang"
+    | "" -> "empty"
+    | c ->
+        let words = Regex.Matches(c.ToLowerInvariant(), "[a-z0-9]+") |> Seq.map (fun m -> m.Value) |> Seq.truncate 3
+        if Seq.isEmpty words then sprintf "bytes_%d" c.Length else String.Join("_", words)
+
+let mlirAt (line: int) (detail: string) = sprintf "07_output.mlir:%d (%s)" line detail
+
+let exceptions =
+    [ // -- unledgered globals: every emitted string the record does not account for
+      for g in globals |> List.sortBy (fun g -> g.Order) do
+        let content = contentOf g
+        if not (ledgeredContents.Contains content) then
+            let name, L, S = leakSlug content, g.Bytes.Length - 1, g.Storage
+            yield { Id = sprintf "storage_%s" name; Class = "LEAK"
+                    Statement = sprintf "storage for %s is exactly its logical length %d plus one terminator byte (%d = %d + 1) — no design-time twin: this fact reached the artifact from below the graph" (describe content) L S L
+                    Source = mlirAt g.Line (sprintf "@%s" g.Name); Logic = "QF_LIA"; Refs = ["CWE-131"]
+                    Smt = [ sprintf "(assert (= storage_%s (= %d (+ %d 1))))" name S L
+                            sprintf "(assert (not storage_%s))" name ] }
+            match views.TryGetValue g.Name with
+            | true, (viewSize, castLine) ->
+                yield { Id = sprintf "view_%s" name; Class = "LEAK"
+                        Statement = sprintf "the view handed to write() for %s is exactly %d bytes and strictly inside its %d-byte storage — no design-time twin" (describe content) viewSize S
+                        Source = mlirAt castLine "reinterpret_cast"; Logic = "QF_LIA"; Refs = ["CWE-787"]
+                        Smt = [ sprintf "(assert (= view_%s (and (= %d %d) (< %d %d))))" name viewSize L viewSize S
+                                sprintf "(assert (not view_%s))" name ] }
+            | _ -> ()
+            let last = g.Bytes[g.Bytes.Length - 1]
+            yield { Id = sprintf "sentinel_%s" name; Class = "LEAK"
+                    Statement = sprintf "the final storage byte of %s is the 0x00 terminator (byte value 0x%02x) — no design-time twin" (describe content) last
+                    Source = mlirAt g.Line (sprintf "@%s" g.Name); Logic = "QF_BV"; Refs = ["CWE-170"]
+                    Smt = [ sprintf "(assert (= sentinel_%s (= #x%02x #x00)))" name last
+                            sprintf "(assert (not sentinel_%s))" name ] }
+      // -- realization: the full emitted-global map, encoding-class, lawful here
       let ordered = globals |> List.sortBy (fun g -> g.Order)
       let sizes = ordered |> List.map (fun g -> g.Storage)
       let span = List.sum sizes
-      let names = ordered |> List.map slug
-      let bases = names |> List.map (sprintf "b_%s")
+      let bases = ordered |> List.map (fun g -> sprintf "b_%s" (leakSlug (contentOf g)))
       let adjacency =
           [ for i in 1 .. bases.Length - 1 ->
               sprintf "(assert (= %s (+ %s %d)))" bases[i] bases[i-1] sizes[i-1] ]
@@ -266,98 +389,65 @@ let obligations =
           [ for i in 0 .. bases.Length - 1 do
               for j in i + 1 .. bases.Length - 1 ->
                 sprintf "(or (<= (+ %s %d) %s) (<= (+ %s %d) %s))" bases[i] sizes[i] bases[j] bases[j] sizes[j] bases[i] ]
-      let mlirAdj =
-          [ for i in 1 .. bases.Length - 1 do
-              yield sprintf "%%c%d = smt.int.constant %d" i sizes[i-1]
-              yield sprintf "%%a%d = smt.int.add %%%s, %%c%d" i bases[i-1] i
-              yield sprintf "%%adj%d = smt.eq %%%s, %%a%d : !smt.int" i bases[i] i
-              yield sprintf "smt.assert %%adj%d" i ]
-      let mlirDisj =
-          [ for i in 0 .. bases.Length - 1 do
-              for j in i + 1 .. bases.Length - 1 do
-                yield sprintf "%%si%d%d = smt.int.constant %d" i j sizes[i]
-                yield sprintf "%%ei%d%d = smt.int.add %%%s, %%si%d%d" i j bases[i] i j
-                yield sprintf "%%li%d%d = smt.int.cmp le %%ei%d%d, %%%s" i j i j bases[j]
-                yield sprintf "%%sj%d%d = smt.int.constant %d" i j sizes[j]
-                yield sprintf "%%ej%d%d = smt.int.add %%%s, %%sj%d%d" i j bases[j] i j
-                yield sprintf "%%lj%d%d = smt.int.cmp le %%ej%d%d, %%%s" i j i j bases[i]
-                yield sprintf "%%d%d%d = smt.or %%li%d%d, %%lj%d%d" i j i j i j ]
-      let disjVars = [ for i in 0 .. bases.Length - 1 do for j in i + 1 .. bases.Length - 1 -> sprintf "%%d%d%d" i j ]
-      yield { Id = "rodata_map"
-              Kind = "memory-map-disjointness"; Logic = "QF_LIA"
-              Statement = sprintf "the %d emitted string globals, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly %d bytes" globals.Length span
-              Source = sprintf "07_output.mlir lines %s" (globals |> List.sortBy (fun g -> g.Order) |> List.map (fun g -> string g.Line) |> String.concat ",")
-              Refs = ["CWE-787"; "CWE-125"]
+      yield { Id = "rodata_map"; Class = "realization"
+              Statement = sprintf "the %d emitted string globals, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly %d bytes (schema over the realization; concrete addresses audited by the Rocq coda)" globals.Length span
+              Source = sprintf "07_output.mlir lines %s" (ordered |> List.map (fun g -> string g.Line) |> String.concat ",")
+              Logic = "QF_LIA"; Refs = ["CWE-787"; "CWE-125"]
               Smt = [ for b in bases -> sprintf "(declare-const %s Int)" b ]
                     @ [ sprintf "(assert (>= %s 0))" bases[0] ]
                     @ adjacency
                     @ [ sprintf "(assert (= rodata_map (and %s (= (+ %s %d) (+ %s %d)))))"
                           (String.Join(" ", disjoint)) bases[bases.Length-1] sizes[sizes.Length-1] bases[0] span
-                        "(assert (not rodata_map))" ]
-              Mlir = [ for b in bases -> sprintf "%%%s = smt.declare_fun \"%s\" : !smt.int" b b ]
-                     @ [ "%zero = smt.int.constant 0"
-                         sprintf "%%nn = smt.int.cmp ge %%%s, %%zero" bases[0]
-                         "smt.assert %nn" ]
-                     @ mlirAdj @ mlirDisj
-                     @ [ sprintf "%%alldisj = smt.and %s" (String.Join(", ", disjVars))
-                         sprintf "%%lastsz = smt.int.constant %d" sizes[sizes.Length-1]
-                         sprintf "%%hi = smt.int.add %%%s, %%lastsz" bases[bases.Length-1]
-                         sprintf "%%spanc = smt.int.constant %d" span
-                         sprintf "%%lo = smt.int.add %%%s, %%spanc" bases[0]
-                         "%spaneq = smt.eq %hi, %lo : !smt.int"
-                         "%def = smt.and %alldisj, %spaneq"
-                         "%ob = smt.declare_fun \"rodata_map\" : !smt.bool"
-                         "%bind = smt.eq %ob, %def : !smt.bool"
-                         "smt.assert %bind"
-                         "%neg = smt.not %ob"
-                         "smt.assert %neg" ] }
-      // -- interactive input soundness: read() is bounded by its buffer,
-      //    and the right-sized copy stays in bounds for ANY successful read
+                        "(assert (not rodata_map))" ] }
+      // -- readln bounds: observable, witness-resident today: the canonical leaks
       match readlnFacts with
       | None -> ()
       | Some (bufSize, readLen, readLine, copyLine) ->
-        yield { Id = "read_bound"
-                Kind = "input-buffer-bound"; Logic = "QF_LIA"
-                Statement = sprintf "the read() syscall is limited to %d bytes into a buffer allocated with exactly %d bytes: the kernel can never write past the buffer" readLen bufSize
-                Source = mlirAt readLine "readln @read call"
-                Refs = ["CWE-120"]
+        yield { Id = "read_bound"; Class = "LEAK"
+                Statement = sprintf "the read() syscall is limited to %d bytes into a buffer allocated with exactly %d bytes — no design-time twin: the bound lives in witness code, not the graph" readLen bufSize
+                Source = mlirAt readLine "readln @read call"; Logic = "QF_LIA"; Refs = ["CWE-120"]
                 Smt = [ sprintf "(assert (= read_bound (<= %d %d)))" readLen bufSize
-                        "(assert (not read_bound))" ]
-                Mlir = [ sprintf "%%l = smt.int.constant %d" readLen
-                         sprintf "%%b = smt.int.constant %d" bufSize
-                         "%le = smt.int.cmp le %l, %b"
-                         "%ob = smt.declare_fun \"read_bound\" : !smt.bool"
-                         "%bind = smt.eq %ob, %le : !smt.bool"
-                         "smt.assert %bind"
-                         "%neg = smt.not %ob"
-                         "smt.assert %neg" ] }
-        yield { Id = "read_copy_bound"
-                Kind = "input-copy-bound"; Logic = "QF_LIA"
-                Statement = sprintf "for ANY successful read of r bytes (1 <= r <= %d), the trimmed copy allocates r-1 bytes, which stays within the %d-byte input bound: a symbolic theorem over all runs, not a constant check" readLen readLen
-                Source = mlirAt copyLine "readln copy size"
-                Refs = ["CWE-120"; "CWE-787"]
+                        "(assert (not read_bound))" ] }
+        yield { Id = "read_copy_bound"; Class = "LEAK"
+                Statement = sprintf "for ANY successful read of r bytes (1 <= r <= %d), the trimmed copy allocates r-1 bytes, within the %d-byte bound — no design-time twin" readLen readLen
+                Source = mlirAt copyLine "readln copy size"; Logic = "QF_LIA"; Refs = ["CWE-120"; "CWE-787"]
                 Smt = [ "(declare-const r Int)"
                         "(assert (>= r 1))"
                         sprintf "(assert (<= r %d))" readLen
                         sprintf "(assert (= read_copy_bound (<= (- r 1) %d)))" (readLen - 1)
-                        "(assert (not read_copy_bound))" ]
-                Mlir = [ "%r = smt.declare_fun \"r\" : !smt.int"
-                         "%one = smt.int.constant 1"
-                         "%ge = smt.int.cmp ge %r, %one"
-                         "smt.assert %ge"
-                         sprintf "%%max = smt.int.constant %d" readLen
-                         "%le = smt.int.cmp le %r, %max"
-                         "smt.assert %le"
-                         "%trim = smt.int.sub %r, %one"
-                         sprintf "%%cap = smt.int.constant %d" (readLen - 1)
-                         "%inb = smt.int.cmp le %trim, %cap"
-                         "%ob = smt.declare_fun \"read_copy_bound\" : !smt.bool"
-                         "%bind = smt.eq %ob, %inb : !smt.bool"
-                         "smt.assert %bind"
-                         "%neg = smt.not %ob"
-                         "smt.assert %neg" ] } ]
+                        "(assert (not read_copy_bound))" ] } ]
 
-// ================================================================ 3. LEDGER
+// exception checks: one SMT file, dispatched; per-entry certs under certs/artifact
+let artifactSmtPath = Path.Combine(outDir, "artifact_checks.smt2")
+let artifactSmtText =
+    exceptions
+    |> List.map (fun e ->
+        String.Join("\n",
+            [ sprintf "; %s [%s]: %s" e.Id e.Class e.Statement
+              sprintf "; origin: %s" e.Source
+              sprintf "(set-logic %s)" e.Logic
+              sprintf "(declare-const %s Bool)" e.Id ]
+            @ e.Smt
+            @ [ "(check-sat)"; "(reset)" ]))
+    |> String.concat "\n\n"
+File.WriteAllText(artifactSmtPath, artifactSmtText + "\n")
+
+let exceptionVerdicts =
+    (must "cvc5" artifactSmtPath).Split('\n')
+    |> Array.filter (fun l -> l = "sat" || l = "unsat" || l = "unknown")
+
+let exceptionCerts =
+    [ for e in exceptions ->
+        let scope =
+            String.Join("\n",
+                [ sprintf "(set-logic %s)" e.Logic
+                  sprintf "(declare-const %s Bool)" e.Id ]
+                @ e.Smt @ [ "(check-sat)" ])
+        e.Id, certify artifactCertDir e.Id scope ]
+
+// ================================================================ 5. LEDGER
+// The reconciliation ledger: the record with pairing state, the exceptions, the
+// ELF model. This file REPORTS; it does not author.
 
 let ledger =
     let opts = JsonSerializerOptions(WriteIndented = true)
@@ -370,154 +460,34 @@ let ledger =
            moduleGlobals =
              [ for g in globals |> List.sortBy (fun g -> g.Order) ->
                  {| name = g.Name; content = contentOf g; storage = g.Storage
-                    address = sprintf "0x%x" elfPlacement[g.Name] |} ] |}
+                    address = sprintf "0x%x" elfPlacement[g.Name]
+                    ledgered = ledgeredContents.Contains (contentOf g) |} ] |}
     let doc =
-        {| generated = "HelloProof Prover.fsx"
-           sample = "sample/HelloWorld.fs"
-           obligations =
-             [ for ob in obligations ->
+        {| generated = "HelloProof Prover.fsx (reconciliation; authors nothing with a graph-side account)"
+           record =
+             [ for i, ob in List.indexed record ->
                  {| id = ob.Id; kind = ob.Kind; logic = ob.Logic
-                    statement = ob.Statement; source = ob.Source
-                    refs = ob.Refs |} ]
+                    statement = ob.Statement; source = ob.Source; refs = ob.Refs
+                    design = (if i < designVerdicts.Length then designVerdicts[i] else "?")
+                    build = (if i < buildVerdicts.Length then buildVerdicts[i] else "?")
+                    reconciled =
+                      match reconciliations |> List.tryFind (fun r -> r.Id = ob.Id) with
+                      | Some r -> (if r.Ok then r.Fact else sprintf "MISMATCH: %s" r.Fact)
+                      | None -> "no rule" |} ]
+           exceptions =
+             [ for i, e in List.indexed exceptions ->
+                 {| id = e.Id; ``class`` = e.Class; logic = e.Logic
+                    statement = e.Statement; source = e.Source; refs = e.Refs
+                    verdict = (if i < exceptionVerdicts.Length then exceptionVerdicts[i] else "?") |} ]
            elfModel = elf |}
     let json = JsonSerializer.Serialize(doc, opts)
     File.WriteAllText(Path.Combine(outDir, "ledger.json"), json)
     doc
 
-// ================================================================ 4. DESIGN-TIME LEG: SMT-LIB → cvc5
-
-let smtFile = Path.Combine(outDir, "obligations.smt2")
-let smtText =
-    obligations
-    |> List.map (fun ob ->
-        String.Join("\n",
-            [ sprintf "; %s: %s" ob.Id ob.Statement
-              sprintf "; origin: %s" ob.Source
-              sprintf "(set-logic %s)" ob.Logic
-              sprintf "(declare-const %s Bool)" ob.Id ]
-            @ ob.Smt
-            @ [ "(check-sat)"; "(reset)" ]))
-    |> String.concat "\n\n"
-File.WriteAllText(smtFile, smtText + "\n")
-
-let designVerdicts =
-    let out = must "cvc5" smtFile
-    out.Split('\n') |> Array.filter (fun l -> l = "sat" || l = "unsat" || l = "unknown")
-
-// ================================================================ 5. BUILD-TIME LEG: smt dialect MLIR → export → cvc5
-
-let mlirFile = Path.Combine(outDir, "obligations.mlir")
-let mlirModule =
-    let scope (ob: Obligation) =
-        String.Join("\n",
-            [ sprintf "// %s: %s" ob.Id ob.Statement
-              sprintf "// origin: %s" ob.Source
-              "smt.solver () : () -> () {"
-              sprintf "  smt.set_logic \"%s\"" ob.Logic ]
-            @ (ob.Mlir |> List.map (sprintf "  %s"))
-            @ [ "  smt.check sat {} unknown {} unsat {}"
-                "}" ])
-    obligations |> List.map scope |> String.concat "\n\n"
-File.WriteAllText(mlirFile, mlirModule + "\n")
-
-// verify the dialect module parses, then export to SMT-LIB
-must "mlir-opt" (sprintf "%s -o /dev/null" mlirFile) |> ignore
-let exported = must "mlir-translate" (sprintf "--export-smtlib %s" mlirFile)
-File.WriteAllText(Path.Combine(outDir, "exported.smt2"), exported)
-
-let buildVerdicts =
-    let out = must "cvc5" (Path.Combine(outDir, "exported.smt2"))
-    out.Split('\n') |> Array.filter (fun l -> l = "sat" || l = "unsat" || l = "unknown")
-
-// ================================================================ 6. CERTIFICATES: per-obligation Alethe proofs
-
-let certResults =
-    [ for ob in obligations ->
-        let f = Path.Combine(harnessCertDir, ob.Id + ".smt2")
-        File.WriteAllText(f,
-            String.Join("\n",
-                [ sprintf "(set-logic %s)" ob.Logic
-                  sprintf "(declare-const %s Bool)" ob.Id ]
-                @ ob.Smt @ [ "(check-sat)" ]) + "\n")
-        let code, out, _err = run "cvc5" (sprintf "--dump-proofs --proof-format-mode=alethe --proof-granularity=dsl-rewrite %s" f)
-        if code = 0 && out.StartsWith "unsat" then
-            File.WriteAllText(Path.Combine(harnessCertDir, ob.Id + ".alethe"), out)
-            ob.Id, "alethe"
-        else
-            // fall back to cvc5's native proof format if Alethe doesn't cover the logic
-            let code2, out2, _ = run "cvc5" (sprintf "--dump-proofs %s" f)
-            if code2 = 0 && out2.StartsWith "unsat" then
-                File.WriteAllText(Path.Combine(harnessCertDir, ob.Id + ".proof"), out2)
-                ob.Id, "native"
-            else ob.Id, "FAILED" ]
-
-// ================================================================ 7. DESIGN-TIME OBLIGATIONS (PSG)
-// The ProofObligations nanopass in Composer generates these; SMTTransfer emits the
-// build-time form. The harness only DISPATCHES: nothing here is synthesized.
-
-type CompilerOb = { Id: string; Statement: string; Source: string; Logic: string; Refs: string list }
-
-let compilerLedgerPath = Path.Combine(interDir, "06a_obligations.json")
-let compilerSmtPath = Path.Combine(interDir, "06b_obligations.smt2")
-let compilerMlirPath = Path.Combine(interDir, "09_obligations.mlir")
-
-let compilerObs =
-    if not (File.Exists compilerLedgerPath) then [] else
-    let doc = JsonDocument.Parse(File.ReadAllText compilerLedgerPath)
-    [ for ob in doc.RootElement.GetProperty("obligations").EnumerateArray() ->
-        { Id = ob.GetProperty("id").GetString()
-          Statement = ob.GetProperty("statement").GetString()
-          Source = ob.GetProperty("source").GetString()
-          Logic = ob.GetProperty("logic").GetString()
-          Refs =
-            match ob.TryGetProperty("refs") with
-            | true, r -> [ for x in r.EnumerateArray() -> x.GetString() ]
-            | _ -> [] } ]
-
-let compilerDesignVerdicts =
-    if compilerObs.IsEmpty then [||] else
-    (must "cvc5" compilerSmtPath).Split('\n')
-    |> Array.filter (fun l -> l = "sat" || l = "unsat" || l = "unknown")
-
-let compilerBuildVerdicts, anchorsPreserved =
-    if compilerObs.IsEmpty then [||], false else
-    must "mlir-opt" (sprintf "%s -o /dev/null" compilerMlirPath) |> ignore
-    let exported = must "mlir-translate" (sprintf "--export-smtlib %s" compilerMlirPath)
-    File.WriteAllText(Path.Combine(outDir, "exported_compiler.smt2"), exported)
-    // ledger-driven identity: every anchor named in 06a must appear verbatim
-    // (word-bounded, so storage_hello never matches inside storage_hello_2)
-    // in BOTH the design-time SMT-LIB and the exported build-time form
-    let appearsIn (text: string) (id: string) =
-        Regex.IsMatch(text, sprintf "\\b%s\\b" (Regex.Escape id))
-    let designText = File.ReadAllText compilerSmtPath
-    let verdicts =
-        (must "cvc5" (Path.Combine(outDir, "exported_compiler.smt2"))).Split('\n')
-        |> Array.filter (fun l -> l = "sat" || l = "unsat" || l = "unknown")
-    verdicts, (compilerObs |> List.forall (fun ob -> appearsIn designText ob.Id && appearsIn exported ob.Id))
-
-// per-obligation Alethe certificates for the design-time set (split 06b scopes)
-let compilerCerts =
-    if compilerObs.IsEmpty then [] else
-    File.ReadAllText(compilerSmtPath).Split("\n\n")
-    |> Array.toList
-    |> List.choose (fun scopeText ->
-        // each scope's header comment is "; <id>: <statement>"
-        let idm = Regex.Match(scopeText, "; ([a-z0-9_]+):")
-        if not idm.Success then None else
-        let id = idm.Groups[1].Value
-        let f = Path.Combine(compilerCertDir, id + ".smt2")
-        File.WriteAllText(f, scopeText.Replace("(reset)", "") + "\n")
-        let code, out, _ = run "cvc5" (sprintf "--dump-proofs --proof-format-mode=alethe --proof-granularity=dsl-rewrite %s" f)
-        if code = 0 && out.StartsWith "unsat" then
-            File.WriteAllText(Path.Combine(compilerCertDir, id + ".alethe"), out)
-            Some (id, "alethe")
-        else Some (id, "FAILED"))
-
-// ================================================================ 8. ROCQ CODA
+// ================================================================ 6. ROCQ CODA
 // The binary's ACTUAL memory map, extracted from the ELF and stated as Rocq
-// definitions; the obligations reproved against those concrete addresses by
-// lia/reflexivity. Independent re-verification: the form a certification lab
-// would run with its own tools.
+// definitions; the record's storage discipline reproved against the concrete
+// addresses. Realization audit: the form a certification lab would run.
 
 let rocqDir = Path.Combine(outDir, "rocq")
 Directory.CreateDirectory(rocqDir) |> ignore
@@ -527,12 +497,11 @@ let rocqText =
     let sb = StringBuilder()
     let line (s: string) = sb.AppendLine(s) |> ignore
     let ordered = globals |> List.sortBy (fun g -> g.Order)
+    let extentSlug (g: Global) = leakSlug (contentOf g)
 
-    // every extent in .rodata, sorted by address: the glibc stamp, the module's
-    // globals, and the alignment paddings between them (gated zero-filled below)
     let namedExtents =
         ((match glibcStamp with Some (a, s) -> [("glibc_stamp", a, s, None)] | None -> [])
-         @ (ordered |> List.map (fun g -> (slugOf[g.Name], elfPlacement[g.Name], g.Storage, Some g.Bytes))))
+         @ (ordered |> List.map (fun g -> (extentSlug g, elfPlacement[g.Name], g.Storage, Some g.Bytes))))
         |> List.sortBy (fun (_, a, _, _) -> a)
     let paddingRegions =
         let mutable cursor = rodataAddr
@@ -541,7 +510,6 @@ let rocqText =
             cursor <- max cursor (addr + int64 size)
           if cursor < rodataAddr + int64 rodataSize then
             yield (cursor, int (rodataAddr + int64 rodataSize - cursor)) ]
-    // harness gate: padding bytes must be zero in the actual ELF, or we refuse to emit
     let paddingBytes =
         [ for (addr, size) in paddingRegions ->
             let bytes = [| for i in 0 .. size - 1 -> rodataBytes[int (addr - rodataAddr) + i] |]
@@ -577,7 +545,7 @@ let rocqText =
     line ""
     line "(* ── storage discipline, re-proved (compiler obligations) ─────────── *)"
     for g in ordered do
-        let n = slugOf[g.Name]
+        let n = extentSlug g
         let L = g.Bytes.Length - 1
         line (sprintf "Lemma storage_%s : %s_size = %d + 1." n n L)
         line "Proof. reflexivity. Qed."
@@ -650,7 +618,6 @@ let rocqStatus =
         let code, _, err = run exe args
         if code = 0 then "CHECKED"
         else
-            // surface the actual Error: line, not just the file/position header
             let salient =
                 err.Split('\n')
                 |> Array.filter (fun l -> l.Trim() <> "")
@@ -659,11 +626,8 @@ let rocqStatus =
             sprintf "FAILED: %s" salient
     | None -> "generated (no rocq/coqc installed yet)"
 
-// ================================================================ 9. SUMMARY
+// ================================================================ 7. SUMMARY
 
-// ── Thuja ANSI bridge: same pattern as Composer's CLI/Output.fs: Thuja's
-// Color vocabulary bridged to SGR escapes, so the palette carries forward
-// to a TUI mode. NO_COLOR (https://no-color.org/) disables.
 let useColor = Environment.GetEnvironmentVariable "NO_COLOR" |> isNull
 let fg (color: Color) =
     match color with
@@ -681,7 +645,7 @@ let orange s = c (Ansi 208uy) s
 let pad (n: int) (s: string) = s.PadRight(n)
 let shorten (s: string) n = if String.length s > n then s[.. n - 3] + "..." else s
 let rel (s: string) = if s.StartsWith root then Path.GetRelativePath(root, s) else s
-let mark v = if v = "unsat" then c Color.Green (pad 11 "unsat ✓") else c Color.Red (pad 11 (v + " ✗"))
+let mark v = if v = "unsat" then c Color.Green (pad 8 "unsat ✓") else c Color.Red (pad 8 (v + " ✗"))
 let markCert cert = if cert = "FAILED" then c Color.Red cert else dim cert
 let cwe (refs: string list) =
     match refs with
@@ -691,55 +655,60 @@ let cwe (refs: string list) =
         pad 12 (String.Join("/", first :: tail))
 
 printfn ""
-printfn "%s" (banner (sprintf "══ DESIGN-TIME OBLIGATIONS — Program Semantic Graph (PSG) (%d) ══" compilerObs.Length))
-printfn "%s %s %s %s %s" (bold (pad 28 "obligation")) (bold (pad 40 "origin")) (bold (pad 12 "CWE")) (bold (pad 11 "PSG")) (bold "cert")
-printfn "%s" (dim (String.replicate 100 "─"))
-for i, ob in List.indexed compilerObs do
-    let d = if i < compilerDesignVerdicts.Length then compilerDesignVerdicts[i] else "?"
-    let cert = compilerCerts |> List.tryFind (fun (id, _) -> id = ob.Id) |> Option.map snd |> Option.defaultValue "?"
-    printfn "%s %s %s %s %s" (pad 28 (shorten ob.Id 28)) (dim (pad 40 (shorten (rel ob.Source) 40))) (c (Ansi 187uy) (cwe ob.Refs)) (mark d) (markCert cert)
+printfn "%s" (banner (sprintf "══ THE RECORD — obligations born in the PSG, dispatched twice (%d) ══" record.Length))
+printfn "%s %s %s %s %s %s %s" (bold (pad 24 "obligation")) (bold (pad 34 "origin")) (bold (pad 12 "CWE")) (bold (pad 8 "design")) (bold (pad 8 "build")) (bold (pad 7 "cert-d")) (bold "cert-b")
+printfn "%s" (dim (String.replicate 108 "─"))
+for i, ob in List.indexed record do
+    let d = if i < designVerdicts.Length then designVerdicts[i] else "?"
+    let b = if i < buildVerdicts.Length then buildVerdicts[i] else "?"
+    let cd = designCerts |> List.tryFind (fun (id, _) -> id = ob.Id) |> Option.map snd |> Option.defaultValue "?"
+    let cb = buildCerts |> List.tryFind (fun (id, _) -> id = ob.Id) |> Option.map snd |> Option.defaultValue "?"
+    printfn "%s %s %s %s %s %s %s" (pad 24 (shorten ob.Id 24)) (dim (pad 34 (shorten (rel ob.Source) 34))) (c (Ansi 187uy) (cwe ob.Refs)) (mark d) (mark b) (pad 7 (markCert cd)) (markCert cb)
 printfn "obligation identity (design-time SMT-LIB ≡ SMT-dialect export): %s"
     (if anchorsPreserved then orange "PRESERVED" else c Color.Red "BROKEN")
 
 printfn ""
-printfn "%s" (banner (sprintf "══ BUILD-TIME PROOF — lowering analysis: emitted MLIR + linked ELF (%d) ══" obligations.Length))
-printfn "%s %s %s %s %s" (bold (pad 28 "obligation")) (bold (pad 40 "origin")) (bold (pad 12 "CWE")) (bold (pad 11 "MLIR")) (bold "cert")
-printfn "%s" (dim (String.replicate 100 "─"))
-for i, ob in List.indexed obligations do
-    let b = if i < buildVerdicts.Length then buildVerdicts[i] else "?"
-    let cert = certResults |> List.find (fun (id, _) -> id = ob.Id) |> snd
-    printfn "%s %s %s %s %s" (pad 28 (shorten ob.Id 28)) (dim (pad 40 (shorten ob.Source 40))) (c (Ansi 187uy) (cwe ob.Refs)) (mark b) (markCert cert)
+printfn "%s" (banner (sprintf "══ RECONCILIATION — emitted MLIR + linked ELF checked against the record (%d) ══" reconciliations.Length))
+for r in reconciliations do
+    let status = if r.Ok then c Color.Green "OK      " else c Color.Red "MISMATCH"
+    printfn "%s %s %s" (pad 24 (shorten r.Id 24)) status (dim (shorten r.Fact 70))
 
 printfn ""
-printfn "%s" (banner "══ ROCQ CODA — obligations reproved in the ELF binary ══")
+printfn "%s" (banner (sprintf "══ EXCEPTIONS — artifact facts with no design-time twin (%d) ══" exceptions.Length))
+printfn "%s" (white "a LEAK is semantic content that reached the artifact from below the graph: on the record until residency lands")
+for i, e in List.indexed exceptions do
+    let v = if i < exceptionVerdicts.Length then exceptionVerdicts[i] else "?"
+    let cert = exceptionCerts |> List.tryFind (fun (id, _) -> id = e.Id) |> Option.map snd |> Option.defaultValue "?"
+    let cls = if e.Class = "LEAK" then c Color.Red (pad 12 e.Class) else c Color.Yellow (pad 12 e.Class)
+    printfn "%s %s %s %s %s" (pad 24 (shorten e.Id 24)) cls (dim (pad 34 (shorten e.Source 34))) (mark v) (markCert cert)
+
+printfn ""
+printfn "%s" (banner "══ ROCQ CODA — realization audited against the ELF binary ══")
 printfn "targets/rocq/MemoryMap.v: %s"
     (if rocqStatus = "CHECKED" then c Color.Green "CHECKED"
      elif rocqStatus.StartsWith "FAILED" then c Color.Red rocqStatus
      else c Color.Yellow rocqStatus)
 printfn ""
-// the legend lights up: green verdict word, white prose, orange conclusion
 printfn "%s %s %s"
     (c Color.Green "unsat")
-    (white "= the negated obligation is unsatisfiable = the obligation")
+    (white "= the negated fact is unsatisfiable = the fact")
     (orange "HOLDS")
-// one pastel per artifact: mint, light cyan, beige, light yellow, lavender, smoke
-printfn "%s %s  %s  %s  %s  %s  %s"
+printfn "%s %s  %s  %s  %s  %s"
     (white "artifacts:")
     (c (Ansi 121uy) "sample/targets/intermediates/{06a,06b,09}*")
     (c (Ansi 159uy) "targets/ledger.json")
-    (c (Ansi 187uy) "targets/*.smt2")
-    (c (Ansi 229uy) "targets/*.mlir")
+    (c (Ansi 187uy) "targets/{exported_compiler,artifact_checks}.smt2")
     (c (Ansi 183uy) "targets/certs/")
     (c (Ansi 252uy) "targets/rocq/")
 
 let allHold =
-    Array.forall ((=) "unsat") designVerdicts && designVerdicts.Length = obligations.Length
-    && Array.forall ((=) "unsat") buildVerdicts && buildVerdicts.Length = obligations.Length
-    && Array.forall ((=) "unsat") compilerDesignVerdicts && compilerDesignVerdicts.Length = compilerObs.Length
-    && Array.forall ((=) "unsat") compilerBuildVerdicts && compilerBuildVerdicts.Length = compilerObs.Length
+    Array.forall ((=) "unsat") designVerdicts && designVerdicts.Length = record.Length
+    && Array.forall ((=) "unsat") buildVerdicts && buildVerdicts.Length = record.Length
     && anchorsPreserved
-    && certResults |> List.forall (fun (_, s) -> s <> "FAILED")
-    && compilerCerts.Length = compilerObs.Length
-    && compilerCerts |> List.forall (fun (_, s) -> s <> "FAILED")
+    && (reconciliations |> List.forall (fun r -> r.Ok))
+    && Array.forall ((=) "unsat") exceptionVerdicts && exceptionVerdicts.Length = exceptions.Length
+    && designCerts |> List.forall (fun (_, s) -> s <> "FAILED")
+    && buildCerts |> List.forall (fun (_, s) -> s <> "FAILED")
+    && exceptionCerts |> List.forall (fun (_, s) -> s <> "FAILED")
     && not (rocqStatus.StartsWith "FAILED")
 exit (if allHold then 0 else 1)

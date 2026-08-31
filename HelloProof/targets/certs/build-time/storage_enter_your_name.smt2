@@ -1,5 +1,10 @@
+; solver scope 9
 (set-logic QF_LIA)
 (declare-const storage_enter_your_name Bool)
-(assert (= storage_enter_your_name (= 18 (+ 17 1))))
-(assert (not storage_enter_your_name))
+(assert (let ((tmp (+ 17 1)))
+        (let ((tmp_0 (= 18 tmp)))
+        (let ((tmp_1 (= storage_enter_your_name tmp_0)))
+        tmp_1))))
+(assert (let ((tmp_2 (not storage_enter_your_name)))
+        tmp_2))
 (check-sat)

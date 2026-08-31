@@ -23,7 +23,7 @@ The compiler knows the storages before any address exists. The four user strings
 (assert (= b3 (+ b2 6)))
 ```
 
-The premises say: lay the storages out consecutively, from any base `b0`. The obligation then asserts pairwise disjointness of all six range pairs and an exact span of 29 bytes. cvc5 reports `unsat` for the negation: there is no placement satisfying the premises in which any two storages overlap or the span differs from 29. That is a theorem about the layout schema, proven before the linker ran. The build-time set proves the same schema over all five emitted globals (`rodata_map`, span 31, including the platform's newline).
+The premises say: lay the storages out consecutively, from any base `b0`. The obligation then asserts pairwise disjointness of all six range pairs and an exact span of 29 bytes. cvc5 reports `unsat` for the negation: there is no placement satisfying the premises in which any two storages overlap or the span differs from 29. That is a theorem about the layout schema, proven before the linker ran. The artifact-side check `rodata_map` states the same schema over all five emitted globals (span 31, including the platform's newline): an encoding-class realization entry, lawfully derived from the artifact, with the concrete addresses audited by the Rocq coda below.
 
 ## The Addresses, in the Binary
 

@@ -2,7 +2,7 @@
 
 This directory steps through a small interactive program to a machine-checked statement about the binary it compiled. Every number, line reference, and address below comes from artifacts committed in this repository, and every chapter closes with commands that re-derive its claims with established tools.
 
-The program is 17 lines of Clef ([`../sample/HelloWorld.clef`](../sample/HelloWorld.clef)). It contains no assertion, no contract, and no proof annotation. All 31 proof obligations in this repository were generated: 13 by the compiler itself while compiling, 18 by a harness analyzing what the compiler and linker produced. Our tier architecture treats verification as a compilation byproduct, and this repository runs that idea end to end at hello-world scale. The obligations sit in decidable logic fragments (QF_LIA and QF_BV), dispatched by cvc5, with the storage, sentinel, layout, and input-bound facts reproved in Rocq against the linked ELF binary.
+The program is 17 lines of Clef ([`../sample/HelloWorld.clef`](../sample/HelloWorld.clef)). It contains no assertion, no contract, and no proof annotation. The record — 13 proof obligations — was authored once, by the compiler's ProofObligations nanopass observing the Program Semantic Graph, and dispatched twice: from compiler-emitted SMT-LIB at design time, and from compiler-emitted `smt` dialect MLIR through the build. A reconciliation clerk then checks the emitted program and the linked ELF against the record, entry by entry, and posts an exception report: five observable artifact facts with no design-time twin (detected leaks, on the record until their residency work lands) and one encoding-class realization schema. Our tier architecture treats verification as a compilation byproduct, and this repository runs that idea end to end at hello-world scale. The obligations sit in decidable logic fragments (QF_LIA and QF_BV), dispatched by cvc5, with the storage, sentinel, layout, and input-bound facts reproved in Rocq against the linked ELF binary.
 
 The nanopass that generates these obligations, the `smt` dialect emission, and the harness are recent updates but coherent to our larger design. For now, the obligation vocabulary is deliberately small, and the in-editor surface is aspirational. That aside, what actually compiles and runs, executes end to end in about seven seconds. We see that as a good early sign.
 
@@ -18,9 +18,10 @@ A production repository would `.gitignore` the `targets/` directories. This one 
 | [`../sample/targets/intermediates/09_obligations.mlir`](../sample/targets/intermediates/09_obligations.mlir) | build-time form, `smt` dialect IR |
 | [`../sample/targets/intermediates/07_output.mlir`](../sample/targets/intermediates/07_output.mlir) | the lowered program the backend consumed |
 | [`../targets/exported_compiler.smt2`](../targets/exported_compiler.smt2) | the build-time form after export |
-| [`../targets/certs/`](../targets/certs/) | 31 Alethe proof certificates |
+| [`../targets/artifact_checks.smt2`](../targets/artifact_checks.smt2) | the exception report's checks: 5 detected leaks, 1 realization schema |
+| [`../targets/certs/`](../targets/certs/) | 32 Alethe certificates: 13 design-time, 13 build-time (both from compiler artifacts), 6 artifact-side |
 | [`../targets/rocq/MemoryMap.v`](../targets/rocq/MemoryMap.v) | the ELF memory map as Rocq definitions, obligations reproved |
-| [`../targets/ledger.json`](../targets/ledger.json) | the harness ledger and the extracted ELF model |
+| [`../targets/ledger.json`](../targets/ledger.json) | the reconciliation ledger: the record with verdicts and artifact facts, the exceptions, the ELF model |
 
 ## The Chapters
 

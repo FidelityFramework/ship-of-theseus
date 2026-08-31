@@ -7,8 +7,9 @@
 #     → compiler generates proof obligations (06a ledger, 06b SMT-LIB, 09 smt-dialect MLIR)
 #     → design-time dispatch  (cvc5 on 06b)
 #     → build-time dispatch   (mlir-opt / mlir-translate --export-smtlib / cvc5 on 09)
-#     → harness extended obligations (emitted MLIR + ELF analysis)
-#     → per-obligation Alethe certificates
+#     → reconciliation: emitted MLIR + linked ELF checked against the record
+#     → exception report: artifact facts with no design-time twin = detected leaks
+#     → per-obligation Alethe certificates (record certs from compiler artifacts only)
 #     → Rocq coda (targets/rocq/MemoryMap.v: obligations reproved in the ELF binary)
 #
 # Everything is pre-built and captured before travel. Nothing compiles on site.

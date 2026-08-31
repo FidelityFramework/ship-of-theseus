@@ -24,7 +24,7 @@ let main argv =
 
 The sample is the "enter your name" program from last year's talk: currying, partial application, string interpolation, console input. Same sailor, new ship.
 
-![One run of run.sh: the compile, the interaction, the 13-obligation record dispatched at both stages, reconciliation of the artifact against the record, the exception report, and MemoryMap.v checked by Rocq](images/screenshot.png)
+![One run of run.sh: the compile, the interaction, 19 compiler obligations proven at both stages, cross-checked against the artifact, the two remaining coverage failures, and MemoryMap.v checked by Rocq](images/screenshot.png)
 *(screenshot predates the reconciliation summary; recapture pending)*
 
 ## The Six Stages
@@ -37,7 +37,7 @@ The sample is the "enter your name" program from last year's talk: currying, par
 
 3. **The re-discharge.** The same obligation records travel into MLIR's `smt` dialect as compiler IR (`09_obligations.mlir`), emitted by the same middle-end that emits the program. Stock `mlir-translate --export-smtlib` exports them and cvc5 re-discharges them. The anchor names come through byte-identical, and the summary verifies that identity on every run.
 
-4. **Reconciliation.** A clerk pass extracts the artifact's values — emitted `memref.global` storages, view-cast sizes, sentinel bytes, the ELF placement — and checks them against the record, entry by entry. Extraction is clerical, not authorial: the propositions come from the ledger, the values from the artifact. Observable facts found in the artifact with **no design-time twin** are posted to an exception report as **detected leaks** — semantic content that reached the artifact from below the graph (today: the platform newline trio and the `readln` input bounds, whose residency work is on the record). Realization facts (`rodata_map`) are encoding-class and lawfully artifact-side.
+4. **Reconciliation.** A clerk pass extracts the artifact's values — emitted `memref.global` storages, view-cast sizes, sentinel bytes, the ELF placement — and checks them against the record, entry by entry. Extraction is clerical, not authorial: the propositions come from the ledger, the values from the artifact. Observable facts found in the artifact with **no design-time twin** are posted to an exception report as **detected leaks** — semantic content that reached the artifact from below the graph (today: the `readln` input bounds, fabricated by the `pSysReadline` witness instead of witnessed from graph structure). Layout facts (`rodata_map`) are about where the linker placed bytes — not observable behavior, and checkable only after linking — so they are artifact-side by nature, not by defect.
 
 5. **Certificates.** cvc5 emits an Alethe proof object into `targets/certs/`: `design-time/` from the compiler's 06b scopes, `build-time/` from the actual exported `smt`-dialect scopes — both compiler artifacts — and `artifact/` for the exception report's own checks. Anyone with an Alethe checker can re-verify them.
 
@@ -52,7 +52,7 @@ The sample is the "enter your name" program from last year's talk: currying, par
 | `sample/targets/intermediates/06b_obligations.smt2` | design-time form, compiler-emitted SMT-LIB |
 | `sample/targets/intermediates/09_obligations.mlir` | build-time form, compiler-emitted `smt` dialect IR |
 | `targets/exported_compiler.smt2` | the build-time form after `mlir-translate --export-smtlib` |
-| `targets/artifact_checks.smt2` | the exception report's checks: detected leaks and the realization schema |
+| `targets/artifact_checks.smt2` | the exception report's checks: detected leaks and the layout schema |
 | `targets/ledger.json` | the reconciliation ledger: the record with verdicts and artifact facts, the exceptions, the ELF model |
 | `targets/certs/{design-time,build-time,artifact}/` | per-obligation Alethe certificates (both record forms are compiler artifacts) |
 | `targets/rocq/MemoryMap.v` | the ELF memory map as Rocq definitions, obligations reproved under Rocq 9.1 |
@@ -68,7 +68,7 @@ Three things are demonstrated in 'tier 2' here.
 
 - Memory-safety evidence arrives with zero developer annotations: the program above carries no assertion and no contract in the source code, and every obligation in the record was authored **by the compiler, from the PSG**.
 - The framework holds together across design time and build time: the same obligations, under the same names, discharged at both stages of the lowering pipeline, then reconciled against the emitted program and the linked ELF.
-- The exception report is the law doing its job in public: the flattening has zero observable degrees of freedom, so an observable fact in the artifact with no design-time twin is a detected leak, named and kept on the record until its residency work lands. The demo does not present leaks as proofs of the design; it presents them as the audit finding them.
+- The exception report is the specification-completeness check doing its job in public. The PSG is the specification of the program's observable behavior, and lowering is refinement: representation is the backend's to choose, observable behavior is not. An observable fact in the artifact with no design-time obligation is a detected leak — an incompleteness witness, behavior entering the implementation below its specification — and a leak is never OK: it is unprovable at design time and invisible to regression. Every generated proof holds, but proof coverage of observable behavior is incomplete, and the run FAILS on it: exit 2, `FAIL: 2 observable behaviors are unverified`, until each item's compiler/platform work lands. Exit 0 requires every proof to hold AND every observable behavior covered; exit 1 means a proof did not hold.
 - And as a bonus, the Rocq check runs as a separate step directly against the binary 'ELF' using the generated `.v` file. While it's *not* directly part of the Fidelity Framework toolchain, it is a hat-tip toward supporting independent verification and certification: providing artifacts that a third party can substantiate with independent tools and process ceremonies.
 
 In the developer's course of business, the output and tool ceremony wouldn't normally be this verbose. The demo is a bit over-instrumented by design. The output should be viewed as part of an intentional architecture that will make for a smooth, transparent process. The proof mechanism that runs during design-time should be relatively quiet and take its place in the LSP and related tooling and surface compiler diagnostics along with other Clef Compiler Services such as type checking and width inference.

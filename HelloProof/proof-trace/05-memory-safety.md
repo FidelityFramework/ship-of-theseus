@@ -46,7 +46,7 @@ For the person pricing assurance: evidence of this kind is normally produced by 
 
 ```sh
 readelf -lW ../sample/targets/helloworld | grep -B1 -A1 rodata
-cvc5 ../targets/artifact_checks.smt2 | grep -c unsat   # 6: 5 leak checks + rodata_map
+cvc5 ../targets/artifact_checks.smt2 | grep -c unsat   # 3: 2 unverified-behavior checks + rodata_map
 sed -n '17,24p' ../sample/targets/intermediates/07_output.mlir
 ```
 

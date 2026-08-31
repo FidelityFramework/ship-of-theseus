@@ -1,31 +1,4 @@
-; storage_newline [LEAK]: storage for "\n" is exactly its logical length 1 plus one terminator byte (2 = 1 + 1) — no design-time twin: this fact reached the artifact from below the graph
-; origin: 07_output.mlir:38 (@str_252472541)
-(set-logic QF_LIA)
-(declare-const storage_newline Bool)
-(assert (= storage_newline (= 2 (+ 1 1))))
-(assert (not storage_newline))
-(check-sat)
-(reset)
-
-; view_newline [LEAK]: the view handed to write() for "\n" is exactly 1 bytes and strictly inside its 2-byte storage — no design-time twin
-; origin: 07_output.mlir:43 (reinterpret_cast)
-(set-logic QF_LIA)
-(declare-const view_newline Bool)
-(assert (= view_newline (and (= 1 1) (< 1 2))))
-(assert (not view_newline))
-(check-sat)
-(reset)
-
-; sentinel_newline [LEAK]: the final storage byte of "\n" is the 0x00 terminator (byte value 0x00) — no design-time twin
-; origin: 07_output.mlir:38 (@str_252472541)
-(set-logic QF_BV)
-(declare-const sentinel_newline Bool)
-(assert (= sentinel_newline (= #x00 #x00)))
-(assert (not sentinel_newline))
-(check-sat)
-(reset)
-
-; rodata_map [realization]: the 5 emitted string globals, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly 31 bytes (schema over the realization; concrete addresses audited by the Rocq coda)
+; rodata_map [layout]: the 5 emitted string globals, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly 31 bytes (layout schema; the concrete linker addresses are audited by the Rocq coda)
 ; origin: 07_output.mlir lines 38,54,55,120,121
 (set-logic QF_LIA)
 (declare-const rodata_map Bool)

@@ -122,6 +122,36 @@
       "statement": "the final storage byte of \u0022Enter your name: \u0022 is the 0x00 terminator"
     },
     {
+      "id": "storage_newline",
+      "kind": "storage-reservation",
+      "logic": "QF_LIA",
+      "refs": [
+        "CWE-131"
+      ],
+      "source": "/home/hhh/repos/Fidelity.Platform/CPU/Linux/x86_64/Console.clef:34:29",
+      "statement": "storage for \u0022\\n\u0022 is exactly its logical length 1 plus one terminator byte (2 = 1 \u002B 1)"
+    },
+    {
+      "id": "view_newline",
+      "kind": "view-containment",
+      "logic": "QF_LIA",
+      "refs": [
+        "CWE-787"
+      ],
+      "source": "/home/hhh/repos/Fidelity.Platform/CPU/Linux/x86_64/Console.clef:34:29",
+      "statement": "the view handed to write() for \u0022\\n\u0022 is exactly 1 bytes and strictly inside its 2-byte storage (the terminator is never written)"
+    },
+    {
+      "id": "sentinel_newline",
+      "kind": "terminator-sentinel",
+      "logic": "QF_BV",
+      "refs": [
+        "CWE-170"
+      ],
+      "source": "/home/hhh/repos/Fidelity.Platform/CPU/Linux/x86_64/Console.clef:34:29",
+      "statement": "the final storage byte of \u0022\\n\u0022 is the 0x00 terminator"
+    },
+    {
       "id": "layout_user_strings",
       "kind": "memory-map-disjointness",
       "logic": "QF_LIA",
@@ -129,8 +159,41 @@
         "CWE-787",
         "CWE-125"
       ],
-      "source": "HelloWorld.clef (all reachable string literals)",
-      "statement": "the 4 user string storages, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly 29 bytes"
+      "source": "all reachable string literals, entry unit and platform library",
+      "statement": "the 5 reachable string storages, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly 31 bytes"
+    },
+    {
+      "id": "concat_comma_space",
+      "kind": "concat-copy-bound",
+      "logic": "QF_LIA",
+      "refs": [
+        "CWE-787",
+        "CWE-131"
+      ],
+      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:24",
+      "statement": "for ANY operand lengths a, b \u003E= 0, with b = 2 (\u0022, \u0022), the two copy windows of this concatenation ([0,a) then [a,a\u002Bb)) lie within its (a\u002Bb)-byte allocation: a symbolic theorem over all runs, not a constant check"
+    },
+    {
+      "id": "concat_dynamic",
+      "kind": "concat-copy-bound",
+      "logic": "QF_LIA",
+      "refs": [
+        "CWE-787",
+        "CWE-131"
+      ],
+      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:24",
+      "statement": "for ANY operand lengths a, b \u003E= 0, the two copy windows of this concatenation ([0,a) then [a,a\u002Bb)) lie within its (a\u002Bb)-byte allocation: a symbolic theorem over all runs, not a constant check"
+    },
+    {
+      "id": "concat_bang",
+      "kind": "concat-copy-bound",
+      "logic": "QF_LIA",
+      "refs": [
+        "CWE-787",
+        "CWE-131"
+      ],
+      "source": "/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:24",
+      "statement": "for ANY operand lengths a, b \u003E= 0, with b = 1 (\u0022!\u0022), the two copy windows of this concatenation ([0,a) then [a,a\u002Bb)) lie within its (a\u002Bb)-byte allocation: a symbolic theorem over all runs, not a constant check"
     }
   ],
   "version": "1.0"

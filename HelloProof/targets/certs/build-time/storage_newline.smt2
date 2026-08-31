@@ -1,0 +1,10 @@
+; solver scope 12
+(set-logic QF_LIA)
+(declare-const storage_newline Bool)
+(assert (let ((tmp (+ 1 1)))
+        (let ((tmp_0 (= 2 tmp)))
+        (let ((tmp_1 (= storage_newline tmp_0)))
+        tmp_1))))
+(assert (let ((tmp_2 (not storage_newline)))
+        tmp_2))
+(check-sat)

@@ -10,20 +10,18 @@ The per-string obligations of chapter 1 are local facts. The map obligations sta
 
 ## The Schema, at Design Time
 
-The compiler knows the storages before any address exists. The four user strings, in source order, need 3, 2, 6, and 18 bytes. [`layout_user_strings`](../sample/targets/intermediates/06b_obligations.smt2#L109) quantifies over symbolic base addresses:
+The compiler knows the storages before any address exists. The five reachable strings — the entry unit's four (3, 2, 6, and 18 bytes) and the platform library's newline (2 bytes) — give [`layout_user_strings`](../sample/targets/intermediates/06b_obligations.smt2) five storages to quantify over symbolic base addresses:
 
 ```smt2
 (declare-const b0 Int)
 (declare-const b1 Int)
 (declare-const b2 Int)
 (declare-const b3 Int)
+(declare-const b4 Int)
 (assert (>= b0 0))
-(assert (= b1 (+ b0 3)))
-(assert (= b2 (+ b1 2)))
-(assert (= b3 (+ b2 6)))
 ```
 
-The premises say: lay the storages out consecutively, from any base `b0`. The obligation then asserts pairwise disjointness of all six range pairs and an exact span of 29 bytes. cvc5 reports `unsat` for the negation: there is no placement satisfying the premises in which any two storages overlap or the span differs from 29. That is a theorem about the layout schema, proven before the linker ran. The artifact-side check `rodata_map` states the same schema over all five emitted globals (span 31, including the platform's newline): an encoding-class realization entry, lawfully derived from the artifact, with the concrete addresses audited by the Rocq coda below.
+The premises say: lay the storages out consecutively, from any base `b0`. The obligation then asserts pairwise disjointness of all ten range pairs and an exact span of 31 bytes. cvc5 reports `unsat` for the negation: there is no placement satisfying the premises in which any two storages overlap or the span differs from 31. That is a theorem about the layout schema, proven before the linker ran. The artifact-side `rodata_map` states the same schema from the emitted globals — a link-time layout check, artifact-side by nature since addresses exist only after linking, with the concrete addresses audited by the Rocq coda below — and the two now agree on all five storages. (An earlier revision of this compiler proved only the entry unit's four strings at design time, spanning 29 bytes against the artifact's 31: that two-byte gap was the newline leak, and closing it is exactly what the artifact-side excess is for.)
 
 ## The Addresses, in the Binary
 

@@ -30746,280 +30746,280 @@
   },
   "strings": [
     {
-      "Hash": 207429835,
-      "GlobalName": "@str_207429835",
-      "Content": "connect",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 241853843,
-      "GlobalName": "@str_241853843",
-      "Content": "fidelity_parse_int",
-      "ByteLength": 18
-    },
-    {
-      "Hash": 253264761,
-      "GlobalName": "@str_253264761",
-      "Content": "sendto",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 287956435,
-      "GlobalName": "@str_287956435",
-      "Content": "\nfunc.func @fidelity_parse_int(%str: !llvm.struct\u003C(ptr, i64)\u003E) -\u003E i64 {\n  // Extract pointer and length\n  %ptr = llvm.extractvalue %str[0] : !llvm.struct\u003C(ptr, i64)\u003E\n  %len = llvm.extractvalue %str[1] : !llvm.struct\u003C(ptr, i64)\u003E\n  \n  // Constants\n  %c0 = arith.constant 0 : i64\n  %c1 = arith.constant 1 : i64\n  %c10 = arith.constant 10 : i64\n  %c48 = arith.constant 48 : i64    // \u00270\u0027\n  %c45 = arith.constant 45 : i8     // \u0027-\u0027\n  \n  // Check if first char is \u0027-\u0027\n  %first_char = llvm.load %ptr : !llvm.ptr -\u003E i8\n  %is_neg = arith.cmpi eq, %first_char, %c45 : i8\n  \n  // Starting position: 1 if negative, 0 if positive\n  %start_pos = arith.select %is_neg, %c1, %c0 : i64\n  \n  // Parse digits with scf.while loop\n  // State: (value: i64, pos: i64)\n  %result:2 = scf.while (%val = %c0, %pos = %start_pos) : (i64, i64) -\u003E (i64, i64) {\n    %in_bounds = arith.cmpi slt, %pos, %len : i64\n    scf.condition(%in_bounds) %val, %pos : i64, i64\n  } do {\n  ^bb0(%val_arg: i64, %pos_arg: i64):\n    // Load character at position\n    %char_ptr = llvm.getelementptr %ptr[%pos_arg] : (!llvm.ptr, i64) -\u003E !llvm.ptr, i8\n    %char = llvm.load %char_ptr : !llvm.ptr -\u003E i8\n    %char_i64 = arith.extui %char : i8 to i64\n    \n    // Convert char to digit: digit = char - \u00270\u0027\n    %digit = arith.subi %char_i64, %c48 : i64\n    \n    // Update value: val = val * 10 \u002B digit\n    %val_times_10 = arith.muli %val_arg, %c10 : i64\n    %new_val = arith.addi %val_times_10, %digit : i64\n    \n    // Increment position\n    %new_pos = arith.addi %pos_arg, %c1 : i64\n    \n    scf.yield %new_val, %new_pos : i64, i64\n  }\n  \n  // Apply sign: if negative, negate result\n  %negated = arith.subi %c0, %result#0 : i64\n  %final = arith.select %is_neg, %negated, %result#0 : i64\n  \n  return %final : i64\n}\n",
-      "ByteLength": 1758
-    },
-    {
-      "Hash": 421710674,
-      "GlobalName": "@str_421710674",
-      "Content": "(!llvm.struct\u003C(ptr, i64)\u003E) -\u003E i64",
-      "ByteLength": 33
-    },
-    {
-      "Hash": 608519902,
-      "GlobalName": "@str_608519902",
-      "Content": "getpid",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 851757267,
-      "GlobalName": "@str_851757267",
-      "Content": "\nfunc.func @fidelity_parse_float(%str: !llvm.struct\u003C(ptr, i64)\u003E) -\u003E f64 {\n  // Extract pointer and length\n  %ptr = llvm.extractvalue %str[0] : !llvm.struct\u003C(ptr, i64)\u003E\n  %len = llvm.extractvalue %str[1] : !llvm.struct\u003C(ptr, i64)\u003E\n  \n  // Constants\n  %c0_i64 = arith.constant 0 : i64\n  %c1_i64 = arith.constant 1 : i64\n  %c10_i64 = arith.constant 10 : i64\n  %c48 = arith.constant 48 : i64       // \u00270\u0027\n  %c45 = arith.constant 45 : i8        // \u0027-\u0027\n  %c46 = arith.constant 46 : i8        // \u0027.\u0027\n  %c0_f64 = arith.constant 0.0 : f64\n  %c10_f64 = arith.constant 10.0 : f64\n  \n  // Check if first char is \u0027-\u0027\n  %first_char = llvm.load %ptr : !llvm.ptr -\u003E i8\n  %is_neg = arith.cmpi eq, %first_char, %c45 : i8\n  %start_pos = arith.select %is_neg, %c1_i64, %c0_i64 : i64\n  \n  // Parse integer part (before decimal point)\n  // State: (value: i64, pos: i64)\n  %int_result:2 = scf.while (%val = %c0_i64, %pos = %start_pos) : (i64, i64) -\u003E (i64, i64) {\n    %in_bounds = arith.cmpi slt, %pos, %len : i64\n    %char_ptr = llvm.getelementptr %ptr[%pos] : (!llvm.ptr, i64) -\u003E !llvm.ptr, i8\n    %char = llvm.load %char_ptr : !llvm.ptr -\u003E i8\n    %not_dot = arith.cmpi ne, %char, %c46 : i8\n    %continue = arith.andi %in_bounds, %not_dot : i1\n    scf.condition(%continue) %val, %pos : i64, i64\n  } do {\n  ^bb0(%val_arg: i64, %pos_arg: i64):\n    %char_ptr = llvm.getelementptr %ptr[%pos_arg] : (!llvm.ptr, i64) -\u003E !llvm.ptr, i8\n    %char = llvm.load %char_ptr : !llvm.ptr -\u003E i8\n    %char_i64 = arith.extui %char : i8 to i64\n    %digit = arith.subi %char_i64, %c48 : i64\n    %val_times_10 = arith.muli %val_arg, %c10_i64 : i64\n    %new_val = arith.addi %val_times_10, %digit : i64\n    %new_pos = arith.addi %pos_arg, %c1_i64 : i64\n    scf.yield %new_val, %new_pos : i64, i64\n  }\n  \n  // Convert integer part to float\n  %int_f64 = arith.sitofp %int_result#0 : i64 to f64\n  \n  // Check if we have decimal point\n  %has_decimal = arith.cmpi slt, %int_result#1, %len : i64\n  \n  // Parse fractional part if present\n  %frac_start = arith.addi %int_result#1, %c1_i64 : i64  // Skip the \u0027.\u0027\n  \n  // State: (frac_value: f64, divisor: f64, pos: i64)\n  %frac_result:3 = scf.while (%frac = %c0_f64, %div = %c1_f64, %pos = %frac_start) : (f64, f64, i64) -\u003E (f64, f64, i64) {\n    %in_bounds = arith.cmpi slt, %pos, %len : i64\n    %continue = arith.andi %has_decimal, %in_bounds : i1\n    scf.condition(%continue) %frac, %div, %pos : f64, f64, i64\n  } do {\n  ^bb0(%frac_arg: f64, %div_arg: f64, %pos_arg: i64):\n    %char_ptr = llvm.getelementptr %ptr[%pos_arg] : (!llvm.ptr, i64) -\u003E !llvm.ptr, i8\n    %char = llvm.load %char_ptr : !llvm.ptr -\u003E i8\n    %char_i64 = arith.extui %char : i8 to i64\n    %digit_i64 = arith.subi %char_i64, %c48 : i64\n    %digit_f64 = arith.sitofp %digit_i64 : i64 to f64\n    \n    // new_div = div * 10\n    %new_div = arith.mulf %div_arg, %c10_f64 : f64\n    // frac = frac \u002B digit / new_div\n    %scaled_digit = arith.divf %digit_f64, %new_div : f64\n    %new_frac = arith.addf %frac_arg, %scaled_digit : f64\n    \n    %new_pos = arith.addi %pos_arg, %c1_i64 : i64\n    scf.yield %new_frac, %new_div, %new_pos : f64, f64, i64\n  }\n  \n  // Combine integer and fractional parts\n  %combined = arith.addf %int_f64, %frac_result#0 : f64\n  \n  // Apply sign\n  %negated = arith.negf %combined : f64\n  %final = arith.select %is_neg, %negated, %combined : f64\n  \n  return %final : f64\n}\n",
-      "ByteLength": 3358
-    },
-    {
-      "Hash": 856930487,
-      "GlobalName": "@str_856930487",
-      "Content": "recvfrom",
-      "ByteLength": 8
-    },
-    {
-      "Hash": 972936466,
-      "GlobalName": "@str_972936466",
+      "Hash": 34956212,
+      "GlobalName": "@str_34956212",
       "Content": "bind",
       "ByteLength": 4
     },
     {
-      "Hash": 1064927056,
-      "GlobalName": "@str_1064927056",
-      "Content": "setsockopt",
-      "ByteLength": 10
-    },
-    {
-      "Hash": 1191987766,
-      "GlobalName": "@str_1191987766",
-      "Content": "!",
-      "ByteLength": 1
-    },
-    {
-      "Hash": 1283290223,
-      "GlobalName": "@str_1283290223",
-      "Content": ", ",
-      "ByteLength": 2
-    },
-    {
-      "Hash": 1492914315,
-      "GlobalName": "@str_1492914315",
-      "Content": "fidelity_parse_float",
-      "ByteLength": 20
-    },
-    {
-      "Hash": 1586509042,
-      "GlobalName": "@str_1586509042",
-      "Content": "\nfunc.func @fidelity_string_contains_char(%str: !llvm.struct\u003C(ptr, i64)\u003E, %target: i8) -\u003E i1 {\n  %ptr = llvm.extractvalue %str[0] : !llvm.struct\u003C(ptr, i64)\u003E\n  %len = llvm.extractvalue %str[1] : !llvm.struct\u003C(ptr, i64)\u003E\n  \n  %c0 = arith.constant 0 : i64\n  %c1 = arith.constant 1 : i64\n  %false = arith.constant false\n  \n  // Search loop: state = (found: i1, pos: i64)\n  %result:2 = scf.while (%found = %false, %pos = %c0) : (i1, i64) -\u003E (i1, i64) {\n    %in_bounds = arith.cmpi slt, %pos, %len : i64\n    %not_found = arith.cmpi eq, %found, %false : i1\n    %continue = arith.andi %in_bounds, %not_found : i1\n    scf.condition(%continue) %found, %pos : i1, i64\n  } do {\n  ^bb0(%found_arg: i1, %pos_arg: i64):\n    %char_ptr = llvm.getelementptr %ptr[%pos_arg] : (!llvm.ptr, i64) -\u003E !llvm.ptr, i8\n    %char = llvm.load %char_ptr : !llvm.ptr -\u003E i8\n    %is_match = arith.cmpi eq, %char, %target : i8\n    %new_pos = arith.addi %pos_arg, %c1 : i64\n    scf.yield %is_match, %new_pos : i1, i64\n  }\n  \n  return %result#0 : i1\n}\n",
-      "ByteLength": 1015
-    },
-    {
-      "Hash": 1628372800,
-      "GlobalName": "@str_1628372800",
-      "Content": "listen",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 1647288103,
-      "GlobalName": "@str_1647288103",
-      "Content": "fork",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 1661859384,
-      "GlobalName": "@str_1661859384",
-      "Content": "(!llvm.struct\u003C(ptr, i64)\u003E) -\u003E f64",
-      "ByteLength": 33
-    },
-    {
-      "Hash": 1678536692,
-      "GlobalName": "@str_1678536692",
-      "Content": "accept",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 1682041629,
-      "GlobalName": "@str_1682041629",
-      "Content": "Enter your name: ",
-      "ByteLength": 17
-    },
-    {
-      "Hash": 2042263675,
-      "GlobalName": "@str_2042263675",
-      "Content": "write",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 2076928646,
-      "GlobalName": "@str_2076928646",
-      "Content": "Hello",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 2257812909,
-      "GlobalName": "@str_2257812909",
-      "Content": "execve",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 2374166806,
-      "GlobalName": "@str_2374166806",
-      "Content": "\n\n",
-      "ByteLength": 2
-    },
-    {
-      "Hash": 2655670739,
-      "GlobalName": "@str_2655670739",
-      "Content": "close",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 2725163007,
-      "GlobalName": "@str_2725163007",
-      "Content": "pread64",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 2751809433,
-      "GlobalName": "@str_2751809433",
-      "Content": "brk",
-      "ByteLength": 3
-    },
-    {
-      "Hash": 2824247186,
-      "GlobalName": "@str_2824247186",
-      "Content": "munmap",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 2830949424,
-      "GlobalName": "@str_2830949424",
-      "Content": "fidelity_string_contains_char",
-      "ByteLength": 29
-    },
-    {
-      "Hash": 2850399611,
-      "GlobalName": "@str_2850399611",
-      "Content": "\n",
-      "ByteLength": 1
-    },
-    {
-      "Hash": 2910718979,
-      "GlobalName": "@str_2910718979",
-      "Content": "getsockopt",
-      "ByteLength": 10
-    },
-    {
-      "Hash": 2987714449,
-      "GlobalName": "@str_2987714449",
-      "Content": "socket",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 3091992709,
-      "GlobalName": "@str_3091992709",
-      "Content": "(!llvm.struct\u003C(ptr, i64)\u003E, i8) -\u003E i1",
-      "ByteLength": 36
-    },
-    {
-      "Hash": 3109068411,
-      "GlobalName": "@str_3109068411",
-      "Content": "clock_gettime",
-      "ByteLength": 13
-    },
-    {
-      "Hash": 3206971772,
-      "GlobalName": "@str_3206971772",
-      "Content": "read",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 3295561293,
-      "GlobalName": "@str_3295561293",
-      "Content": "exit",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 3327180109,
-      "GlobalName": "@str_3327180109",
-      "Content": "poll",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 3376713252,
-      "GlobalName": "@str_3376713252",
-      "Content": "mprotect",
-      "ByteLength": 8
-    },
-    {
-      "Hash": 3391208297,
-      "GlobalName": "@str_3391208297",
-      "Content": "shutdown",
-      "ByteLength": 8
-    },
-    {
-      "Hash": 3433530627,
-      "GlobalName": "@str_3433530627",
-      "Content": "exit_group",
-      "ByteLength": 10
-    },
-    {
-      "Hash": 3548863255,
-      "GlobalName": "@str_3548863255",
-      "Content": "lseek",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 3567157721,
-      "GlobalName": "@str_3567157721",
-      "Content": "wait4",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 3592113051,
-      "GlobalName": "@str_3592113051",
-      "Content": "mmap",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 3766188003,
-      "GlobalName": "@str_3766188003",
-      "Content": "nanosleep",
-      "ByteLength": 9
-    },
-    {
-      "Hash": 4193476857,
-      "GlobalName": "@str_4193476857",
-      "Content": "open",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 4193582784,
-      "GlobalName": "@str_4193582784",
+      "Hash": 79757721,
+      "GlobalName": "@str_79757721",
       "Content": "clock_nanosleep",
       "ByteLength": 15
     },
     {
-      "Hash": 4293868884,
-      "GlobalName": "@str_4293868884",
+      "Hash": 297333120,
+      "GlobalName": "@str_297333120",
+      "Content": ", ",
+      "ByteLength": 2
+    },
+    {
+      "Hash": 458131496,
+      "GlobalName": "@str_458131496",
+      "Content": "setsockopt",
+      "ByteLength": 10
+    },
+    {
+      "Hash": 603061657,
+      "GlobalName": "@str_603061657",
+      "Content": "clock_gettime",
+      "ByteLength": 13
+    },
+    {
+      "Hash": 706396323,
+      "GlobalName": "@str_706396323",
+      "Content": "(!llvm.struct\u003C(ptr, i64)\u003E) -\u003E f64",
+      "ByteLength": 33
+    },
+    {
+      "Hash": 729963477,
+      "GlobalName": "@str_729963477",
+      "Content": "poll",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 821945441,
+      "GlobalName": "@str_821945441",
+      "Content": "fidelity_string_contains_char",
+      "ByteLength": 29
+    },
+    {
+      "Hash": 931856222,
+      "GlobalName": "@str_931856222",
+      "Content": "sendto",
+      "ByteLength": 6
+    },
+    {
+      "Hash": 1004040249,
+      "GlobalName": "@str_1004040249",
       "Content": "pwrite64",
       "ByteLength": 8
+    },
+    {
+      "Hash": 1048502368,
+      "GlobalName": "@str_1048502368",
+      "Content": "exit_group",
+      "ByteLength": 10
+    },
+    {
+      "Hash": 1099441873,
+      "GlobalName": "@str_1099441873",
+      "Content": "Hello",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 1184073226,
+      "GlobalName": "@str_1184073226",
+      "Content": "getsockopt",
+      "ByteLength": 10
+    },
+    {
+      "Hash": 1193053181,
+      "GlobalName": "@str_1193053181",
+      "Content": "lseek",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 1291748302,
+      "GlobalName": "@str_1291748302",
+      "Content": "getpid",
+      "ByteLength": 6
+    },
+    {
+      "Hash": 1308924853,
+      "GlobalName": "@str_1308924853",
+      "Content": "Enter your name: ",
+      "ByteLength": 17
+    },
+    {
+      "Hash": 1323727426,
+      "GlobalName": "@str_1323727426",
+      "Content": "exit",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 1361091003,
+      "GlobalName": "@str_1361091003",
+      "Content": "(!llvm.struct\u003C(ptr, i64)\u003E) -\u003E i64",
+      "ByteLength": 33
+    },
+    {
+      "Hash": 1413693979,
+      "GlobalName": "@str_1413693979",
+      "Content": "write",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 1511635164,
+      "GlobalName": "@str_1511635164",
+      "Content": "\n\n",
+      "ByteLength": 2
+    },
+    {
+      "Hash": 1523763590,
+      "GlobalName": "@str_1523763590",
+      "Content": "shutdown",
+      "ByteLength": 8
+    },
+    {
+      "Hash": 1548206563,
+      "GlobalName": "@str_1548206563",
+      "Content": "\nfunc.func @fidelity_string_contains_char(%str: !llvm.struct\u003C(ptr, i64)\u003E, %target: i8) -\u003E i1 {\n  %ptr = llvm.extractvalue %str[0] : !llvm.struct\u003C(ptr, i64)\u003E\n  %len = llvm.extractvalue %str[1] : !llvm.struct\u003C(ptr, i64)\u003E\n  \n  %c0 = arith.constant 0 : i64\n  %c1 = arith.constant 1 : i64\n  %false = arith.constant false\n  \n  // Search loop: state = (found: i1, pos: i64)\n  %result:2 = scf.while (%found = %false, %pos = %c0) : (i1, i64) -\u003E (i1, i64) {\n    %in_bounds = arith.cmpi slt, %pos, %len : i64\n    %not_found = arith.cmpi eq, %found, %false : i1\n    %continue = arith.andi %in_bounds, %not_found : i1\n    scf.condition(%continue) %found, %pos : i1, i64\n  } do {\n  ^bb0(%found_arg: i1, %pos_arg: i64):\n    %char_ptr = llvm.getelementptr %ptr[%pos_arg] : (!llvm.ptr, i64) -\u003E !llvm.ptr, i8\n    %char = llvm.load %char_ptr : !llvm.ptr -\u003E i8\n    %is_match = arith.cmpi eq, %char, %target : i8\n    %new_pos = arith.addi %pos_arg, %c1 : i64\n    scf.yield %is_match, %new_pos : i1, i64\n  }\n  \n  return %result#0 : i1\n}\n",
+      "ByteLength": 1015
+    },
+    {
+      "Hash": 1751479206,
+      "GlobalName": "@str_1751479206",
+      "Content": "(!llvm.struct\u003C(ptr, i64)\u003E, i8) -\u003E i1",
+      "ByteLength": 36
+    },
+    {
+      "Hash": 1789126230,
+      "GlobalName": "@str_1789126230",
+      "Content": "accept",
+      "ByteLength": 6
+    },
+    {
+      "Hash": 1927968534,
+      "GlobalName": "@str_1927968534",
+      "Content": "pread64",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 2029883454,
+      "GlobalName": "@str_2029883454",
+      "Content": "read",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 2037751243,
+      "GlobalName": "@str_2037751243",
+      "Content": "fidelity_parse_int",
+      "ByteLength": 18
+    },
+    {
+      "Hash": 2061497942,
+      "GlobalName": "@str_2061497942",
+      "Content": "wait4",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 2082686474,
+      "GlobalName": "@str_2082686474",
+      "Content": "!",
+      "ByteLength": 1
+    },
+    {
+      "Hash": 2261456855,
+      "GlobalName": "@str_2261456855",
+      "Content": "munmap",
+      "ByteLength": 6
+    },
+    {
+      "Hash": 2341830878,
+      "GlobalName": "@str_2341830878",
+      "Content": "close",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 2355410663,
+      "GlobalName": "@str_2355410663",
+      "Content": "mmap",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 2647367235,
+      "GlobalName": "@str_2647367235",
+      "Content": "\nfunc.func @fidelity_parse_float(%str: !llvm.struct\u003C(ptr, i64)\u003E) -\u003E f64 {\n  // Extract pointer and length\n  %ptr = llvm.extractvalue %str[0] : !llvm.struct\u003C(ptr, i64)\u003E\n  %len = llvm.extractvalue %str[1] : !llvm.struct\u003C(ptr, i64)\u003E\n  \n  // Constants\n  %c0_i64 = arith.constant 0 : i64\n  %c1_i64 = arith.constant 1 : i64\n  %c10_i64 = arith.constant 10 : i64\n  %c48 = arith.constant 48 : i64       // \u00270\u0027\n  %c45 = arith.constant 45 : i8        // \u0027-\u0027\n  %c46 = arith.constant 46 : i8        // \u0027.\u0027\n  %c0_f64 = arith.constant 0.0 : f64\n  %c10_f64 = arith.constant 10.0 : f64\n  \n  // Check if first char is \u0027-\u0027\n  %first_char = llvm.load %ptr : !llvm.ptr -\u003E i8\n  %is_neg = arith.cmpi eq, %first_char, %c45 : i8\n  %start_pos = arith.select %is_neg, %c1_i64, %c0_i64 : i64\n  \n  // Parse integer part (before decimal point)\n  // State: (value: i64, pos: i64)\n  %int_result:2 = scf.while (%val = %c0_i64, %pos = %start_pos) : (i64, i64) -\u003E (i64, i64) {\n    %in_bounds = arith.cmpi slt, %pos, %len : i64\n    %char_ptr = llvm.getelementptr %ptr[%pos] : (!llvm.ptr, i64) -\u003E !llvm.ptr, i8\n    %char = llvm.load %char_ptr : !llvm.ptr -\u003E i8\n    %not_dot = arith.cmpi ne, %char, %c46 : i8\n    %continue = arith.andi %in_bounds, %not_dot : i1\n    scf.condition(%continue) %val, %pos : i64, i64\n  } do {\n  ^bb0(%val_arg: i64, %pos_arg: i64):\n    %char_ptr = llvm.getelementptr %ptr[%pos_arg] : (!llvm.ptr, i64) -\u003E !llvm.ptr, i8\n    %char = llvm.load %char_ptr : !llvm.ptr -\u003E i8\n    %char_i64 = arith.extui %char : i8 to i64\n    %digit = arith.subi %char_i64, %c48 : i64\n    %val_times_10 = arith.muli %val_arg, %c10_i64 : i64\n    %new_val = arith.addi %val_times_10, %digit : i64\n    %new_pos = arith.addi %pos_arg, %c1_i64 : i64\n    scf.yield %new_val, %new_pos : i64, i64\n  }\n  \n  // Convert integer part to float\n  %int_f64 = arith.sitofp %int_result#0 : i64 to f64\n  \n  // Check if we have decimal point\n  %has_decimal = arith.cmpi slt, %int_result#1, %len : i64\n  \n  // Parse fractional part if present\n  %frac_start = arith.addi %int_result#1, %c1_i64 : i64  // Skip the \u0027.\u0027\n  \n  // State: (frac_value: f64, divisor: f64, pos: i64)\n  %frac_result:3 = scf.while (%frac = %c0_f64, %div = %c1_f64, %pos = %frac_start) : (f64, f64, i64) -\u003E (f64, f64, i64) {\n    %in_bounds = arith.cmpi slt, %pos, %len : i64\n    %continue = arith.andi %has_decimal, %in_bounds : i1\n    scf.condition(%continue) %frac, %div, %pos : f64, f64, i64\n  } do {\n  ^bb0(%frac_arg: f64, %div_arg: f64, %pos_arg: i64):\n    %char_ptr = llvm.getelementptr %ptr[%pos_arg] : (!llvm.ptr, i64) -\u003E !llvm.ptr, i8\n    %char = llvm.load %char_ptr : !llvm.ptr -\u003E i8\n    %char_i64 = arith.extui %char : i8 to i64\n    %digit_i64 = arith.subi %char_i64, %c48 : i64\n    %digit_f64 = arith.sitofp %digit_i64 : i64 to f64\n    \n    // new_div = div * 10\n    %new_div = arith.mulf %div_arg, %c10_f64 : f64\n    // frac = frac \u002B digit / new_div\n    %scaled_digit = arith.divf %digit_f64, %new_div : f64\n    %new_frac = arith.addf %frac_arg, %scaled_digit : f64\n    \n    %new_pos = arith.addi %pos_arg, %c1_i64 : i64\n    scf.yield %new_frac, %new_div, %new_pos : f64, f64, i64\n  }\n  \n  // Combine integer and fractional parts\n  %combined = arith.addf %int_f64, %frac_result#0 : f64\n  \n  // Apply sign\n  %negated = arith.negf %combined : f64\n  %final = arith.select %is_neg, %negated, %combined : f64\n  \n  return %final : f64\n}\n",
+      "ByteLength": 3358
+    },
+    {
+      "Hash": 2834404931,
+      "GlobalName": "@str_2834404931",
+      "Content": "fidelity_parse_float",
+      "ByteLength": 20
+    },
+    {
+      "Hash": 2915279468,
+      "GlobalName": "@str_2915279468",
+      "Content": "socket",
+      "ByteLength": 6
+    },
+    {
+      "Hash": 2932573618,
+      "GlobalName": "@str_2932573618",
+      "Content": "mprotect",
+      "ByteLength": 8
+    },
+    {
+      "Hash": 3018687710,
+      "GlobalName": "@str_3018687710",
+      "Content": "\n",
+      "ByteLength": 1
+    },
+    {
+      "Hash": 3105674420,
+      "GlobalName": "@str_3105674420",
+      "Content": "brk",
+      "ByteLength": 3
+    },
+    {
+      "Hash": 3200800981,
+      "GlobalName": "@str_3200800981",
+      "Content": "\nfunc.func @fidelity_parse_int(%str: !llvm.struct\u003C(ptr, i64)\u003E) -\u003E i64 {\n  // Extract pointer and length\n  %ptr = llvm.extractvalue %str[0] : !llvm.struct\u003C(ptr, i64)\u003E\n  %len = llvm.extractvalue %str[1] : !llvm.struct\u003C(ptr, i64)\u003E\n  \n  // Constants\n  %c0 = arith.constant 0 : i64\n  %c1 = arith.constant 1 : i64\n  %c10 = arith.constant 10 : i64\n  %c48 = arith.constant 48 : i64    // \u00270\u0027\n  %c45 = arith.constant 45 : i8     // \u0027-\u0027\n  \n  // Check if first char is \u0027-\u0027\n  %first_char = llvm.load %ptr : !llvm.ptr -\u003E i8\n  %is_neg = arith.cmpi eq, %first_char, %c45 : i8\n  \n  // Starting position: 1 if negative, 0 if positive\n  %start_pos = arith.select %is_neg, %c1, %c0 : i64\n  \n  // Parse digits with scf.while loop\n  // State: (value: i64, pos: i64)\n  %result:2 = scf.while (%val = %c0, %pos = %start_pos) : (i64, i64) -\u003E (i64, i64) {\n    %in_bounds = arith.cmpi slt, %pos, %len : i64\n    scf.condition(%in_bounds) %val, %pos : i64, i64\n  } do {\n  ^bb0(%val_arg: i64, %pos_arg: i64):\n    // Load character at position\n    %char_ptr = llvm.getelementptr %ptr[%pos_arg] : (!llvm.ptr, i64) -\u003E !llvm.ptr, i8\n    %char = llvm.load %char_ptr : !llvm.ptr -\u003E i8\n    %char_i64 = arith.extui %char : i8 to i64\n    \n    // Convert char to digit: digit = char - \u00270\u0027\n    %digit = arith.subi %char_i64, %c48 : i64\n    \n    // Update value: val = val * 10 \u002B digit\n    %val_times_10 = arith.muli %val_arg, %c10 : i64\n    %new_val = arith.addi %val_times_10, %digit : i64\n    \n    // Increment position\n    %new_pos = arith.addi %pos_arg, %c1 : i64\n    \n    scf.yield %new_val, %new_pos : i64, i64\n  }\n  \n  // Apply sign: if negative, negate result\n  %negated = arith.subi %c0, %result#0 : i64\n  %final = arith.select %is_neg, %negated, %result#0 : i64\n  \n  return %final : i64\n}\n",
+      "ByteLength": 1758
+    },
+    {
+      "Hash": 3465132607,
+      "GlobalName": "@str_3465132607",
+      "Content": "listen",
+      "ByteLength": 6
+    },
+    {
+      "Hash": 3648266362,
+      "GlobalName": "@str_3648266362",
+      "Content": "open",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 3720565775,
+      "GlobalName": "@str_3720565775",
+      "Content": "execve",
+      "ByteLength": 6
+    },
+    {
+      "Hash": 3741931490,
+      "GlobalName": "@str_3741931490",
+      "Content": "fork",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 4144243839,
+      "GlobalName": "@str_4144243839",
+      "Content": "recvfrom",
+      "ByteLength": 8
+    },
+    {
+      "Hash": 4156680567,
+      "GlobalName": "@str_4156680567",
+      "Content": "connect",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 4290147930,
+      "GlobalName": "@str_4290147930",
+      "Content": "nanosleep",
+      "ByteLength": 9
     }
   ],
   "version": "2.0",

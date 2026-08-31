@@ -106,19 +106,95 @@
 (check-sat)
 (reset)
 
-; layout_user_strings: the 4 user string storages, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly 29 bytes
-; origin: HelloWorld.clef (all reachable string literals)
+; storage_newline: storage for "\n" is exactly its logical length 1 plus one terminator byte (2 = 1 + 1)
+; origin: /home/hhh/repos/Fidelity.Platform/CPU/Linux/x86_64/Console.clef:34:29
+(set-logic QF_LIA)
+(declare-const storage_newline Bool)
+(assert (= storage_newline (= 2 (+ 1 1))))
+(assert (not storage_newline))
+(check-sat)
+(reset)
+
+; view_newline: the view handed to write() for "\n" is exactly 1 bytes and strictly inside its 2-byte storage (the terminator is never written)
+; origin: /home/hhh/repos/Fidelity.Platform/CPU/Linux/x86_64/Console.clef:34:29
+(set-logic QF_LIA)
+(declare-const view_newline Bool)
+(assert (= view_newline (and (= 1 1) (< 1 2))))
+(assert (not view_newline))
+(check-sat)
+(reset)
+
+; sentinel_newline: the final storage byte of "\n" is the 0x00 terminator
+; origin: /home/hhh/repos/Fidelity.Platform/CPU/Linux/x86_64/Console.clef:34:29
+(set-logic QF_BV)
+(declare-const sentinel_newline Bool)
+(assert (= sentinel_newline (= #x00 #x00)))
+(assert (not sentinel_newline))
+(check-sat)
+(reset)
+
+; layout_user_strings: the 5 reachable string storages, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly 31 bytes
+; origin: all reachable string literals, entry unit and platform library
 (set-logic QF_LIA)
 (declare-const layout_user_strings Bool)
 (declare-const b0 Int)
 (declare-const b1 Int)
 (declare-const b2 Int)
 (declare-const b3 Int)
+(declare-const b4 Int)
 (assert (>= b0 0))
 (assert (= b1 (+ b0 3)))
 (assert (= b2 (+ b1 2)))
 (assert (= b3 (+ b2 6)))
-(assert (= layout_user_strings (and (or (<= (+ b0 3) b1) (<= (+ b1 2) b0)) (or (<= (+ b0 3) b2) (<= (+ b2 6) b0)) (or (<= (+ b0 3) b3) (<= (+ b3 18) b0)) (or (<= (+ b1 2) b2) (<= (+ b2 6) b1)) (or (<= (+ b1 2) b3) (<= (+ b3 18) b1)) (or (<= (+ b2 6) b3) (<= (+ b3 18) b2)) (= (+ b3 18) (+ b0 29)))))
+(assert (= b4 (+ b3 18)))
+(assert (= layout_user_strings (and (or (<= (+ b0 3) b1) (<= (+ b1 2) b0)) (or (<= (+ b0 3) b2) (<= (+ b2 6) b0)) (or (<= (+ b0 3) b3) (<= (+ b3 18) b0)) (or (<= (+ b0 3) b4) (<= (+ b4 2) b0)) (or (<= (+ b1 2) b2) (<= (+ b2 6) b1)) (or (<= (+ b1 2) b3) (<= (+ b3 18) b1)) (or (<= (+ b1 2) b4) (<= (+ b4 2) b1)) (or (<= (+ b2 6) b3) (<= (+ b3 18) b2)) (or (<= (+ b2 6) b4) (<= (+ b4 2) b2)) (or (<= (+ b3 18) b4) (<= (+ b4 2) b3)) (= (+ b4 2) (+ b0 31)))))
 (assert (not layout_user_strings))
+(check-sat)
+(reset)
+
+; concat_comma_space: for ANY operand lengths a, b >= 0, with b = 2 (", "), the two copy windows of this concatenation ([0,a) then [a,a+b)) lie within its (a+b)-byte allocation: a symbolic theorem over all runs, not a constant check
+; origin: /home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:24
+(set-logic QF_LIA)
+(declare-const concat_comma_space Bool)
+(declare-const len_l Int)
+(declare-const len_r Int)
+(declare-const alloc Int)
+(assert (>= len_l 0))
+(assert (>= len_r 0))
+(assert (= len_r 2))
+(assert (= alloc (+ len_l len_r)))
+(assert (= concat_comma_space (and (<= len_l alloc) (<= (+ len_l len_r) alloc))))
+(assert (not concat_comma_space))
+(check-sat)
+(reset)
+
+; concat_dynamic: for ANY operand lengths a, b >= 0, the two copy windows of this concatenation ([0,a) then [a,a+b)) lie within its (a+b)-byte allocation: a symbolic theorem over all runs, not a constant check
+; origin: /home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:24
+(set-logic QF_LIA)
+(declare-const concat_dynamic Bool)
+(declare-const len_l Int)
+(declare-const len_r Int)
+(declare-const alloc Int)
+(assert (>= len_l 0))
+(assert (>= len_r 0))
+(assert (= alloc (+ len_l len_r)))
+(assert (= concat_dynamic (and (<= len_l alloc) (<= (+ len_l len_r) alloc))))
+(assert (not concat_dynamic))
+(check-sat)
+(reset)
+
+; concat_bang: for ANY operand lengths a, b >= 0, with b = 1 ("!"), the two copy windows of this concatenation ([0,a) then [a,a+b)) lie within its (a+b)-byte allocation: a symbolic theorem over all runs, not a constant check
+; origin: /home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:24
+(set-logic QF_LIA)
+(declare-const concat_bang Bool)
+(declare-const len_l Int)
+(declare-const len_r Int)
+(declare-const alloc Int)
+(assert (>= len_l 0))
+(assert (>= len_r 0))
+(assert (= len_r 1))
+(assert (= alloc (+ len_l len_r)))
+(assert (= concat_bang (and (<= len_l alloc) (<= (+ len_l len_r) alloc))))
+(assert (not concat_bang))
 (check-sat)
 (reset)

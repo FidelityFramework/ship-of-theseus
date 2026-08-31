@@ -1,0 +1,17 @@
+unsat
+(
+(assume a0 (! (= storage_newline (! (= 2 (! (+ 1 1) :named @p_1)) :named @p_2)) :named @p_3))
+(assume a1 (! (not storage_newline) :named @p_4))
+(step t0 (cl (not (! (= @p_3 storage_newline) :named @p_5)) (not @p_3) storage_newline) :rule equiv_pos2)
+(step t1 (cl (= storage_newline storage_newline)) :rule refl)
+(step t2 (cl (! (= 2 2) :named @p_7)) :rule refl)
+(step t3 (cl (= @p_1 2)) :rule rare_rewrite :args ("evaluate"))
+(step t4 (cl (= @p_2 @p_7)) :rule cong :premises (t2 t3))
+(step t5 (cl (= @p_7 true)) :rule rare_rewrite :args ("evaluate"))
+(step t6 (cl (= @p_2 true)) :rule trans :premises (t4 t5))
+(step t7 (cl (= @p_3 (! (= storage_newline true) :named @p_6))) :rule cong :premises (t1 t6))
+(step t8 (cl (= @p_6 storage_newline)) :rule rare_rewrite :args ("bool-eq-true" storage_newline))
+(step t9 (cl @p_5) :rule trans :premises (t7 t8))
+(step t10 (cl storage_newline) :rule resolution :premises (t0 t9 a0))
+(step t11 (cl) :rule resolution :premises (t10 a1))
+)

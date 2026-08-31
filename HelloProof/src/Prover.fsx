@@ -1,20 +1,21 @@
-/// HelloProof: the compiler's proof obligations, dispatched and reconciled.
+/// HelloProof: dispatch and cross-check of the compiler's proof obligations.
 ///
-/// THE RECORD:   obligations are authored ONCE, by the ProofObligations nanopass
-///               observing the PSG. The compiler emits them as a ledger (06a), a
-///               design-time SMT-LIB form (06b), and a build-time `smt` dialect
-///               form (09). This script authors NO obligation that has a graph-side
-///               account: it dispatches the compiler's artifacts and reconciles the
-///               emitted program against them.
-/// THE CLERK:    every artifact value below (storage sizes, view sizes, sentinel
-///               bytes) is EXTRACTED from the emitted MLIR and the linked ELF and
-///               checked against the record. Extraction is clerical, not authorial.
-/// THE EXCEPTIONS: an observable fact found in the artifact with no design-time
-///               twin is a DETECTED LEAK — semantic content that reached the
-///               artifact from below the graph. Leaks are posted to the exception
-///               report, never presented as part of the record. Realization facts
-///               (linker addresses, section tiling) are encoding-class and lawfully
-///               artifact-side; the Rocq coda audits them against the ELF.
+/// OBLIGATIONS:  generated ONCE, by the ProofObligations nanopass observing the
+///               PSG. The compiler emits them as a ledger (06a), a design-time
+///               SMT-LIB form (06b), and a build-time `smt` dialect form (09).
+///               This script generates NO obligation the compiler should have:
+///               it proves the compiler's artifacts and cross-checks the emitted
+///               program against them.
+/// CROSS-CHECK:  every artifact value below (storage sizes, view sizes, sentinel
+///               bytes) is extracted from the emitted MLIR and the linked ELF and
+///               compared against what the obligations claim.
+/// FAILURES:     observable behavior found in the artifact with no compiler
+///               obligation is UNVERIFIED BEHAVIOR — it leaked in below obligation
+///               generation, no proof covers it, and the run FAILS. Link-time
+///               layout facts (linker-chosen addresses, section tiling) are not
+///               observable behavior and cannot exist before linking, so they are
+///               checked artifact-side by nature; the Rocq coda proves them
+///               against the ELF.
 ///
 /// Refutation form throughout: each check is a named Boolean anchor; its definition
 /// and its NEGATION are asserted. `unsat` means the fact HOLDS.
@@ -73,7 +74,7 @@ let must exe args =
 
 // ================================================================ 1. THE RECORD
 // The compiler's obligation ledger. Required: without it there is nothing to
-// dispatch and nothing to reconcile against.
+// dispatch and nothing to cross-check against.
 
 type RecordOb = { Id: string; Kind: string; Statement: string; Source: string; Logic: string; Refs: string list }
 
@@ -82,7 +83,7 @@ let designSmtPath = Path.Combine(interDir, "06b_obligations.smt2")
 let buildMlirPath = Path.Combine(interDir, "09_obligations.mlir")
 
 if not (File.Exists ledgerPath) then
-    failwith "06a_obligations.json missing: the compiler's obligation ledger is the record; run Composer compile -k"
+    failwith "06a_obligations.json missing: without the compiler's obligations there is nothing to prove; run Composer compile -k"
 
 let record =
     let doc = JsonDocument.Parse(File.ReadAllText ledgerPath)
@@ -240,10 +241,10 @@ let readlnFacts =
     | Some b, Some l -> Some (b, l, readLine, copyLine)
     | _ -> None
 
-// ================================================================ 3. RECONCILIATION
-// Each record entry checked against extracted artifact values. The mapping runs
-// through the statement's own content (the string it names), so the record stays
-// the single naming authority: no slug logic is duplicated here.
+// ================================================================ 3. CROSS-CHECK
+// Each compiler obligation checked against extracted artifact values. The mapping
+// runs through the statement's own content (the string it names), so the compiler
+// stays the single naming authority: no slug logic is duplicated here.
 
 let unescape (s: string) = s.Replace("\\n", "\n").Replace("\\r", "\r")
 
@@ -255,9 +256,9 @@ let statementString (statement: string) : string option =
 let globalFor (content: string) =
     globals |> List.tryFind (fun g -> contentOf g = content)
 
-type Reconciliation = { Id: string; Fact: string; Ok: bool }
+type CrossCheck = { Id: string; Fact: string; Ok: bool }
 
-let reconciliations, ledgeredContents =
+let crossChecks, ledgeredContents =
     let ledgered = System.Collections.Generic.HashSet<string>()
     let rows =
         [ for ob in record do
@@ -304,8 +305,8 @@ let reconciliations, ledgeredContents =
                 | None -> yield { Id = ob.Id; Fact = "unparseable statement"; Ok = false }
             | "memory-map-disjointness" ->
                 // schema entry: storages and span claimed over the LEDGERED strings;
-                // concrete placement is realization, audited by the coda
-                let m = Regex.Match(ob.Statement, "the (\\d+) user string storages.*spanning exactly (\\d+) bytes")
+                // concrete placement is link-time layout, audited by the coda
+                let m = Regex.Match(ob.Statement, "the (\\d+) (?:user|reachable) string storages.*spanning exactly (\\d+) bytes")
                 if m.Success then
                     let claimedCount = int m.Groups[1].Value
                     let claimedSpan = int m.Groups[2].Value
@@ -320,13 +321,14 @@ let reconciliations, ledgeredContents =
                 // alloc/memcpy chain is not built yet (artifact-side totality work)
                 yield { Id = ob.Id; Fact = "artifact extraction pending (concat chain)"; Ok = true }
             | other ->
-                yield { Id = ob.Id; Fact = sprintf "no reconciliation rule for kind %s" other; Ok = false } ]
+                yield { Id = ob.Id; Fact = sprintf "no cross-check rule for kind %s" other; Ok = false } ]
     rows, ledgered
 
-// ================================================================ 4. EXCEPTIONS
-// Observable facts in the artifact with NO account in the record: detected leaks.
-// Their checks are dispatched (the facts are real and must hold) and certified,
-// but they are posted to the exception report, never to the record. Realization
+// ================================================================ 4. FINDINGS
+// Observable facts in the artifact with NO compiler obligation: unverified
+// behavior, each one a coverage FAILURE. Their truth is still checked and
+// certified (the facts do hold in this build), but no compiler proof covers
+// them, so the run fails while any remain. Layout
 // facts (rodata tiling) are encoding-class: lawfully artifact-side.
 
 type ExceptionEntry =
@@ -338,8 +340,8 @@ let describe (c: string) =
     | "" -> "the empty string"
     | c -> sprintf "\"%s\"" (c.Replace("\n", "\\n").Replace("\r", "\\r"))
 
-// leak naming keeps the ids the residency record already cites (storage_newline
-// et al.); this names the EXCEPTION REPORT, not the chart of accounts
+// leak naming keeps the ids the residency design doc already cites
+// (storage_newline et al.); compiler obligation names always come from 06a
 let leakSlug (c: string) =
     match c with
     | "\n" -> "newline"
@@ -353,7 +355,7 @@ let leakSlug (c: string) =
 let mlirAt (line: int) (detail: string) = sprintf "07_output.mlir:%d (%s)" line detail
 
 let exceptions =
-    [ // -- unledgered globals: every emitted string the record does not account for
+    [ // -- every emitted string no compiler obligation accounts for
       for g in globals |> List.sortBy (fun g -> g.Order) do
         let content = contentOf g
         if not (ledgeredContents.Contains content) then
@@ -377,7 +379,8 @@ let exceptions =
                     Source = mlirAt g.Line (sprintf "@%s" g.Name); Logic = "QF_BV"; Refs = ["CWE-170"]
                     Smt = [ sprintf "(assert (= sentinel_%s (= #x%02x #x00)))" name last
                             sprintf "(assert (not sentinel_%s))" name ] }
-      // -- realization: the full emitted-global map, encoding-class, lawful here
+      // -- link-time layout: the full emitted-global map; not observable behavior,
+      //    checkable only after linking, so artifact-side by nature
       let ordered = globals |> List.sortBy (fun g -> g.Order)
       let sizes = ordered |> List.map (fun g -> g.Storage)
       let span = List.sum sizes
@@ -389,8 +392,8 @@ let exceptions =
           [ for i in 0 .. bases.Length - 1 do
               for j in i + 1 .. bases.Length - 1 ->
                 sprintf "(or (<= (+ %s %d) %s) (<= (+ %s %d) %s))" bases[i] sizes[i] bases[j] bases[j] sizes[j] bases[i] ]
-      yield { Id = "rodata_map"; Class = "realization"
-              Statement = sprintf "the %d emitted string globals, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly %d bytes (schema over the realization; concrete addresses audited by the Rocq coda)" globals.Length span
+      yield { Id = "rodata_map"; Class = "layout"
+              Statement = sprintf "the %d emitted string globals, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly %d bytes (layout schema; the concrete linker addresses are audited by the Rocq coda)" globals.Length span
               Source = sprintf "07_output.mlir lines %s" (ordered |> List.map (fun g -> string g.Line) |> String.concat ",")
               Logic = "QF_LIA"; Refs = ["CWE-787"; "CWE-125"]
               Smt = [ for b in bases -> sprintf "(declare-const %s Int)" b ]
@@ -446,8 +449,8 @@ let exceptionCerts =
         e.Id, certify artifactCertDir e.Id scope ]
 
 // ================================================================ 5. LEDGER
-// The reconciliation ledger: the record with pairing state, the exceptions, the
-// ELF model. This file REPORTS; it does not author.
+// The results file: obligations with verdicts and cross-check facts, the
+// unverified-behavior failures, the layout check, the ELF model.
 
 let ledger =
     let opts = JsonSerializerOptions(WriteIndented = true)
@@ -462,20 +465,26 @@ let ledger =
                  {| name = g.Name; content = contentOf g; storage = g.Storage
                     address = sprintf "0x%x" elfPlacement[g.Name]
                     ledgered = ledgeredContents.Contains (contentOf g) |} ] |}
+    let leaks = exceptions |> List.filter (fun e -> e.Class = "LEAK")
     let doc =
-        {| generated = "HelloProof Prover.fsx (reconciliation; authors nothing with a graph-side account)"
-           record =
+        {| generated = "HelloProof Prover.fsx (cross-check; generates no obligation the compiler should have)"
+           coverage =
+             {| unverifiedObservable = leaks.Length
+                status =
+                  if leaks.IsEmpty then "PASS: every observable behavior is covered by a compiler obligation"
+                  else sprintf "FAIL: %d observable behaviors have no compiler obligation" leaks.Length |}
+           obligations =
              [ for i, ob in List.indexed record ->
                  {| id = ob.Id; kind = ob.Kind; logic = ob.Logic
                     statement = ob.Statement; source = ob.Source; refs = ob.Refs
                     design = (if i < designVerdicts.Length then designVerdicts[i] else "?")
                     build = (if i < buildVerdicts.Length then buildVerdicts[i] else "?")
-                    reconciled =
-                      match reconciliations |> List.tryFind (fun r -> r.Id = ob.Id) with
+                    crossCheck =
+                      match crossChecks |> List.tryFind (fun r -> r.Id = ob.Id) with
                       | Some r -> (if r.Ok then r.Fact else sprintf "MISMATCH: %s" r.Fact)
                       | None -> "no rule" |} ]
-           exceptions =
-             [ for i, e in List.indexed exceptions ->
+           unverifiedBehavior =
+             [ for i, e in List.indexed (exceptions |> List.filter (fun e -> e.Class = "LEAK")) ->
                  {| id = e.Id; ``class`` = e.Class; logic = e.Logic
                     statement = e.Statement; source = e.Source; refs = e.Refs
                     verdict = (if i < exceptionVerdicts.Length then exceptionVerdicts[i] else "?") |} ]
@@ -487,7 +496,7 @@ let ledger =
 // ================================================================ 6. ROCQ CODA
 // The binary's ACTUAL memory map, extracted from the ELF and stated as Rocq
 // definitions; the record's storage discipline reproved against the concrete
-// addresses. Realization audit: the form a certification lab would run.
+// linker addresses. The form a certification lab would run.
 
 let rocqDir = Path.Combine(outDir, "rocq")
 Directory.CreateDirectory(rocqDir) |> ignore
@@ -655,7 +664,7 @@ let cwe (refs: string list) =
         pad 12 (String.Join("/", first :: tail))
 
 printfn ""
-printfn "%s" (banner (sprintf "══ THE RECORD — obligations born in the PSG, dispatched twice (%d) ══" record.Length))
+printfn "%s" (banner (sprintf "══ COMPILER OBLIGATIONS — generated in the PSG, proven at design time and build time (%d) ══" record.Length))
 printfn "%s %s %s %s %s %s %s" (bold (pad 24 "obligation")) (bold (pad 34 "origin")) (bold (pad 12 "CWE")) (bold (pad 8 "design")) (bold (pad 8 "build")) (bold (pad 7 "cert-d")) (bold "cert-b")
 printfn "%s" (dim (String.replicate 108 "─"))
 for i, ob in List.indexed record do
@@ -668,14 +677,14 @@ printfn "obligation identity (design-time SMT-LIB ≡ SMT-dialect export): %s"
     (if anchorsPreserved then orange "PRESERVED" else c Color.Red "BROKEN")
 
 printfn ""
-printfn "%s" (banner (sprintf "══ RECONCILIATION — emitted MLIR + linked ELF checked against the record (%d) ══" reconciliations.Length))
-for r in reconciliations do
+printfn "%s" (banner (sprintf "══ ARTIFACT CROSS-CHECK — emitted MLIR + linked ELF vs the obligations (%d) ══" crossChecks.Length))
+for r in crossChecks do
     let status = if r.Ok then c Color.Green "OK      " else c Color.Red "MISMATCH"
     printfn "%s %s %s" (pad 24 (shorten r.Id 24)) status (dim (shorten r.Fact 70))
 
 printfn ""
-printfn "%s" (banner (sprintf "══ EXCEPTIONS — artifact facts with no design-time twin (%d) ══" exceptions.Length))
-printfn "%s" (white "a LEAK is semantic content that reached the artifact from below the graph: on the record until residency lands")
+printfn "%s" (banner (sprintf "══ UNVERIFIED BEHAVIOR + LAYOUT CHECK — artifact facts with no compiler obligation (%d) ══" exceptions.Length))
+printfn "%s" (white "LEAK = observable behavior with NO proof covering it: a coverage FAILURE. layout = linker placement, checked here by nature")
 for i, e in List.indexed exceptions do
     let v = if i < exceptionVerdicts.Length then exceptionVerdicts[i] else "?"
     let cert = exceptionCerts |> List.tryFind (fun (id, _) -> id = e.Id) |> Option.map snd |> Option.defaultValue "?"
@@ -683,7 +692,7 @@ for i, e in List.indexed exceptions do
     printfn "%s %s %s %s %s" (pad 24 (shorten e.Id 24)) cls (dim (pad 34 (shorten e.Source 34))) (mark v) (markCert cert)
 
 printfn ""
-printfn "%s" (banner "══ ROCQ CODA — realization audited against the ELF binary ══")
+printfn "%s" (banner "══ ROCQ CODA — the linked binary's actual memory layout, kernel-checked ══")
 printfn "targets/rocq/MemoryMap.v: %s"
     (if rocqStatus = "CHECKED" then c Color.Green "CHECKED"
      elif rocqStatus.StartsWith "FAILED" then c Color.Red rocqStatus
@@ -701,14 +710,35 @@ printfn "%s %s  %s  %s  %s  %s"
     (c (Ansi 183uy) "targets/certs/")
     (c (Ansi 252uy) "targets/rocq/")
 
-let allHold =
+// ── the verdict ──────────────────────────────────────────────────────
+// Two ways to fail, both failures:
+//   exit 1: a proof did not hold, or the artifact contradicts an obligation.
+//   exit 2: proof coverage is incomplete — the artifact has observable
+//           behavior no compiler obligation covers (unverified behavior).
+// PASS (exit 0) requires both: every proof holds AND every observable
+// behavior is covered. There are no other outcomes.
+let sound =
     Array.forall ((=) "unsat") designVerdicts && designVerdicts.Length = record.Length
     && Array.forall ((=) "unsat") buildVerdicts && buildVerdicts.Length = record.Length
     && anchorsPreserved
-    && (reconciliations |> List.forall (fun r -> r.Ok))
+    && (crossChecks |> List.forall (fun r -> r.Ok))
     && Array.forall ((=) "unsat") exceptionVerdicts && exceptionVerdicts.Length = exceptions.Length
     && designCerts |> List.forall (fun (_, s) -> s <> "FAILED")
     && buildCerts |> List.forall (fun (_, s) -> s <> "FAILED")
     && exceptionCerts |> List.forall (fun (_, s) -> s <> "FAILED")
     && not (rocqStatus.StartsWith "FAILED")
-exit (if allHold then 0 else 1)
+
+let leakCount = exceptions |> List.filter (fun e -> e.Class = "LEAK") |> List.length
+
+printfn ""
+if not sound then
+    printfn "%s" (bold (c Color.Red "FAIL: a proof did not hold, or the artifact contradicts an obligation"))
+    exit 1
+elif leakCount > 0 then
+    printfn "%s" (bold (c Color.Red (sprintf "FAIL: %d observable behaviors are unverified — no compiler obligation covers them" leakCount)))
+    printfn "%s" (white "every generated proof holds, but proof coverage of observable behavior is incomplete;")
+    printfn "%s" (white "each item's fix is compiler/platform work, tracked per entry in EXTRACTION.md")
+    exit 2
+else
+    printfn "%s" (bold (c Color.Green "PASS: every obligation proven at both stages, cross-checked in the artifact; no unverified observable behavior"))
+    exit 0

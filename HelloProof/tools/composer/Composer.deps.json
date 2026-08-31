@@ -10,7 +10,7 @@
         "dependencies": {
           "Argu": "6.1.1",
           "Clef.Compiler.Service": "0.1.0",
-          "FSharp.Core": "10.0.101",
+          "FSharp.Core": "10.1.400",
           "FSharp.SystemTextJson": "1.2.42",
           "IcedTasks": "0.11.7",
           "Thuja": "1.0.0",
@@ -22,7 +22,7 @@
       },
       "Argu/6.1.1": {
         "dependencies": {
-          "FSharp.Core": "10.0.101",
+          "FSharp.Core": "10.1.400",
           "System.Configuration.ConfigurationManager": "4.4.0"
         },
         "runtime": {
@@ -32,11 +32,11 @@
           }
         }
       },
-      "FSharp.Core/10.0.101": {
+      "FSharp.Core/10.1.400": {
         "runtime": {
           "lib/netstandard2.1/FSharp.Core.dll": {
-            "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.1.125.57005"
+            "assemblyVersion": "10.1.0.0",
+            "fileVersion": "10.104.26.38015"
           }
         },
         "resources": {
@@ -83,7 +83,7 @@
       },
       "FSharp.Json/0.4.1": {
         "dependencies": {
-          "FSharp.Core": "10.0.101"
+          "FSharp.Core": "10.1.400"
         },
         "runtime": {
           "lib/netstandard2.0/FSharp.Json.dll": {
@@ -94,7 +94,7 @@
       },
       "FSharp.SystemTextJson/1.2.42": {
         "dependencies": {
-          "FSharp.Core": "10.0.101"
+          "FSharp.Core": "10.1.400"
         },
         "runtime": {
           "lib/netstandard2.0/FSharp.SystemTextJson.dll": {
@@ -105,7 +105,7 @@
       },
       "IcedTasks/0.11.7": {
         "dependencies": {
-          "FSharp.Core": "10.0.101"
+          "FSharp.Core": "10.1.400"
         },
         "runtime": {
           "lib/net6.0/IcedTasks.dll": {
@@ -143,7 +143,7 @@
       },
       "XParsec/0.3.0": {
         "dependencies": {
-          "FSharp.Core": "10.0.101"
+          "FSharp.Core": "10.1.400"
         },
         "runtime": {
           "lib/net8.0/XParsec.dll": {
@@ -154,7 +154,7 @@
       },
       "Clef.Compiler.Service/0.1.0": {
         "dependencies": {
-          "FSharp.Core": "10.0.101",
+          "FSharp.Core": "10.1.400",
           "FSharp.Json": "0.4.1",
           "Fidelity.Data": "1.0.0",
           "XParsec": "0.3.0"
@@ -168,7 +168,7 @@
       },
       "Fidelity.Data/1.0.0": {
         "dependencies": {
-          "FSharp.Core": "10.0.101",
+          "FSharp.Core": "10.1.400",
           "XParsec": "0.3.0"
         },
         "runtime": {
@@ -180,7 +180,7 @@
       },
       "Thuja/1.0.0": {
         "dependencies": {
-          "FSharp.Core": "10.0.101"
+          "FSharp.Core": "10.1.400"
         },
         "runtime": {
           "Thuja.dll": {
@@ -204,12 +204,12 @@
       "path": "argu/6.1.1",
       "hashPath": "argu.6.1.1.nupkg.sha512"
     },
-    "FSharp.Core/10.0.101": {
+    "FSharp.Core/10.1.400": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-vI+jT7iwaSiYENtsjAhlLfu1BYH9z4r6QdHjTGsJxrLrBuwVj4Vm+4MzywbKlhFWGH+jD2MO6HOaBrZK0Zd3hA==",
-      "path": "fsharp.core/10.0.101",
-      "hashPath": "fsharp.core.10.0.101.nupkg.sha512"
+      "sha512": "sha512-mxCkXuBt4wyRMmHf4boZXm30zZZsjBt3+9ISzXB8wFvJJAACrPPh9vj85Kqtxj/2FvDxAQnnRnJpNcJSXElhgA==",
+      "path": "fsharp.core/10.1.400",
+      "hashPath": "fsharp.core.10.1.400.nupkg.sha512"
     },
     "FSharp.Json/0.4.1": {
       "type": "package",

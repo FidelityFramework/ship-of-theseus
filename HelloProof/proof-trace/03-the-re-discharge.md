@@ -43,7 +43,7 @@ The obligation is now compiler IR, in the same MLIR module system that carries t
 
 ## The Identity Check
 
-The harness verifies, on every run, that each of the 13 anchor names in the compiler's ledger appears word-for-word in both the design-time SMT-LIB and the exported build-time form. The demo output line
+The cross-check verifies, on every run, that each of the 19 anchor names in the compiler's ledger appears word-for-word in both the design-time SMT-LIB and the exported build-time form. The demo output line
 
 ```text
 obligation identity (design-time SMT-LIB ≡ SMT-dialect export): PRESERVED
@@ -53,14 +53,14 @@ is that check reporting.
 
 ## The Certificates
 
-cvc5 also emitted a proof object for every obligation, in the Alethe format: 13 under [`../targets/certs/design-time/`](../targets/certs/design-time/) from the compiler's 06b scopes, and 13 under [`../targets/certs/build-time/`](../targets/certs/build-time/) from the actual exported `smt`-dialect scopes — both certificate sets derive from compiler artifacts, never from a re-authored copy. The exception report's own checks are certified separately under [`../targets/certs/artifact/`](../targets/certs/artifact/). The first lines of [`storage_hello.alethe`](../targets/certs/design-time/storage_hello.alethe) show the shape: the two assumptions, then derivation steps (`equiv_pos2`, `refl`, resolution) ending in the empty clause. A certificate is the difference between "the solver said unsat" and "here is a derivation you can check without trusting the solver." Chapter 6 covers what checking them changes and what still depends on trust.
+cvc5 also emitted a proof object for every obligation, in the Alethe format: 19 under [`../targets/certs/design-time/`](../targets/certs/design-time/) from the compiler's 06b scopes, and 19 under [`../targets/certs/build-time/`](../targets/certs/build-time/) from the actual exported `smt`-dialect scopes — both certificate sets derive from compiler artifacts, never from a re-authored copy. The exception report's own checks are certified separately under [`../targets/certs/artifact/`](../targets/certs/artifact/). The first lines of [`storage_hello.alethe`](../targets/certs/design-time/storage_hello.alethe) show the shape: the two assumptions, then derivation steps (`equiv_pos2`, `refl`, resolution) ending in the empty clause. A certificate is the difference between "the solver said unsat" and "here is a derivation you can check without trusting the solver." Chapter 6 covers what checking them changes and what still depends on trust.
 
 Each of these queries is a check over a few integers, with no objective to optimize and no space to search, and cvc5 settles the full set faster than the linker runs. Re-checking after every rewrite therefore stays affordable as a default. Trust in the output stops depending on distance from the source: the same named fact, checked at both ends, gives the bottom of the toolchain the same standing the type checker gives the top.
 
 ## Checking This Chapter
 
 ```sh
-cvc5 ../sample/targets/intermediates/06b_obligations.smt2       # 13 x unsat
+cvc5 ../sample/targets/intermediates/06b_obligations.smt2       # 19 x unsat
 mlir-opt ../sample/targets/intermediates/09_obligations.mlir -o /dev/null
 mlir-translate --export-smtlib ../sample/targets/intermediates/09_obligations.mlir | cvc5 --lang smt2 -
 head -8 ../targets/certs/design-time/storage_hello.alethe

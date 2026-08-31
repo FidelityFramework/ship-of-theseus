@@ -6,13 +6,13 @@ Each verdict in the demo output rests on a component of that kind.
 
 | stage | verdict shown | trusted component |
 | --- | --- | --- |
-| design-time dispatch | 13 × `unsat` | cvc5 |
-| build-time dispatch | 13 × `unsat` (the record re-discharged from the exported `smt` dialect) | cvc5 and `mlir-translate --export-smtlib` |
-| obligation identity | `PRESERVED` | the clerk's word-boundary match of ledger ids in both texts |
-| reconciliation | 13 × `OK` | the clerk's extraction of artifact values (regex over 07, readelf/objdump) |
-| exception report | 6 × `unsat` (5 detected leaks, 1 realization schema) | cvc5, and the leak classification itself |
-| certificates | 32 `.alethe` files | an Alethe proof checker, in place of cvc5 |
-| Rocq coda | `CHECKED` | the Rocq kernel, plus the clerk's ELF extraction |
+| design-time dispatch | 19 × `unsat` | cvc5 |
+| build-time dispatch | 19 × `unsat` (the obligations re-discharged from the exported `smt` dialect) | cvc5 and `mlir-translate --export-smtlib` |
+| obligation identity | `PRESERVED` | the word-boundary match of ledger ids in both texts |
+| artifact cross-check | 19 × `OK` | the extraction of artifact values (regex over 07, readelf/objdump) |
+| coverage failures | 2 unverified behaviors, `unsat` but uncovered | cvc5, and the coverage classification itself |
+| certificates | 41 `.alethe` files | an Alethe proof checker, in place of cvc5 |
+| Rocq coda | `CHECKED` | the Rocq kernel, plus the ELF extraction |
 
 ## The Solver
 

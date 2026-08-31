@@ -42,14 +42,14 @@ Separately, each obligation is a small arithmetic fact. Together they form a sta
 2. that byte genuinely is 0x00 in the emitted artifact (`sentinel_hello`),
 3. the written view stops before it (`view_hello`).
 
-The conjunction says: this string is length-carried inside the language, C-compatible at the boundary, and never written beyond its logical length. The same three-part statement holds for every string in the program, each anchored to the position where you typed it: the interpolation fragments `", "` and `"!"` at 7:33 and 7:41, the prompt at 13:18. The platform's own newline holds the same three facts, but as entries in the exception report: its obligations have no design-time twin today, which marks them as a detected leak rather than part of the record (chapter 5's boundary, chapter 6's ledger).
+The conjunction says: this string is length-carried inside the language, C-compatible at the boundary, and never written beyond its logical length. The same three-part statement holds for every string in the program, each anchored to the position where you typed it: the interpolation fragments `", "` and `"!"` at 7:33 and 7:41, the prompt at 13:18. The platform's own newline holds the same three facts as compiler obligations too, anchored where that string actually lives: `Console.clef:34:29`, inside `writeln` in the platform library.
 
 Three facts about five bytes is deliberately small. It shows the unit of the method: a fact about compiled output, stated precisely enough for a machine to check, settled in microseconds as a yes-or-no question over a handful of integers. The later chapters repeat and compose exactly that unit.
 
 ## Checking This Chapter
 
 ```sh
-cvc5 ../sample/targets/intermediates/06b_obligations.smt2   # 13 x unsat
+cvc5 ../sample/targets/intermediates/06b_obligations.smt2   # 19 x unsat
 grep -n "str_4116459851" ../sample/targets/intermediates/07_output.mlir
 jq '.obligations[] | select(.id | endswith("_hello"))' ../sample/targets/intermediates/06a_obligations.json
 ```

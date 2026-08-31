@@ -1,5 +1,0 @@
-(set-logic QF_LIA)
-(declare-const storage_newline Bool)
-(assert (= storage_newline (= 2 (+ 1 1))))
-(assert (not storage_newline))
-(check-sat)

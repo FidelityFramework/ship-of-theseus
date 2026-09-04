@@ -913675,2806 +913675,2806 @@
   },
   "strings": [
     {
-      "Hash": 478810,
-      "GlobalName": "@str_478810",
-      "Content": "uart",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 32632555,
-      "GlobalName": "@str_32632555",
-      "Content": "negative-return",
-      "ByteLength": 15
-    },
-    {
-      "Hash": 33947313,
-      "GlobalName": "@str_33947313",
-      "Content": "volatile",
-      "ByteLength": 8
-    },
-    {
-      "Hash": 37147154,
-      "GlobalName": "@str_37147154",
-      "Content": " has an empty name",
-      "ByteLength": 18
-    },
-    {
-      "Hash": 43606205,
-      "GlobalName": "@str_43606205",
-      "Content": "MEMORY",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 71241989,
-      "GlobalName": "@str_71241989",
-      "Content": "u64",
-      "ByteLength": 3
-    },
-    {
-      "Hash": 75339994,
-      "GlobalName": "@str_75339994",
-      "Content": "CWE-120",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 78959029,
-      "GlobalName": "@str_78959029",
-      "Content": "heap",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 122695647,
-      "GlobalName": "@str_122695647",
-      "Content": "pread64",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 127994958,
-      "GlobalName": "@str_127994958",
-      "Content": "capacity",
-      "ByteLength": 8
-    },
-    {
-      "Hash": 131003118,
-      "GlobalName": "@str_131003118",
-      "Content": "data",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 141089803,
-      "GlobalName": "@str_141089803",
-      "Content": "riscv64",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 143202145,
-      "GlobalName": "@str_143202145",
-      "Content": "map kind",
-      "ByteLength": 8
-    },
-    {
-      "Hash": 157911209,
-      "GlobalName": "@str_157911209",
-      "Content": "transport names endpoint \u0027",
-      "ByteLength": 26
-    },
-    {
-      "Hash": 169867900,
-      "GlobalName": "@str_169867900",
-      "Content": "bvand",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 174163741,
-      "GlobalName": "@str_174163741",
-      "Content": ":",
-      "ByteLength": 1
-    },
-    {
-      "Hash": 209929077,
-      "GlobalName": "@str_209929077",
-      "Content": "transport-unit",
-      "ByteLength": 14
-    },
-    {
-      "Hash": 217656949,
-      "GlobalName": "@str_217656949",
-      "Content": "; ",
-      "ByteLength": 2
-    },
-    {
-      "Hash": 219810064,
-      "GlobalName": "@str_219810064",
-      "Content": "for any successful read of r bytes into ",
-      "ByteLength": 40
-    },
-    {
-      "Hash": 222882058,
-      "GlobalName": "@str_222882058",
-      "Content": "slot",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 247816423,
-      "GlobalName": "@str_247816423",
-      "Content": "key",
-      "ByteLength": 3
-    },
-    {
-      "Hash": 248368868,
-      "GlobalName": "@str_248368868",
-      "Content": " alignment ",
-      "ByteLength": 11
-    },
-    {
-      "Hash": 249265003,
-      "GlobalName": "@str_249265003",
-      "Content": " spaces with declared bases (",
-      "ByteLength": 29
-    },
-    {
-      "Hash": 250763596,
-      "GlobalName": "@str_250763596",
-      "Content": "linker-placed constants; one-page budget, 50 bytes used by HelloProof",
-      "ByteLength": 69
-    },
-    {
-      "Hash": 266163651,
-      "GlobalName": "@str_266163651",
-      "Content": "shutdown",
-      "ByteLength": 8
-    },
-    {
-      "Hash": 277478310,
-      "GlobalName": "@str_277478310",
-      "Content": "f32",
-      "ByteLength": 3
-    },
-    {
-      "Hash": 305088768,
-      "GlobalName": "@str_305088768",
-      "Content": "exit",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 309701074,
-      "GlobalName": "@str_309701074",
-      "Content": "recvfrom",
-      "ByteLength": 8
-    },
-    {
-      "Hash": 315781563,
-      "GlobalName": "@str_315781563",
-      "Content": "(check-sat)",
-      "ByteLength": 11
-    },
-    {
-      "Hash": 316581441,
-      "GlobalName": "@str_316581441",
-      "Content": "accept",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 324241286,
-      "GlobalName": "@str_324241286",
-      "Content": "pointer-in-shared-layout",
-      "ByteLength": 24
-    },
-    {
-      "Hash": 335666635,
-      "GlobalName": "@str_335666635",
-      "Content": "forward",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 342393568,
-      "GlobalName": "@str_342393568",
-      "Content": "CPU",
-      "ByteLength": 3
-    },
-    {
-      "Hash": 349086947,
-      "GlobalName": "@str_349086947",
-      "Content": "capacity_positive_",
-      "ByteLength": 18
-    },
-    {
-      "Hash": 349169004,
-      "GlobalName": "@str_349169004",
-      "Content": "stack-bytes",
-      "ByteLength": 11
-    },
-    {
-      "Hash": 353706003,
-      "GlobalName": "@str_353706003",
-      "Content": "\u0027, which no surface declares",
-      "ByteLength": 28
-    },
-    {
-      "Hash": 364878692,
-      "GlobalName": "@str_364878692",
-      "Content": "agrees: size ",
-      "ByteLength": 13
-    },
-    {
-      "Hash": 365626450,
-      "GlobalName": "@str_365626450",
-      "Content": "websocket",
-      "ByteLength": 9
-    },
-    {
-      "Hash": 367117810,
-      "GlobalName": "@str_367117810",
-      "Content": "  reset",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 372606429,
-      "GlobalName": "@str_372606429",
-      "Content": "field is declared before the field preceding it",
-      "ByteLength": 47
-    },
-    {
-      "Hash": 378900693,
-      "GlobalName": "@str_378900693",
-      "Content": "spaces_disjoint",
-      "ByteLength": 15
-    },
-    {
-      "Hash": 381438451,
-      "GlobalName": "@str_381438451",
-      "Content": "cyclic-type-reference",
-      "ByteLength": 21
-    },
-    {
-      "Hash": 386426351,
-      "GlobalName": "@str_386426351",
-      "Content": "struct { ",
-      "ByteLength": 9
-    },
-    {
-      "Hash": 392040302,
-      "GlobalName": "@str_392040302",
-      "Content": "nanosleep",
-      "ByteLength": 9
-    },
-    {
-      "Hash": 428833959,
-      "GlobalName": "@str_428833959",
-      "Content": "block-ram",
-      "ByteLength": 9
-    },
-    {
-      "Hash": 429526613,
-      "GlobalName": "@str_429526613",
-      "Content": "buffer capacity ",
-      "ByteLength": 16
-    },
-    {
-      "Hash": 434322225,
-      "GlobalName": "@str_434322225",
-      "Content": "\nfunc.func @fidelity_parse_int(%str: !llvm.struct\u003C(ptr, i64)\u003E) -\u003E i64 {\n  // Extract pointer and length\n  %ptr = llvm.extractvalue %str[0] : !llvm.struct\u003C(ptr, i64)\u003E\n  %len = llvm.extractvalue %str[1] : !llvm.struct\u003C(ptr, i64)\u003E\n  \n  // Constants\n  %c0 = arith.constant 0 : i64\n  %c1 = arith.constant 1 : i64\n  %c10 = arith.constant 10 : i64\n  %c48 = arith.constant 48 : i64    // \u00270\u0027\n  %c45 = arith.constant 45 : i8     // \u0027-\u0027\n  \n  // Check if first char is \u0027-\u0027\n  %first_char = llvm.load %ptr : !llvm.ptr -\u003E i8\n  %is_neg = arith.cmpi eq, %first_char, %c45 : i8\n  \n  // Starting position: 1 if negative, 0 if positive\n  %start_pos = arith.select %is_neg, %c1, %c0 : i64\n  \n  // Parse digits with scf.while loop\n  // State: (value: i64, pos: i64)\n  %result:2 = scf.while (%val = %c0, %pos = %start_pos) : (i64, i64) -\u003E (i64, i64) {\n    %in_bounds = arith.cmpi slt, %pos, %len : i64\n    scf.condition(%in_bounds) %val, %pos : i64, i64\n  } do {\n  ^bb0(%val_arg: i64, %pos_arg: i64):\n    // Load character at position\n    %char_ptr = llvm.getelementptr %ptr[%pos_arg] : (!llvm.ptr, i64) -\u003E !llvm.ptr, i8\n    %char = llvm.load %char_ptr : !llvm.ptr -\u003E i8\n    %char_i64 = arith.extui %char : i8 to i64\n    \n    // Convert char to digit: digit = char - \u00270\u0027\n    %digit = arith.subi %char_i64, %c48 : i64\n    \n    // Update value: val = val * 10 \u002B digit\n    %val_times_10 = arith.muli %val_arg, %c10 : i64\n    %new_val = arith.addi %val_times_10, %digit : i64\n    \n    // Increment position\n    %new_pos = arith.addi %pos_arg, %c1 : i64\n    \n    scf.yield %new_val, %new_pos : i64, i64\n  }\n  \n  // Apply sign: if negative, negate result\n  %negated = arith.subi %c0, %result#0 : i64\n  %final = arith.select %is_neg, %negated, %result#0 : i64\n  \n  return %final : i64\n}\n",
-      "ByteLength": 1758
-    },
-    {
-      "Hash": 434612664,
-      "GlobalName": "@str_434612664",
-      "Content": ", which is not declared (taken as 0)",
-      "ByteLength": 36
-    },
-    {
-      "Hash": 439741190,
-      "GlobalName": "@str_439741190",
-      "Content": "invalid-primitive",
-      "ByteLength": 17
-    },
-    {
-      "Hash": 452673496,
-      "GlobalName": "@str_452673496",
-      "Content": "undefined-type",
-      "ByteLength": 14
-    },
-    {
-      "Hash": 454090290,
-      "GlobalName": "@str_454090290",
-      "Content": "empty-union",
-      "ByteLength": 11
-    },
-    {
-      "Hash": 454622073,
-      "GlobalName": "@str_454622073",
-      "Content": "description",
-      "ByteLength": 11
-    },
-    {
-      "Hash": 459564751,
-      "GlobalName": "@str_459564751",
-      "Content": "incompatible",
-      "ByteLength": 12
-    },
-    {
-      "Hash": 470945784,
-      "GlobalName": "@str_470945784",
-      "Content": " exceeds the capacity of its space: ",
-      "ByteLength": 36
-    },
-    {
-      "Hash": 473336670,
-      "GlobalName": "@str_473336670",
-      "Content": "rw",
-      "ByteLength": 2
-    },
-    {
-      "Hash": 475878536,
-      "GlobalName": "@str_475878536",
-      "Content": "durable",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 489606008,
-      "GlobalName": "@str_489606008",
-      "Content": "reset",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 503765905,
-      "GlobalName": "@str_503765905",
-      "Content": "\u0027, which is not declared",
-      "ByteLength": 24
-    },
-    {
-      "Hash": 505862629,
-      "GlobalName": "@str_505862629",
-      "Content": "cpu",
-      "ByteLength": 3
-    },
-    {
-      "Hash": 518283348,
-      "GlobalName": "@str_518283348",
-      "Content": "memory-map-disjointness",
-      "ByteLength": 23
-    },
-    {
-      "Hash": 530152683,
-      "GlobalName": "@str_530152683",
-      "Content": " bytes)",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 545173219,
-      "GlobalName": "@str_545173219",
-      "Content": "), the trimmed copy of r - 1 bytes is within ",
-      "ByteLength": 45
-    },
-    {
-      "Hash": 548985239,
-      "GlobalName": "@str_548985239",
-      "Content": "wasm32",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 561099167,
-      "GlobalName": "@str_561099167",
-      "Content": "trim",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 568770767,
-      "GlobalName": "@str_568770767",
-      "Content": "spaces with declared bases overlap",
-      "ByteLength": 34
-    },
-    {
-      "Hash": 568833550,
-      "GlobalName": "@str_568833550",
-      "Content": "framing",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 572914218,
-      "GlobalName": "@str_572914218",
-      "Content": "; origin: ",
-      "ByteLength": 10
-    },
-    {
-      "Hash": 589442506,
-      "GlobalName": "@str_589442506",
-      "Content": "full",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 611200563,
-      "GlobalName": "@str_611200563",
-      "Content": "core arch",
-      "ByteLength": 9
-    },
-    {
-      "Hash": 614931884,
-      "GlobalName": "@str_614931884",
-      "Content": "1",
-      "ByteLength": 1
-    },
-    {
-      "Hash": 615947947,
-      "GlobalName": "@str_615947947",
-      "Content": "x86_64",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 623273387,
-      "GlobalName": "@str_623273387",
-      "Content": "growth",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 630832685,
-      "GlobalName": "@str_630832685",
-      "Content": "connect",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 634587864,
-      "GlobalName": "@str_634587864",
-      "Content": "unknown-repr",
-      "ByteLength": 12
-    },
-    {
-      "Hash": 639948004,
-      "GlobalName": "@str_639948004",
-      "Content": "pwrite64",
-      "ByteLength": 8
-    },
-    {
-      "Hash": 653879424,
-      "GlobalName": "@str_653879424",
-      "Content": "bump discipline of docs/Arena_Design.md; caller-provided block",
-      "ByteLength": 62
-    },
-    {
-      "Hash": 656194705,
-      "GlobalName": "@str_656194705",
-      "Content": "buffer ",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 677846394,
-      "GlobalName": "@str_677846394",
-      "Content": "r",
-      "ByteLength": 1
-    },
-    {
-      "Hash": 681557907,
-      "GlobalName": "@str_681557907",
-      "Content": "linker-placed initialised data; one-page budget",
-      "ByteLength": 47
-    },
-    {
-      "Hash": 686199195,
-      "GlobalName": "@str_686199195",
-      "Content": "\nfunc.func @fidelity_string_contains_char(%str: !llvm.struct\u003C(ptr, i64)\u003E, %target: i8) -\u003E i1 {\n  %ptr = llvm.extractvalue %str[0] : !llvm.struct\u003C(ptr, i64)\u003E\n  %len = llvm.extractvalue %str[1] : !llvm.struct\u003C(ptr, i64)\u003E\n  \n  %c0 = arith.constant 0 : i64\n  %c1 = arith.constant 1 : i64\n  %false = arith.constant false\n  \n  // Search loop: state = (found: i1, pos: i64)\n  %result:2 = scf.while (%found = %false, %pos = %c0) : (i1, i64) -\u003E (i1, i64) {\n    %in_bounds = arith.cmpi slt, %pos, %len : i64\n    %not_found = arith.cmpi eq, %found, %false : i1\n    %continue = arith.andi %in_bounds, %not_found : i1\n    scf.condition(%continue) %found, %pos : i1, i64\n  } do {\n  ^bb0(%found_arg: i1, %pos_arg: i64):\n    %char_ptr = llvm.getelementptr %ptr[%pos_arg] : (!llvm.ptr, i64) -\u003E !llvm.ptr, i8\n    %char = llvm.load %char_ptr : !llvm.ptr -\u003E i8\n    %is_match = arith.cmpi eq, %char, %target : i8\n    %new_pos = arith.addi %pos_arg, %c1 : i64\n    scf.yield %is_match, %new_pos : i1, i64\n  }\n  \n  return %result#0 : i1\n}\n",
-      "ByteLength": 1015
-    },
-    {
-      "Hash": 697319262,
-      "GlobalName": "@str_697319262",
-      "Content": "clock_nanosleep",
-      "ByteLength": 15
-    },
-    {
-      "Hash": 698632128,
-      "GlobalName": "@str_698632128",
-      "Content": "declared alignment differs from the natural alignment ",
-      "ByteLength": 54
-    },
-    {
-      "Hash": 713329457,
-      "GlobalName": "@str_713329457",
-      "Content": "duplicate-type-name",
-      "ByteLength": 19
-    },
-    {
-      "Hash": 723763974,
-      "GlobalName": "@str_723763974",
-      "Content": "endpoints",
-      "ByteLength": 9
-    },
-    {
-      "Hash": 740604012,
-      "GlobalName": "@str_740604012",
-      "Content": "(!llvm.struct\u003C(ptr, i64)\u003E) -\u003E i64",
-      "ByteLength": 33
-    },
-    {
-      "Hash": 761186417,
-      "GlobalName": "@str_761186417",
-      "Content": "and",
-      "ByteLength": 3
-    },
-    {
-      "Hash": 774401961,
-      "GlobalName": "@str_774401961",
-      "Content": "buffer-capacity",
-      "ByteLength": 15
-    },
-    {
-      "Hash": 786226639,
-      "GlobalName": "@str_786226639",
-      "Content": "a",
-      "ByteLength": 1
-    },
-    {
-      "Hash": 802415166,
-      "GlobalName": "@str_802415166",
-      "Content": "overlap",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 802655898,
-      "GlobalName": "@str_802655898",
-      "Content": " struct {",
-      "ByteLength": 9
-    },
-    {
-      "Hash": 803445517,
-      "GlobalName": "@str_803445517",
-      "Content": "wayland",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 820462759,
-      "GlobalName": "@str_820462759",
-      "Content": "positive",
-      "ByteLength": 8
-    },
-    {
-      "Hash": 825177446,
-      "GlobalName": "@str_825177446",
-      "Content": "offset is not a multiple of the natural alignment ",
-      "ByteLength": 50
-    },
-    {
-      "Hash": 838581497,
-      "GlobalName": "@str_838581497",
-      "Content": "listen",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 866831075,
-      "GlobalName": "@str_866831075",
-      "Content": " is its declared capacity (",
-      "ByteLength": 27
-    },
-    {
-      "Hash": 872091427,
-      "GlobalName": "@str_872091427",
-      "Content": "fixed",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 883211960,
-      "GlobalName": "@str_883211960",
-      "Content": "union { ",
-      "ByteLength": 8
-    },
-    {
-      "Hash": 883298096,
-      "GlobalName": "@str_883298096",
-      "Content": "inline count must be positive",
-      "ByteLength": 29
-    },
-    {
-      "Hash": 886046820,
-      "GlobalName": "@str_886046820",
-      "Content": "Enter your name: ",
-      "ByteLength": 17
-    },
-    {
-      "Hash": 896820320,
-      "GlobalName": "@str_896820320",
-      "Content": "sram",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 906342048,
-      "GlobalName": "@str_906342048",
-      "Content": "invalid-enum-base",
-      "ByteLength": 17
-    },
-    {
-      "Hash": 932890146,
-      "GlobalName": "@str_932890146",
-      "Content": "empty-struct",
-      "ByteLength": 12
-    },
-    {
-      "Hash": 940700920,
-      "GlobalName": "@str_940700920",
-      "Content": "mprotect",
-      "ByteLength": 8
-    },
-    {
-      "Hash": 947980550,
-      "GlobalName": "@str_947980550",
-      "Content": "clock frequency is not positive: ",
-      "ByteLength": 33
-    },
-    {
-      "Hash": 965310920,
-      "GlobalName": "@str_965310920",
-      "Content": "(- ",
-      "ByteLength": 3
-    },
-    {
-      "Hash": 991541825,
-      "GlobalName": "@str_991541825",
-      "Content": "CWE-787",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 992210666,
-      "GlobalName": "@str_992210666",
-      "Content": "persistence",
-      "ByteLength": 11
-    },
-    {
-      "Hash": 1007866169,
-      "GlobalName": "@str_1007866169",
-      "Content": "open",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 1012197337,
-      "GlobalName": "@str_1012197337",
-      "Content": " ",
-      "ByteLength": 1
-    },
-    {
-      "Hash": 1033099741,
-      "GlobalName": "@str_1033099741",
-      "Content": "hz",
-      "ByteLength": 2
-    },
-    {
-      "Hash": 1035418469,
-      "GlobalName": "@str_1035418469",
-      "Content": "0",
-      "ByteLength": 1
-    },
-    {
-      "Hash": 1046518827,
-      "GlobalName": "@str_1046518827",
-      "Content": "(declare-const ",
-      "ByteLength": 15
-    },
-    {
-      "Hash": 1046711412,
-      "GlobalName": "@str_1046711412",
-      "Content": "syscalls",
-      "ByteLength": 8
-    },
-    {
-      "Hash": 1066229726,
-      "GlobalName": "@str_1066229726",
-      "Content": "read",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 1078164499,
-      "GlobalName": "@str_1078164499",
-      "Content": "libc",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 1078191741,
-      "GlobalName": "@str_1078191741",
-      "Content": " of its space ",
-      "ByteLength": 14
-    },
-    {
-      "Hash": 1083311855,
-      "GlobalName": "@str_1083311855",
-      "Content": "capped",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 1089849236,
-      "GlobalName": "@str_1089849236",
-      "Content": ", a power of two",
-      "ByteLength": 16
-    },
-    {
-      "Hash": 1091726644,
-      "GlobalName": "@str_1091726644",
-      "Content": "align_",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 1101525616,
-      "GlobalName": "@str_1101525616",
-      "Content": "CWE-121",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 1123006521,
-      "GlobalName": "@str_1123006521",
-      "Content": "host-api",
-      "ByteLength": 8
-    },
-    {
-      "Hash": 1130271136,
-      "GlobalName": "@str_1130271136",
-      "Content": ") occupy pairwise-disjoint address ranges",
-      "ByteLength": 41
-    },
-    {
-      "Hash": 1139381469,
-      "GlobalName": "@str_1139381469",
-      "Content": "uint",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 1146384008,
-      "GlobalName": "@str_1146384008",
-      "Content": "consoleWrite",
-      "ByteLength": 12
-    },
-    {
-      "Hash": 1151853208,
-      "GlobalName": "@str_1151853208",
-      "Content": "QF_LIA",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 1157274873,
-      "GlobalName": "@str_1157274873",
-      "Content": "request",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 1165105395,
-      "GlobalName": "@str_1165105395",
-      "Content": "map\u003C",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 1165429559,
-      "GlobalName": "@str_1165429559",
-      "Content": "\u003E\u003C",
-      "ByteLength": 2
-    },
-    {
-      "Hash": 1183233438,
-      "GlobalName": "@str_1183233438",
-      "Content": "sendto",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 1188006230,
-      "GlobalName": "@str_1188006230",
-      "Content": " is not a multiple of the declared alignment ",
-      "ByteLength": 45
-    },
-    {
-      "Hash": 1189236673,
-      "GlobalName": "@str_1189236673",
-      "Content": "program",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 1194508174,
-      "GlobalName": "@str_1194508174",
-      "Content": "up",
-      "ByteLength": 2
-    },
-    {
-      "Hash": 1208628980,
-      "GlobalName": "@str_1208628980",
-      "Content": "setsockopt",
-      "ByteLength": 10
-    },
-    {
-      "Hash": 1217650440,
-      "GlobalName": "@str_1217650440",
-      "Content": "(and ",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 1242136672,
-      "GlobalName": "@str_1242136672",
-      "Content": "teardown",
-      "ByteLength": 8
-    },
-    {
-      "Hash": 1243872153,
-      "GlobalName": "@str_1243872153",
-      "Content": "big",
-      "ByteLength": 3
-    },
-    {
-      "Hash": 1269550465,
-      "GlobalName": "@str_1269550465",
-      "Content": "buffer",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 1281809605,
-      "GlobalName": "@str_1281809605",
-      "Content": "limit is negative: ",
-      "ByteLength": 19
-    },
-    {
-      "Hash": 1297186115,
-      "GlobalName": "@str_1297186115",
-      "Content": " actual ",
-      "ByteLength": 8
-    },
-    {
-      "Hash": 1306326458,
-      "GlobalName": "@str_1306326458",
-      "Content": "#x",
-      "ByteLength": 2
-    },
-    {
-      "Hash": 1325839962,
-      "GlobalName": "@str_1325839962",
-      "Content": "word size in bits is not a power of two: ",
-      "ByteLength": 41
-    },
-    {
-      "Hash": 1329759776,
-      "GlobalName": "@str_1329759776",
-      "Content": "shared-memory",
-      "ByteLength": 13
-    },
-    {
-      "Hash": 1347892474,
-      "GlobalName": "@str_1347892474",
-      "Content": "), so the reader writes at most the allocation the same declaration sizes (",
-      "ByteLength": 75
-    },
-    {
-      "Hash": 1360792554,
-      "GlobalName": "@str_1360792554",
-      "Content": " contract",
-      "ByteLength": 9
-    },
-    {
-      "Hash": 1372119230,
-      "GlobalName": "@str_1372119230",
-      "Content": "endpoint name is declared on another surface too; transports resolve endpoints by name",
-      "ByteLength": 86
-    },
-    {
-      "Hash": 1380001592,
-      "GlobalName": "@str_1380001592",
-      "Content": ", at most the stack-bytes limit ",
-      "ByteLength": 32
-    },
-    {
-      "Hash": 1387711332,
-      "GlobalName": "@str_1387711332",
-      "Content": "arena: BAREWire docs/Arena_Design.md, the caller-provided 4096-byte scope arena",
-      "ByteLength": 79
-    },
-    {
-      "Hash": 1393280574,
-      "GlobalName": "@str_1393280574",
-      "Content": "duplicate-field",
-      "ByteLength": 15
-    },
-    {
-      "Hash": 1393401083,
-      "GlobalName": "@str_1393401083",
-      "Content": "228",
-      "ByteLength": 3
-    },
-    {
-      "Hash": 1403387053,
-      "GlobalName": "@str_1403387053",
-      "Content": "core os",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 1412385451,
-      "GlobalName": "@str_1412385451",
-      "Content": "i8",
-      "ByteLength": 2
-    },
-    {
-      "Hash": 1417031888,
-      "GlobalName": "@str_1417031888",
-      "Content": "per-cpu-array",
-      "ByteLength": 13
-    },
-    {
-      "Hash": 1418146398,
-      "GlobalName": "@str_1418146398",
-      "Content": "buffer capacity is not positive: ",
-      "ByteLength": 33
-    },
-    {
-      "Hash": 1426770484,
-      "GlobalName": "@str_1426770484",
-      "Content": "    ",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 1440537775,
-      "GlobalName": "@str_1440537775",
-      "Content": "getpid",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 1450582190,
-      "GlobalName": "@str_1450582190",
-      "Content": "enum { ",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 1452839856,
-      "GlobalName": "@str_1452839856",
-      "Content": "actor",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 1461449417,
-      "GlobalName": "@str_1461449417",
-      "Content": "brk/mmap memory; capacity is TASK_SIZE_MAX, the address-space ceiling",
-      "ByteLength": 69
-    },
-    {
-      "Hash": 1471232200,
-      "GlobalName": "@str_1471232200",
-      "Content": "space alignment is not a power of two: ",
-      "ByteLength": 39
-    },
-    {
-      "Hash": 1472426027,
-      "GlobalName": "@str_1472426027",
-      "Content": "array",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 1478887799,
-      "GlobalName": "@str_1478887799",
-      "Content": "or",
-      "ByteLength": 2
-    },
-    {
-      "Hash": 1479168526,
-      "GlobalName": "@str_1479168526",
-      "Content": "bitfield-out-of-range",
-      "ByteLength": 21
-    },
-    {
-      "Hash": 1504278024,
-      "GlobalName": "@str_1504278024",
-      "Content": "{",
-      "ByteLength": 1
-    },
-    {
-      "Hash": 1521152061,
-      "GlobalName": "@str_1521152061",
-      "Content": "  endpoint",
-      "ByteLength": 10
-    },
-    {
-      "Hash": 1524586950,
-      "GlobalName": "@str_1524586950",
-      "Content": "dynamic",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 1529534220,
-      "GlobalName": "@str_1529534220",
-      "Content": "(assert ",
-      "ByteLength": 8
-    },
-    {
-      "Hash": 1539096534,
-      "GlobalName": "@str_1539096534",
-      "Content": " logic=",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 1545189575,
-      "GlobalName": "@str_1545189575",
-      "Content": "input-buffer-bound",
-      "ByteLength": 18
-    },
-    {
-      "Hash": 1547797817,
-      "GlobalName": "@str_1547797817",
-      "Content": "input_bound_",
-      "ByteLength": 12
-    },
-    {
-      "Hash": 1561645588,
-      "GlobalName": "@str_1561645588",
-      "Content": "ffi",
-      "ByteLength": 3
-    },
-    {
-      "Hash": 1565145936,
-      "GlobalName": "@str_1565145936",
-      "Content": "align",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 1568407949,
-      "GlobalName": "@str_1568407949",
-      "Content": "triple",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 1578891062,
-      "GlobalName": "@str_1578891062",
-      "Content": "negative-rate",
-      "ByteLength": 13
-    },
-    {
-      "Hash": 1580101174,
-      "GlobalName": "@str_1580101174",
-      "Content": "capacity-exceeds-space",
-      "ByteLength": 22
-    },
-    {
-      "Hash": 1580233217,
-      "GlobalName": "@str_1580233217",
-      "Content": "alignment-not-power-of-two",
-      "ByteLength": 26
-    },
-    {
-      "Hash": 1599113114,
-      "GlobalName": "@str_1599113114",
-      "Content": "delimited",
-      "ByteLength": 9
-    },
-    {
-      "Hash": 1610342737,
-      "GlobalName": "@str_1610342737",
-      "Content": ": ",
-      "ByteLength": 2
-    },
-    {
-      "Hash": 1619297470,
-      "GlobalName": "@str_1619297470",
-      "Content": "granularity",
-      "ByteLength": 11
-    },
-    {
-      "Hash": 1640736847,
-      "GlobalName": "@str_1640736847",
-      "Content": "gap",
-      "ByteLength": 3
-    },
-    {
-      "Hash": 1662537931,
-      "GlobalName": "@str_1662537931",
-      "Content": ".",
-      "ByteLength": 1
-    },
-    {
-      "Hash": 1665656615,
-      "GlobalName": "@str_1665656615",
-      "Content": "execve",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 1673298385,
-      "GlobalName": "@str_1673298385",
-      "Content": "external",
-      "ByteLength": 8
-    },
-    {
-      "Hash": 1677508011,
-      "GlobalName": "@str_1677508011",
-      "Content": "w",
-      "ByteLength": 1
-    },
-    {
-      "Hash": 1699395047,
-      "GlobalName": "@str_1699395047",
-      "Content": "spaces",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 1707425918,
-      "GlobalName": "@str_1707425918",
-      "Content": "base-misaligned",
-      "ByteLength": 15
-    },
-    {
-      "Hash": 1720103832,
-      "GlobalName": "@str_1720103832",
-      "Content": "limit",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 1735430107,
-      "GlobalName": "@str_1735430107",
-      "Content": "stack_within_limit_",
-      "ByteLength": 19
-    },
-    {
-      "Hash": 1752607401,
-      "GlobalName": "@str_1752607401",
-      "Content": "b_",
-      "ByteLength": 2
-    },
-    {
-      "Hash": 1758176949,
-      "GlobalName": "@str_1758176949",
-      "Content": "lifecycle",
-      "ByteLength": 9
-    },
-    {
-      "Hash": 1762151104,
-      "GlobalName": "@str_1762151104",
-      "Content": "word",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 1765199548,
-      "GlobalName": "@str_1765199548",
-      "Content": "ring framing needs a positive slot that divides the capacity: ",
-      "ByteLength": 62
-    },
-    {
-      "Hash": 1773274904,
-      "GlobalName": "@str_1773274904",
-      "Content": "9",
-      "ByteLength": 1
-    },
-    {
-      "Hash": 1774742663,
-      "GlobalName": "@str_1774742663",
-      "Content": "alignment-mismatch",
-      "ByteLength": 18
-    },
-    {
-      "Hash": 1783351127,
-      "GlobalName": "@str_1783351127",
-      "Content": "bit field does not fit a register of width ",
-      "ByteLength": 43
-    },
-    {
-      "Hash": 1791355278,
-      "GlobalName": "@str_1791355278",
-      "Content": "invalid-availability",
-      "ByteLength": 20
-    },
-    {
-      "Hash": 1794707069,
-      "GlobalName": "@str_1794707069",
-      "Content": "entry",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 1805337267,
-      "GlobalName": "@str_1805337267",
-      "Content": "neuron-state",
-      "ByteLength": 12
-    },
-    {
-      "Hash": 1806919763,
-      "GlobalName": "@str_1806919763",
-      "Content": "(assert (not ",
-      "ByteLength": 13
-    },
-    {
-      "Hash": 1812005866,
-      "GlobalName": "@str_1812005866",
-      "Content": "ethernet",
-      "ByteLength": 8
-    },
-    {
-      "Hash": 1812988230,
-      "GlobalName": "@str_1812988230",
-      "Content": "lseek",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 1815501394,
-      "GlobalName": "@str_1815501394",
-      "Content": "writes at most count bytes into buf and returns n with 0 \u003C= n \u003C= count; n = 0 is end of input; a negative return is an errno",
-      "ByteLength": 124
-    },
-    {
-      "Hash": 1823107887,
-      "GlobalName": "@str_1823107887",
-      "Content": "  ",
-      "ByteLength": 2
-    },
-    {
-      "Hash": 1827342435,
-      "GlobalName": "@str_1827342435",
-      "Content": "contract",
-      "ByteLength": 8
-    },
-    {
-      "Hash": 1837924488,
-      "GlobalName": "@str_1837924488",
-      "Content": "x86_64-unknown-linux-gnu",
-      "ByteLength": 24
-    },
-    {
-      "Hash": 1842202644,
-      "GlobalName": "@str_1842202644",
-      "Content": "syscall",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 1883779455,
-      "GlobalName": "@str_1883779455",
-      "Content": "rate",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 1890705750,
-      "GlobalName": "@str_1890705750",
-      "Content": " (1 \u003C= r \u003C= ",
-      "ByteLength": 12
-    },
-    {
-      "Hash": 1897157406,
-      "GlobalName": "@str_1897157406",
-      "Content": "clock_gettime",
-      "ByteLength": 13
-    },
-    {
-      "Hash": 1898545603,
-      "GlobalName": "@str_1898545603",
-      "Content": "disjoint",
-      "ByteLength": 8
-    },
-    {
-      "Hash": 1900382391,
-      "GlobalName": "@str_1900382391",
-      "Content": "fidelity_string_contains_char",
-      "ByteLength": 29
-    },
-    {
-      "Hash": 1936891473,
-      "GlobalName": "@str_1936891473",
-      "Content": "(assert (\u003E= r 1))",
-      "ByteLength": 17
-    },
-    {
-      "Hash": 1956512775,
-      "GlobalName": "@str_1956512775",
-      "Content": "invalid-tag",
-      "ByteLength": 11
-    },
-    {
-      "Hash": 1956775468,
-      "GlobalName": "@str_1956775468",
-      "Content": "]",
-      "ByteLength": 1
-    },
-    {
-      "Hash": 1961285842,
-      "GlobalName": "@str_1961285842",
-      "Content": "|",
-      "ByteLength": 1
-    },
-    {
-      "Hash": 1990635992,
-      "GlobalName": "@str_1990635992",
-      "Content": "\u003C=",
-      "ByteLength": 2
-    },
-    {
-      "Hash": 1993828245,
-      "GlobalName": "@str_1993828245",
-      "Content": "i16",
-      "ByteLength": 3
-    },
-    {
-      "Hash": 1996547465,
-      "GlobalName": "@str_1996547465",
-      "Content": "u32",
-      "ByteLength": 3
-    },
-    {
-      "Hash": 2002366067,
-      "GlobalName": "@str_2002366067",
-      "Content": "bool",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 2052952369,
-      "GlobalName": "@str_2052952369",
-      "Content": "offset-mismatch",
-      "ByteLength": 15
-    },
-    {
-      "Hash": 2054345413,
-      "GlobalName": "@str_2054345413",
-      "Content": "unknown-tag",
-      "ByteLength": 11
-    },
-    {
-      "Hash": 2063448904,
-      "GlobalName": "@str_2063448904",
-      "Content": "stack: RLIMIT_STACK default soft limit 8 MiB (setrlimit(2)); 16-byte alignment, System V AMD64 ABI 3.2.2",
-      "ByteLength": 104
-    },
-    {
-      "Hash": 2073226608,
-      "GlobalName": "@str_2073226608",
-      "Content": "munmap",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 2090602209,
-      "GlobalName": "@str_2090602209",
-      "Content": "# BAREWire memory map: ",
-      "ByteLength": 23
-    },
-    {
-      "Hash": 2090706342,
-      "GlobalName": "@str_2090706342",
-      "Content": "duplicate-enum-value",
-      "ByteLength": 20
-    },
-    {
-      "Hash": 2102316827,
-      "GlobalName": "@str_2102316827",
-      "Content": "endianness",
-      "ByteLength": 10
-    },
-    {
-      "Hash": 2118364234,
-      "GlobalName": "@str_2118364234",
-      "Content": "write-bound",
-      "ByteLength": 11
-    },
-    {
-      "Hash": 2120919592,
-      "GlobalName": "@str_2120919592",
-      "Content": "stack",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 2129767853,
-      "GlobalName": "@str_2129767853",
-      "Content": "surface",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 2137823065,
-      "GlobalName": "@str_2137823065",
-      "Content": "writes at most count bytes from buf and returns the number written or a negative errno",
-      "ByteLength": 86
-    },
-    {
-      "Hash": 2154593896,
-      "GlobalName": "@str_2154593896",
-      "Content": ", at most ",
-      "ByteLength": 10
-    },
-    {
-      "Hash": 2156561968,
-      "GlobalName": "@str_2156561968",
-      "Content": "\u0027 is declared more than once",
-      "ByteLength": 28
-    },
-    {
-      "Hash": 2176516030,
-      "GlobalName": "@str_2176516030",
-      "Content": "u16",
-      "ByteLength": 3
-    },
-    {
-      "Hash": 2180268816,
-      "GlobalName": "@str_2180268816",
-      "Content": "bss",
-      "ByteLength": 3
-    },
-    {
-      "Hash": 2228137708,
-      "GlobalName": "@str_2228137708",
-      "Content": "/",
-      "ByteLength": 1
-    },
-    {
-      "Hash": 2258116128,
-      "GlobalName": "@str_2258116128",
-      "Content": " \u0027",
-      "ByteLength": 2
-    },
-    {
-      "Hash": 2281181325,
-      "GlobalName": "@str_2281181325",
-      "Content": "CWE-131",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 2286773822,
-      "GlobalName": "@str_2286773822",
-      "Content": "persistent-store",
-      "ByteLength": 16
-    },
-    {
-      "Hash": 2293078801,
-      "GlobalName": "@str_2293078801",
-      "Content": "scope",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 2298694272,
-      "GlobalName": "@str_2298694272",
-      "Content": "port",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 2302116386,
-      "GlobalName": "@str_2302116386",
-      "Content": "global-path",
-      "ByteLength": 11
-    },
-    {
-      "Hash": 2309221039,
-      "GlobalName": "@str_2309221039",
-      "Content": "_",
-      "ByteLength": 1
-    },
-    {
-      "Hash": 2311975027,
-      "GlobalName": "@str_2311975027",
-      "Content": "read-bound",
-      "ByteLength": 10
-    },
-    {
-      "Hash": 2325889665,
-      "GlobalName": "@str_2325889665",
-      "Content": "unknown representation ",
-      "ByteLength": 23
-    },
-    {
-      "Hash": 2329012549,
-      "GlobalName": "@str_2329012549",
-      "Content": "_start",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 2334557282,
-      "GlobalName": "@str_2334557282",
-      "Content": "(set-logic ",
-      "ByteLength": 11
-    },
-    {
-      "Hash": 2340440560,
-      "GlobalName": "@str_2340440560",
-      "Content": "map kind declared on a space that is not a map",
-      "ByteLength": 46
-    },
-    {
-      "Hash": 2340497173,
-      "GlobalName": "@str_2340497173",
-      "Content": " declares alignment ",
-      "ByteLength": 20
-    },
-    {
-      "Hash": 2350105220,
-      "GlobalName": "@str_2350105220",
-      "Content": "(reset)",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 2358549027,
-      "GlobalName": "@str_2358549027",
-      "Content": "isa-level",
-      "ByteLength": 9
-    },
-    {
-      "Hash": 2361947587,
-      "GlobalName": "@str_2361947587",
-      "Content": "Hello",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 2374542278,
-      "GlobalName": "@str_2374542278",
-      "Content": "signature",
-      "ByteLength": 9
-    },
-    {
-      "Hash": 2377983683,
-      "GlobalName": "@str_2377983683",
-      "Content": " source=",
-      "ByteLength": 8
-    },
-    {
-      "Hash": 2392821039,
-      "GlobalName": "@str_2392821039",
-      "Content": "logic",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 2405027655,
-      "GlobalName": "@str_2405027655",
-      "Content": "syscall-number",
-      "ByteLength": 14
-    },
-    {
-      "Hash": 2408392688,
-      "GlobalName": "@str_2408392688",
-      "Content": "-",
-      "ByteLength": 1
-    },
-    {
-      "Hash": 2428570590,
-      "GlobalName": "@str_2428570590",
-      "Content": "str",
-      "ByteLength": 3
-    },
-    {
-      "Hash": 2436178486,
-      "GlobalName": "@str_2436178486",
-      "Content": "negative-limit",
-      "ByteLength": 14
-    },
-    {
-      "Hash": 2456953166,
-      "GlobalName": "@str_2456953166",
-      "Content": "hash",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 2466781530,
-      "GlobalName": "@str_2466781530",
-      "Content": "unknown-space",
-      "ByteLength": 13
-    },
-    {
-      "Hash": 2470780538,
-      "GlobalName": "@str_2470780538",
-      "Content": "delimited framing declares no delimiter byte (0..255): ",
-      "ByteLength": 55
-    },
-    {
-      "Hash": 2485491461,
-      "GlobalName": "@str_2485491461",
-      "Content": "stream",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 2486852853,
-      "GlobalName": "@str_2486852853",
-      "Content": "i32",
-      "ByteLength": 3
-    },
-    {
-      "Hash": 2491396015,
-      "GlobalName": "@str_2491396015",
-      "Content": "lifetime",
-      "ByteLength": 8
-    },
-    {
-      "Hash": 2499973826,
-      "GlobalName": "@str_2499973826",
-      "Content": "\n",
-      "ByteLength": 1
-    },
-    {
-      "Hash": 2505853407,
-      "GlobalName": "@str_2505853407",
-      "Content": "\u0027 is not a tag the vocabulary names",
-      "ByteLength": 35
-    },
-    {
-      "Hash": 2507235079,
-      "GlobalName": "@str_2507235079",
-      "Content": "linux",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 2512634230,
-      "GlobalName": "@str_2512634230",
-      "Content": "websocket unit: WebSocket/Server.clef MaxFrameSize",
-      "ByteLength": 50
-    },
-    {
-      "Hash": 2522946373,
-      "GlobalName": "@str_2522946373",
-      "Content": "duplicate-name",
-      "ByteLength": 14
-    },
-    {
-      "Hash": 2525398922,
-      "GlobalName": "@str_2525398922",
-      "Content": "system-control",
-      "ByteLength": 14
-    },
-    {
-      "Hash": 2533488698,
-      "GlobalName": "@str_2533488698",
-      "Content": "helper-number",
-      "ByteLength": 13
-    },
-    {
-      "Hash": 2570880251,
-      "GlobalName": "@str_2570880251",
-      "Content": "duplicate-tag",
-      "ByteLength": 13
-    },
-    {
-      "Hash": 2583499432,
-      "GlobalName": "@str_2583499432",
-      "Content": "231",
-      "ByteLength": 3
-    },
-    {
-      "Hash": 2587965819,
-      "GlobalName": "@str_2587965819",
-      "Content": ",",
-      "ByteLength": 1
-    },
-    {
-      "Hash": 2596482540,
-      "GlobalName": "@str_2596482540",
-      "Content": "runtime",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 2598963222,
-      "GlobalName": "@str_2598963222",
-      "Content": "(!llvm.struct\u003C(ptr, i64)\u003E) -\u003E f64",
-      "ByteLength": 33
-    },
-    {
-      "Hash": 2607512153,
-      "GlobalName": "@str_2607512153",
-      "Content": "\u003E",
-      "ByteLength": 1
-    },
-    {
-      "Hash": 2609524781,
-      "GlobalName": "@str_2609524781",
-      "Content": "aarch64",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 2611263169,
-      "GlobalName": "@str_2611263169",
-      "Content": "buffer names space \u0027",
-      "ByteLength": 20
-    },
-    {
-      "Hash": 2624092248,
-      "GlobalName": "@str_2624092248",
-      "Content": "bvsub",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 2628832827,
-      "GlobalName": "@str_2628832827",
-      "Content": "package-pin",
-      "ByteLength": 11
-    },
-    {
-      "Hash": 2630386467,
-      "GlobalName": "@str_2630386467",
-      "Content": "undefined-root",
-      "ByteLength": 14
-    },
-    {
-      "Hash": 2632498241,
-      "GlobalName": "@str_2632498241",
-      "Content": "registers",
-      "ByteLength": 9
-    },
-    {
-      "Hash": 2644733169,
-      "GlobalName": "@str_2644733169",
-      "Content": "Linux x86-64 (libc)",
-      "ByteLength": 19
-    },
-    {
-      "Hash": 2648836651,
-      "GlobalName": "@str_2648836651",
-      "Content": "access",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 2654625346,
-      "GlobalName": "@str_2654625346",
-      "Content": "instruction-budget",
-      "ByteLength": 18
-    },
-    {
-      "Hash": 2657508342,
-      "GlobalName": "@str_2657508342",
-      "Content": "ordered",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 2659877795,
-      "GlobalName": "@str_2659877795",
-      "Content": "fidelity_parse_float",
-      "ByteLength": 20
-    },
-    {
-      "Hash": 2673864895,
-      "GlobalName": "@str_2673864895",
-      "Content": "!",
-      "ByteLength": 1
-    },
-    {
-      "Hash": 2675526581,
-      "GlobalName": "@str_2675526581",
-      "Content": "(!llvm.struct\u003C(ptr, i64)\u003E, i8) -\u003E i1",
-      "ByteLength": 36
-    },
-    {
-      "Hash": 2675844583,
-      "GlobalName": "@str_2675844583",
-      "Content": "empty-enum",
-      "ByteLength": 10
-    },
-    {
-      "Hash": 2680753191,
-      "GlobalName": "@str_2680753191",
-      "Content": " bytes",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 2681565325,
-      "GlobalName": "@str_2681565325",
-      "Content": "poll",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 2683154347,
-      "GlobalName": "@str_2683154347",
-      "Content": " | ",
-      "ByteLength": 3
-    },
-    {
-      "Hash": 2687725229,
-      "GlobalName": "@str_2687725229",
-      "Content": "session",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 2692374413,
-      "GlobalName": "@str_2692374413",
-      "Content": "maxunit",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 2711409395,
-      "GlobalName": "@str_2711409395",
-      "Content": "declared size differs from the natural size ",
-      "ByteLength": 44
-    },
-    {
-      "Hash": 2716642249,
-      "GlobalName": "@str_2716642249",
-      "Content": "the capacity of its space ",
-      "ByteLength": 26
-    },
-    {
-      "Hash": 2740291222,
-      "GlobalName": "@str_2740291222",
-      "Content": "f64",
-      "ByteLength": 3
-    },
-    {
-      "Hash": 2770498074,
-      "GlobalName": "@str_2770498074",
-      "Content": "the ",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 2776521299,
-      "GlobalName": "@str_2776521299",
-      "Content": "__ARRAY_SIZE_TYPE__",
-      "ByteLength": 19
-    },
-    {
-      "Hash": 2778257786,
-      "GlobalName": "@str_2778257786",
-      "Content": "capacity_",
-      "ByteLength": 9
-    },
-    {
-      "Hash": 2778776640,
-      "GlobalName": "@str_2778776640",
+      "Hash": 5506554,
+      "GlobalName": "@str_5506554",
       "Content": "buffer on shared space ",
       "ByteLength": 23
     },
     {
-      "Hash": 2805774451,
-      "GlobalName": "@str_2805774451",
-      "Content": "bind",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 2819213664,
-      "GlobalName": "@str_2819213664",
-      "Content": "CWE-125",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 2823129539,
-      "GlobalName": "@str_2823129539",
-      "Content": "invalid-slot",
-      "ByteLength": 12
-    },
-    {
-      "Hash": 2825478871,
-      "GlobalName": "@str_2825478871",
-      "Content": "space granularity is not a power of two: ",
-      "ByteLength": 41
-    },
-    {
-      "Hash": 2828419464,
-      "GlobalName": "@str_2828419464",
-      "Content": "obligation ",
-      "ByteLength": 11
-    },
-    {
-      "Hash": 2839066187,
-      "GlobalName": "@str_2839066187",
-      "Content": "",
-      "ByteLength": 0
-    },
-    {
-      "Hash": 2844624041,
-      "GlobalName": "@str_2844624041",
-      "Content": "little",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 2845834134,
-      "GlobalName": "@str_2845834134",
-      "Content": "section budgets: one page each, confirmed against HelloProof targets/helloworld (readelf -SW)",
-      "ByteLength": 93
-    },
-    {
-      "Hash": 2846165737,
-      "GlobalName": "@str_2846165737",
-      "Content": "fits_",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 2857081342,
-      "GlobalName": "@str_2857081342",
-      "Content": "field begins inside the preceding field, which ends at ",
-      "ByteLength": 55
-    },
-    {
-      "Hash": 2904412325,
-      "GlobalName": "@str_2904412325",
-      "Content": "pcie",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 2921104770,
-      "GlobalName": "@str_2921104770",
-      "Content": " has a layout with a pointer field",
-      "ByteLength": 34
-    },
-    {
-      "Hash": 2925394063,
-      "GlobalName": "@str_2925394063",
-      "Content": " : ",
-      "ByteLength": 3
-    },
-    {
-      "Hash": 2935693120,
-      "GlobalName": "@str_2935693120",
-      "Content": "mmap",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 2940209359,
-      "GlobalName": "@str_2940209359",
-      "Content": "invalid-map-key-type",
-      "ByteLength": 20
-    },
-    {
-      "Hash": 2951027596,
-      "GlobalName": "@str_2951027596",
-      "Content": "until",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 2954502710,
-      "GlobalName": "@str_2954502710",
-      "Content": "endian",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 2955090341,
-      "GlobalName": "@str_2955090341",
-      "Content": "text",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 3018825184,
-      "GlobalName": "@str_3018825184",
-      "Content": "ipc",
-      "ByteLength": 3
-    },
-    {
-      "Hash": 3022994389,
-      "GlobalName": "@str_3022994389",
-      "Content": "invalid-fixed-length",
-      "ByteLength": 20
-    },
-    {
-      "Hash": 3033192543,
-      "GlobalName": "@str_3033192543",
-      "Content": "space",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 3043572756,
-      "GlobalName": "@str_3043572756",
-      "Content": "u8",
-      "ByteLength": 2
-    },
-    {
-      "Hash": 3053696151,
-      "GlobalName": "@str_3053696151",
-      "Content": "input_copy_bound_",
-      "ByteLength": 17
-    },
-    {
-      "Hash": 3056726712,
-      "GlobalName": "@str_3056726712",
-      "Content": "wo",
-      "ByteLength": 2
-    },
-    {
-      "Hash": 3064036067,
-      "GlobalName": "@str_3064036067",
-      "Content": "(declare-const a (_ BitVec 64))",
-      "ByteLength": 31
-    },
-    {
-      "Hash": 3092758655,
-      "GlobalName": "@str_3092758655",
-      "Content": "(declare-const r Int)",
-      "ByteLength": 21
-    },
-    {
-      "Hash": 3094132688,
-      "GlobalName": "@str_3094132688",
-      "Content": "activehigh",
-      "ByteLength": 10
-    },
-    {
-      "Hash": 3097362573,
-      "GlobalName": "@str_3097362573",
-      "Content": "dma",
-      "ByteLength": 3
-    },
-    {
-      "Hash": 3097992581,
-      "GlobalName": "@str_3097992581",
-      "Content": "fidelity_parse_int",
-      "ByteLength": 18
-    },
-    {
-      "Hash": 3103678694,
-      "GlobalName": "@str_3103678694",
-      "Content": "non-positive-capacity",
-      "ByteLength": 21
-    },
-    {
-      "Hash": 3115742967,
-      "GlobalName": "@str_3115742967",
-      "Content": "pins",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 3120686731,
-      "GlobalName": "@str_3120686731",
-      "Content": "since",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 3129994180,
-      "GlobalName": "@str_3129994180",
-      "Content": "cpu-linux-x86_64",
-      "ByteLength": 16
-    },
-    {
-      "Hash": 3143383180,
-      "GlobalName": "@str_3143383180",
-      "Content": " bytes) fits one unit of transport ",
-      "ByteLength": 35
-    },
-    {
-      "Hash": 3150252306,
-      "GlobalName": "@str_3150252306",
-      "Content": "space ",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 3154567520,
-      "GlobalName": "@str_3154567520",
-      "Content": "range-minus-one-leq",
-      "ByteLength": 19
-    },
-    {
-      "Hash": 3168934658,
-      "GlobalName": "@str_3168934658",
-      "Content": ", ",
-      "ByteLength": 2
-    },
-    {
-      "Hash": 3171716459,
-      "GlobalName": "@str_3171716459",
-      "Content": "size-mismatch",
-      "ByteLength": 13
-    },
-    {
-      "Hash": 3178245419,
-      "GlobalName": "@str_3178245419",
-      "Content": "base",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 3199985691,
-      "GlobalName": "@str_3199985691",
-      "Content": "address",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 3202650635,
-      "GlobalName": "@str_3202650635",
-      "Content": "exit_group",
-      "ByteLength": 10
-    },
-    {
-      "Hash": 3202773023,
-      "GlobalName": "@str_3202773023",
-      "Content": " Int)",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 3202969125,
-      "GlobalName": "@str_3202969125",
-      "Content": "(- r 1)",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 3209051796,
-      "GlobalName": "@str_3209051796",
-      "Content": " until ",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 3220770206,
-      "GlobalName": "@str_3220770206",
-      "Content": "type ",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 3223952457,
-      "GlobalName": "@str_3223952457",
-      "Content": "map",
-      "ByteLength": 3
-    },
-    {
-      "Hash": 3226260442,
-      "GlobalName": "@str_3226260442",
-      "Content": "socket",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 3246919552,
-      "GlobalName": "@str_3246919552",
-      "Content": "buffer schema of ",
-      "ByteLength": 17
-    },
-    {
-      "Hash": 3273575733,
-      "GlobalName": "@str_3273575733",
-      "Content": " }",
-      "ByteLength": 2
-    },
-    {
-      "Hash": 3297904125,
-      "GlobalName": "@str_3297904125",
-      "Content": "duplicate-case-type",
-      "ByteLength": 19
-    },
-    {
-      "Hash": 3311324872,
-      "GlobalName": "@str_3311324872",
-      "Content": "errno-convention",
-      "ByteLength": 16
-    },
-    {
-      "Hash": 3312155570,
-      "GlobalName": "@str_3312155570",
-      "Content": "backward",
-      "ByteLength": 8
-    },
-    {
-      "Hash": 3314628105,
-      "GlobalName": "@str_3314628105",
-      "Content": "declared base ",
-      "ByteLength": 14
-    },
-    {
-      "Hash": 3315927288,
-      "GlobalName": "@str_3315927288",
-      "Content": "the capacity ",
-      "ByteLength": 13
-    },
-    {
-      "Hash": 3322724389,
-      "GlobalName": "@str_3322724389",
-      "Content": "i386-sysv",
-      "ByteLength": 9
-    },
-    {
-      "Hash": 3344876397,
-      "GlobalName": "@str_3344876397",
-      "Content": " unexplained bytes before the field; natural offset is ",
-      "ByteLength": 55
-    },
-    {
-      "Hash": 3346858705,
-      "GlobalName": "@str_3346858705",
-      "Content": "\u003E[",
-      "ByteLength": 2
-    },
-    {
-      "Hash": 3348701161,
-      "GlobalName": "@str_3348701161",
-      "Content": "distributed-ram",
+      "Hash": 22605426,
+      "GlobalName": "@str_22605426",
+      "Content": "buffer-capacity",
       "ByteLength": 15
     },
     {
-      "Hash": 3367145344,
-      "GlobalName": "@str_3367145344",
-      "Content": "data[",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 3370586160,
-      "GlobalName": "@str_3370586160",
-      "Content": "schema",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 3381284821,
-      "GlobalName": "@str_3381284821",
-      "Content": "clock",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 3394651717,
-      "GlobalName": "@str_3394651717",
-      "Content": "per-cpu-hash",
-      "ByteLength": 12
-    },
-    {
-      "Hash": 3406124242,
-      "GlobalName": "@str_3406124242",
-      "Content": "brk",
-      "ByteLength": 3
-    },
-    {
-      "Hash": 3408657402,
-      "GlobalName": "@str_3408657402",
-      "Content": "\u002B",
-      "ByteLength": 1
-    },
-    {
-      "Hash": 3411628560,
-      "GlobalName": "@str_3411628560",
-      "Content": "ccm",
-      "ByteLength": 3
-    },
-    {
-      "Hash": 3412319939,
-      "GlobalName": "@str_3412319939",
-      "Content": "invalid-void-usage",
-      "ByteLength": 18
-    },
-    {
-      "Hash": 3413536000,
-      "GlobalName": "@str_3413536000",
-      "Content": "flash",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 3415976057,
-      "GlobalName": "@str_3415976057",
-      "Content": "=",
-      "ByteLength": 1
-    },
-    {
-      "Hash": 3427745316,
-      "GlobalName": "@str_3427745316",
-      "Content": "length-prefixed",
-      "ByteLength": 15
-    },
-    {
-      "Hash": 3436368821,
-      "GlobalName": "@str_3436368821",
-      "Content": "# ",
-      "ByteLength": 2
-    },
-    {
-      "Hash": 3469038271,
-      "GlobalName": "@str_3469038271",
-      "Content": "symbol",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 3489078899,
-      "GlobalName": "@str_3489078899",
-      "Content": "wait4",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 3494121565,
-      "GlobalName": "@str_3494121565",
-      "Content": "persistent",
-      "ByteLength": 10
-    },
-    {
-      "Hash": 3513976530,
-      "GlobalName": "@str_3513976530",
-      "Content": "\n\n",
-      "ByteLength": 2
-    },
-    {
-      "Hash": 3529780551,
-      "GlobalName": "@str_3529780551",
-      "Content": " Bool)",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 3540353740,
-      "GlobalName": "@str_3540353740",
-      "Content": "arm-aapcs",
-      "ByteLength": 9
-    },
-    {
-      "Hash": 3554128685,
-      "GlobalName": "@str_3554128685",
-      "Content": "the count handed to the reader of ",
-      "ByteLength": 34
-    },
-    {
-      "Hash": 3562387477,
-      "GlobalName": "@str_3562387477",
-      "Content": "void",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 3573329285,
-      "GlobalName": "@str_3573329285",
-      "Content": "heap: TASK_SIZE_MAX for 4-level paging, arch/x86/include/asm/page_64_types.h, with RLIMIT_DATA unlimited",
-      "ByteLength": 104
-    },
-    {
-      "Hash": 3589889306,
-      "GlobalName": "@str_3589889306",
-      "Content": "location",
-      "ByteLength": 8
-    },
-    {
-      "Hash": 3599584405,
-      "GlobalName": "@str_3599584405",
-      "Content": "pipe",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 3610664128,
-      "GlobalName": "@str_3610664128",
-      "Content": " expected ",
-      "ByteLength": 10
-    },
-    {
-      "Hash": 3611847846,
-      "GlobalName": "@str_3611847846",
-      "Content": "linker-placed code; one-page budget confirmed against the ELF R E segment",
-      "ByteLength": 73
-    },
-    {
-      "Hash": 3611871251,
-      "GlobalName": "@str_3611871251",
-      "Content": "unknown-endpoint",
-      "ByteLength": 16
-    },
-    {
-      "Hash": 3625483807,
-      "GlobalName": "@str_3625483807",
-      "Content": "no findings",
-      "ByteLength": 11
-    },
-    {
-      "Hash": 3630874254,
-      "GlobalName": "@str_3630874254",
-      "Content": "}",
-      "ByteLength": 1
-    },
-    {
-      "Hash": 3635600754,
-      "GlobalName": "@str_3635600754",
-      "Content": " declares capacity ",
-      "ByteLength": 19
-    },
-    {
-      "Hash": 3643643203,
-      "GlobalName": "@str_3643643203",
-      "Content": "  default",
-      "ByteLength": 9
-    },
-    {
-      "Hash": 3651346671,
-      "GlobalName": "@str_3651346671",
-      "Content": " \u003E 0)",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 3663211487,
-      "GlobalName": "@str_3663211487",
-      "Content": "input-copy-bound",
-      "ByteLength": 16
-    },
-    {
-      "Hash": 3664070978,
-      "GlobalName": "@str_3664070978",
-      "Content": "space-alignment",
-      "ByteLength": 15
-    },
-    {
-      "Hash": 3667659773,
-      "GlobalName": "@str_3667659773",
-      "Content": "assumed",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 3673730618,
-      "GlobalName": "@str_3673730618",
-      "Content": "script-message",
-      "ByteLength": 14
-    },
-    {
-      "Hash": 3680241914,
-      "GlobalName": "@str_3680241914",
-      "Content": " kind=",
-      "ByteLength": 6
-    },
-    {
-      "Hash": 3713052357,
-      "GlobalName": "@str_3713052357",
-      "Content": "arena",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 3715429562,
-      "GlobalName": "@str_3715429562",
-      "Content": "zero-initialised data; one-page budget",
-      "ByteLength": 38
-    },
-    {
-      "Hash": 3729069037,
-      "GlobalName": "@str_3729069037",
-      "Content": "empty-name",
-      "ByteLength": 10
-    },
-    {
-      "Hash": 3736662602,
-      "GlobalName": "@str_3736662602",
-      "Content": " (",
-      "ByteLength": 2
-    },
-    {
-      "Hash": 3751176018,
-      "GlobalName": "@str_3751176018",
-      "Content": "leq",
-      "ByteLength": 3
-    },
-    {
-      "Hash": 3755675178,
-      "GlobalName": "@str_3755675178",
-      "Content": "; substrate ",
-      "ByteLength": 12
-    },
-    {
-      "Hash": 3755808414,
-      "GlobalName": "@str_3755808414",
-      "Content": "lru-hash",
-      "ByteLength": 8
-    },
-    {
-      "Hash": 3758598176,
-      "GlobalName": "@str_3758598176",
-      "Content": "# note ",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 3759432421,
-      "GlobalName": "@str_3759432421",
-      "Content": "11",
-      "ByteLength": 2
-    },
-    {
-      "Hash": 3765300836,
-      "GlobalName": "@str_3765300836",
-      "Content": "optional\u003C",
-      "ByteLength": 9
-    },
-    {
-      "Hash": 3778412717,
-      "GlobalName": "@str_3778412717",
-      "Content": "misaligned",
-      "ByteLength": 10
-    },
-    {
-      "Hash": 3796110585,
-      "GlobalName": "@str_3796110585",
-      "Content": "power-of-two",
-      "ByteLength": 12
-    },
-    {
-      "Hash": 3809088152,
-      "GlobalName": "@str_3809088152",
-      "Content": "int",
-      "ByteLength": 3
-    },
-    {
-      "Hash": 3827285432,
-      "GlobalName": "@str_3827285432",
-      "Content": "endpoint of ",
-      "ByteLength": 12
-    },
-    {
-      "Hash": 3839962838,
-      "GlobalName": "@str_3839962838",
-      "Content": "QF_BV",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 3844719495,
-      "GlobalName": "@str_3844719495",
-      "Content": "write",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 3847217330,
-      "GlobalName": "@str_3847217330",
-      "Content": " declares a positive capacity (",
-      "ByteLength": 31
-    },
-    {
-      "Hash": 3852804308,
-      "GlobalName": "@str_3852804308",
-      "Content": "value",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 3871567606,
-      "GlobalName": "@str_3871567606",
-      "Content": "(",
-      "ByteLength": 1
-    },
-    {
-      "Hash": 3877181888,
-      "GlobalName": "@str_3877181888",
-      "Content": "))",
-      "ByteLength": 2
-    },
-    {
-      "Hash": 3884518613,
-      "GlobalName": "@str_3884518613",
-      "Content": "ring",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 3907078067,
-      "GlobalName": "@str_3907078067",
-      "Content": "item",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 3913949591,
-      "GlobalName": "@str_3913949591",
-      "Content": "case",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 3923447765,
-      "GlobalName": "@str_3923447765",
-      "Content": "transport",
-      "ByteLength": 9
-    },
-    {
-      "Hash": 3939308304,
-      "GlobalName": "@str_3939308304",
+      "Hash": 24429018,
+      "GlobalName": "@str_24429018",
       "Content": " refs=",
       "ByteLength": 6
     },
     {
-      "Hash": 3940181135,
-      "GlobalName": "@str_3940181135",
-      "Content": "sysv-amd64",
-      "ByteLength": 10
+      "Hash": 36148394,
+      "GlobalName": "@str_36148394",
+      "Content": "length-prefixed",
+      "ByteLength": 15
     },
     {
-      "Hash": 3943753933,
-      "GlobalName": "@str_3943753933",
-      "Content": "getsockopt",
-      "ByteLength": 10
-    },
-    {
-      "Hash": 3960368516,
-      "GlobalName": "@str_3960368516",
-      "Content": "down",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 3977345426,
-      "GlobalName": "@str_3977345426",
-      "Content": "consoleReadln",
-      "ByteLength": 13
-    },
-    {
-      "Hash": 3978526426,
-      "GlobalName": "@str_3978526426",
-      "Content": "rx",
-      "ByteLength": 2
-    },
-    {
-      "Hash": 4005663936,
-      "GlobalName": "@str_4005663936",
-      "Content": "view-backed",
-      "ByteLength": 11
-    },
-    {
-      "Hash": 4015377319,
-      "GlobalName": "@str_4015377319",
-      "Content": "kind",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 4020137341,
-      "GlobalName": "@str_4020137341",
-      "Content": "delimiter",
-      "ByteLength": 9
-    },
-    {
-      "Hash": 4025799209,
-      "GlobalName": "@str_4025799209",
-      "Content": "ro",
-      "ByteLength": 2
-    },
-    {
-      "Hash": 4029109530,
-      "GlobalName": "@str_4029109530",
-      "Content": "refs",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 4038896335,
-      "GlobalName": "@str_4038896335",
-      "Content": "transport rate and largest unit must be zero (undeclared) or positive",
-      "ByteLength": 69
-    },
-    {
-      "Hash": 4054851968,
-      "GlobalName": "@str_4054851968",
-      "Content": "i64",
-      "ByteLength": 3
-    },
-    {
-      "Hash": 4056927795,
-      "GlobalName": "@str_4056927795",
-      "Content": "core",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 4066597981,
-      "GlobalName": "@str_4066597981",
-      "Content": "\nfunc.func @fidelity_parse_float(%str: !llvm.struct\u003C(ptr, i64)\u003E) -\u003E f64 {\n  // Extract pointer and length\n  %ptr = llvm.extractvalue %str[0] : !llvm.struct\u003C(ptr, i64)\u003E\n  %len = llvm.extractvalue %str[1] : !llvm.struct\u003C(ptr, i64)\u003E\n  \n  // Constants\n  %c0_i64 = arith.constant 0 : i64\n  %c1_i64 = arith.constant 1 : i64\n  %c10_i64 = arith.constant 10 : i64\n  %c48 = arith.constant 48 : i64       // \u00270\u0027\n  %c45 = arith.constant 45 : i8        // \u0027-\u0027\n  %c46 = arith.constant 46 : i8        // \u0027.\u0027\n  %c0_f64 = arith.constant 0.0 : f64\n  %c10_f64 = arith.constant 10.0 : f64\n  \n  // Check if first char is \u0027-\u0027\n  %first_char = llvm.load %ptr : !llvm.ptr -\u003E i8\n  %is_neg = arith.cmpi eq, %first_char, %c45 : i8\n  %start_pos = arith.select %is_neg, %c1_i64, %c0_i64 : i64\n  \n  // Parse integer part (before decimal point)\n  // State: (value: i64, pos: i64)\n  %int_result:2 = scf.while (%val = %c0_i64, %pos = %start_pos) : (i64, i64) -\u003E (i64, i64) {\n    %in_bounds = arith.cmpi slt, %pos, %len : i64\n    %char_ptr = llvm.getelementptr %ptr[%pos] : (!llvm.ptr, i64) -\u003E !llvm.ptr, i8\n    %char = llvm.load %char_ptr : !llvm.ptr -\u003E i8\n    %not_dot = arith.cmpi ne, %char, %c46 : i8\n    %continue = arith.andi %in_bounds, %not_dot : i1\n    scf.condition(%continue) %val, %pos : i64, i64\n  } do {\n  ^bb0(%val_arg: i64, %pos_arg: i64):\n    %char_ptr = llvm.getelementptr %ptr[%pos_arg] : (!llvm.ptr, i64) -\u003E !llvm.ptr, i8\n    %char = llvm.load %char_ptr : !llvm.ptr -\u003E i8\n    %char_i64 = arith.extui %char : i8 to i64\n    %digit = arith.subi %char_i64, %c48 : i64\n    %val_times_10 = arith.muli %val_arg, %c10_i64 : i64\n    %new_val = arith.addi %val_times_10, %digit : i64\n    %new_pos = arith.addi %pos_arg, %c1_i64 : i64\n    scf.yield %new_val, %new_pos : i64, i64\n  }\n  \n  // Convert integer part to float\n  %int_f64 = arith.sitofp %int_result#0 : i64 to f64\n  \n  // Check if we have decimal point\n  %has_decimal = arith.cmpi slt, %int_result#1, %len : i64\n  \n  // Parse fractional part if present\n  %frac_start = arith.addi %int_result#1, %c1_i64 : i64  // Skip the \u0027.\u0027\n  \n  // State: (frac_value: f64, divisor: f64, pos: i64)\n  %frac_result:3 = scf.while (%frac = %c0_f64, %div = %c1_f64, %pos = %frac_start) : (f64, f64, i64) -\u003E (f64, f64, i64) {\n    %in_bounds = arith.cmpi slt, %pos, %len : i64\n    %continue = arith.andi %has_decimal, %in_bounds : i1\n    scf.condition(%continue) %frac, %div, %pos : f64, f64, i64\n  } do {\n  ^bb0(%frac_arg: f64, %div_arg: f64, %pos_arg: i64):\n    %char_ptr = llvm.getelementptr %ptr[%pos_arg] : (!llvm.ptr, i64) -\u003E !llvm.ptr, i8\n    %char = llvm.load %char_ptr : !llvm.ptr -\u003E i8\n    %char_i64 = arith.extui %char : i8 to i64\n    %digit_i64 = arith.subi %char_i64, %c48 : i64\n    %digit_f64 = arith.sitofp %digit_i64 : i64 to f64\n    \n    // new_div = div * 10\n    %new_div = arith.mulf %div_arg, %c10_f64 : f64\n    // frac = frac \u002B digit / new_div\n    %scaled_digit = arith.divf %digit_f64, %new_div : f64\n    %new_frac = arith.addf %frac_arg, %scaled_digit : f64\n    \n    %new_pos = arith.addi %pos_arg, %c1_i64 : i64\n    scf.yield %new_frac, %new_div, %new_pos : f64, f64, i64\n  }\n  \n  // Combine integer and fractional parts\n  %combined = arith.addf %int_f64, %frac_result#0 : f64\n  \n  // Apply sign\n  %negated = arith.negf %combined : f64\n  %final = arith.select %is_neg, %negated, %combined : f64\n  \n  return %final : f64\n}\n",
-      "ByteLength": 3358
-    },
-    {
-      "Hash": 4077783057,
-      "GlobalName": "@str_4077783057",
-      "Content": "  clock",
+      "Hash": 40299290,
+      "GlobalName": "@str_40299290",
+      "Content": "# note ",
       "ByteLength": 7
     },
     {
-      "Hash": 4089378749,
-      "GlobalName": "@str_4089378749",
-      "Content": "overlapping-spaces",
-      "ByteLength": 18
+      "Hash": 41044717,
+      "GlobalName": "@str_41044717",
+      "Content": "wasm32",
+      "ByteLength": 6
     },
     {
-      "Hash": 4092196626,
-      "GlobalName": "@str_4092196626",
-      "Content": "true",
-      "ByteLength": 4
+      "Hash": 59585436,
+      "GlobalName": "@str_59585436",
+      "Content": "munmap",
+      "ByteLength": 6
     },
     {
-      "Hash": 4094398921,
-      "GlobalName": "@str_4094398921",
-      "Content": "false",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 4098664508,
-      "GlobalName": "@str_4098664508",
-      "Content": "list\u003C",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 4120730065,
-      "GlobalName": "@str_4120730065",
-      "Content": "non-positive-frequency",
-      "ByteLength": 22
-    },
-    {
-      "Hash": 4123514507,
-      "GlobalName": "@str_4123514507",
-      "Content": "mapkind",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 4134249932,
-      "GlobalName": "@str_4134249932",
-      "Content": "space-limit",
-      "ByteLength": 11
-    },
-    {
-      "Hash": 4154238520,
-      "GlobalName": "@str_4154238520",
-      "Content": ")",
-      "ByteLength": 1
-    },
-    {
-      "Hash": 4154675581,
-      "GlobalName": "@str_4154675581",
-      "Content": " at ",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 4157863598,
-      "GlobalName": "@str_4157863598",
-      "Content": "syscall numbers: Syscalls.clef, arch/x86/entry/syscalls/syscall_64.tbl",
-      "ByteLength": 70
-    },
-    {
-      "Hash": 4192445233,
-      "GlobalName": "@str_4192445233",
-      "Content": "missing-delimiter",
-      "ByteLength": 17
-    },
-    {
-      "Hash": 4192917312,
-      "GlobalName": "@str_4192917312",
-      "Content": "(not ",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 4194139846,
-      "GlobalName": "@str_4194139846",
-      "Content": "RLIMIT_STACK default soft limit; SysV AMD64 16-byte alignment",
-      "ByteLength": 61
-    },
-    {
-      "Hash": 4196417464,
-      "GlobalName": "@str_4196417464",
-      "Content": ": ORIGIN =",
-      "ByteLength": 10
-    },
-    {
-      "Hash": 4196662478,
-      "GlobalName": "@str_4196662478",
-      "Content": "close",
-      "ByteLength": 5
-    },
-    {
-      "Hash": 4202207914,
-      "GlobalName": "@str_4202207914",
-      "Content": "ring-buffer",
-      "ByteLength": 11
-    },
-    {
-      "Hash": 4217307405,
-      "GlobalName": "@str_4217307405",
-      "Content": "os",
-      "ByteLength": 2
-    },
-    {
-      "Hash": 4220865190,
-      "GlobalName": "@str_4220865190",
-      "Content": "zero-count",
-      "ByteLength": 10
-    },
-    {
-      "Hash": 4233765404,
-      "GlobalName": "@str_4233765404",
-      "Content": "pointer",
-      "ByteLength": 7
-    },
-    {
-      "Hash": 4238404355,
-      "GlobalName": "@str_4238404355",
-      "Content": "duplicate-enum-name",
-      "ByteLength": 19
-    },
-    {
-      "Hash": 4242172002,
-      "GlobalName": "@str_4242172002",
-      "Content": "hibernating",
-      "ByteLength": 11
-    },
-    {
-      "Hash": 4258826917,
-      "GlobalName": "@str_4258826917",
-      "Content": "space capacity is not positive: ",
-      "ByteLength": 32
-    },
-    {
-      "Hash": 4267831113,
-      "GlobalName": "@str_4267831113",
-      "Content": "arch",
-      "ByteLength": 4
-    },
-    {
-      "Hash": 4269685605,
-      "GlobalName": "@str_4269685605",
-      "Content": "peripheral",
-      "ByteLength": 10
-    },
-    {
-      "Hash": 4270197741,
-      "GlobalName": "@str_4270197741",
+      "Hash": 60083724,
+      "GlobalName": "@str_60083724",
       "Content": "rodata",
       "ByteLength": 6
     },
     {
-      "Hash": 4281019618,
-      "GlobalName": "@str_4281019618",
-      "Content": "fork",
+      "Hash": 63108577,
+      "GlobalName": "@str_63108577",
+      "Content": "ring",
       "ByteLength": 4
     },
     {
-      "Hash": 4281762599,
-      "GlobalName": "@str_4281762599",
-      "Content": "consoleReadln capacity: Console.READLINE_CAPACITY in Console.clef",
-      "ByteLength": 65
+      "Hash": 71026051,
+      "GlobalName": "@str_71026051",
+      "Content": "\u003E\u003C",
+      "ByteLength": 2
     },
     {
-      "Hash": 4282143386,
-      "GlobalName": "@str_4282143386",
-      "Content": "none",
-      "ByteLength": 4
+      "Hash": 78417717,
+      "GlobalName": "@str_78417717",
+      "Content": "forward",
+      "ByteLength": 7
     },
     {
-      "Hash": 4284233842,
-      "GlobalName": "@str_4284233842",
-      "Content": " = ",
+      "Hash": 82463210,
+      "GlobalName": "@str_82463210",
+      "Content": "duplicate-type-name",
+      "ByteLength": 19
+    },
+    {
+      "Hash": 92737887,
+      "GlobalName": "@str_92737887",
+      "Content": "empty-name",
+      "ByteLength": 10
+    },
+    {
+      "Hash": 97754752,
+      "GlobalName": "@str_97754752",
+      "Content": "offset-mismatch",
+      "ByteLength": 15
+    },
+    {
+      "Hash": 112143791,
+      "GlobalName": "@str_112143791",
+      "Content": " actual ",
+      "ByteLength": 8
+    },
+    {
+      "Hash": 122431197,
+      "GlobalName": "@str_122431197",
+      "Content": "stream",
+      "ByteLength": 6
+    },
+    {
+      "Hash": 137380484,
+      "GlobalName": "@str_137380484",
+      "Content": "map",
       "ByteLength": 3
     },
     {
-      "Hash": 4291560447,
-      "GlobalName": "@str_4291560447",
+      "Hash": 139820885,
+      "GlobalName": "@str_139820885",
+      "Content": " expected ",
+      "ByteLength": 10
+    },
+    {
+      "Hash": 150185138,
+      "GlobalName": "@str_150185138",
+      "Content": "power-of-two",
+      "ByteLength": 12
+    },
+    {
+      "Hash": 177417917,
+      "GlobalName": "@str_177417917",
+      "Content": "declared base ",
+      "ByteLength": 14
+    },
+    {
+      "Hash": 180482683,
+      "GlobalName": "@str_180482683",
+      "Content": "bvand",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 189173200,
+      "GlobalName": "@str_189173200",
+      "Content": "negative-rate",
+      "ByteLength": 13
+    },
+    {
+      "Hash": 195976031,
+      "GlobalName": "@str_195976031",
+      "Content": "\u0027, which is not declared",
+      "ByteLength": 24
+    },
+    {
+      "Hash": 204516791,
+      "GlobalName": "@str_204516791",
+      "Content": "\nfunc.func @fidelity_parse_float(%str: !llvm.struct\u003C(ptr, i64)\u003E) -\u003E f64 {\n  // Extract pointer and length\n  %ptr = llvm.extractvalue %str[0] : !llvm.struct\u003C(ptr, i64)\u003E\n  %len = llvm.extractvalue %str[1] : !llvm.struct\u003C(ptr, i64)\u003E\n  \n  // Constants\n  %c0_i64 = arith.constant 0 : i64\n  %c1_i64 = arith.constant 1 : i64\n  %c10_i64 = arith.constant 10 : i64\n  %c48 = arith.constant 48 : i64       // \u00270\u0027\n  %c45 = arith.constant 45 : i8        // \u0027-\u0027\n  %c46 = arith.constant 46 : i8        // \u0027.\u0027\n  %c0_f64 = arith.constant 0.0 : f64\n  %c10_f64 = arith.constant 10.0 : f64\n  \n  // Check if first char is \u0027-\u0027\n  %first_char = llvm.load %ptr : !llvm.ptr -\u003E i8\n  %is_neg = arith.cmpi eq, %first_char, %c45 : i8\n  %start_pos = arith.select %is_neg, %c1_i64, %c0_i64 : i64\n  \n  // Parse integer part (before decimal point)\n  // State: (value: i64, pos: i64)\n  %int_result:2 = scf.while (%val = %c0_i64, %pos = %start_pos) : (i64, i64) -\u003E (i64, i64) {\n    %in_bounds = arith.cmpi slt, %pos, %len : i64\n    %char_ptr = llvm.getelementptr %ptr[%pos] : (!llvm.ptr, i64) -\u003E !llvm.ptr, i8\n    %char = llvm.load %char_ptr : !llvm.ptr -\u003E i8\n    %not_dot = arith.cmpi ne, %char, %c46 : i8\n    %continue = arith.andi %in_bounds, %not_dot : i1\n    scf.condition(%continue) %val, %pos : i64, i64\n  } do {\n  ^bb0(%val_arg: i64, %pos_arg: i64):\n    %char_ptr = llvm.getelementptr %ptr[%pos_arg] : (!llvm.ptr, i64) -\u003E !llvm.ptr, i8\n    %char = llvm.load %char_ptr : !llvm.ptr -\u003E i8\n    %char_i64 = arith.extui %char : i8 to i64\n    %digit = arith.subi %char_i64, %c48 : i64\n    %val_times_10 = arith.muli %val_arg, %c10_i64 : i64\n    %new_val = arith.addi %val_times_10, %digit : i64\n    %new_pos = arith.addi %pos_arg, %c1_i64 : i64\n    scf.yield %new_val, %new_pos : i64, i64\n  }\n  \n  // Convert integer part to float\n  %int_f64 = arith.sitofp %int_result#0 : i64 to f64\n  \n  // Check if we have decimal point\n  %has_decimal = arith.cmpi slt, %int_result#1, %len : i64\n  \n  // Parse fractional part if present\n  %frac_start = arith.addi %int_result#1, %c1_i64 : i64  // Skip the \u0027.\u0027\n  \n  // State: (frac_value: f64, divisor: f64, pos: i64)\n  %frac_result:3 = scf.while (%frac = %c0_f64, %div = %c1_f64, %pos = %frac_start) : (f64, f64, i64) -\u003E (f64, f64, i64) {\n    %in_bounds = arith.cmpi slt, %pos, %len : i64\n    %continue = arith.andi %has_decimal, %in_bounds : i1\n    scf.condition(%continue) %frac, %div, %pos : f64, f64, i64\n  } do {\n  ^bb0(%frac_arg: f64, %div_arg: f64, %pos_arg: i64):\n    %char_ptr = llvm.getelementptr %ptr[%pos_arg] : (!llvm.ptr, i64) -\u003E !llvm.ptr, i8\n    %char = llvm.load %char_ptr : !llvm.ptr -\u003E i8\n    %char_i64 = arith.extui %char : i8 to i64\n    %digit_i64 = arith.subi %char_i64, %c48 : i64\n    %digit_f64 = arith.sitofp %digit_i64 : i64 to f64\n    \n    // new_div = div * 10\n    %new_div = arith.mulf %div_arg, %c10_f64 : f64\n    // frac = frac \u002B digit / new_div\n    %scaled_digit = arith.divf %digit_f64, %new_div : f64\n    %new_frac = arith.addf %frac_arg, %scaled_digit : f64\n    \n    %new_pos = arith.addi %pos_arg, %c1_i64 : i64\n    scf.yield %new_frac, %new_div, %new_pos : f64, f64, i64\n  }\n  \n  // Combine integer and fractional parts\n  %combined = arith.addf %int_f64, %frac_result#0 : f64\n  \n  // Apply sign\n  %negated = arith.negf %combined : f64\n  %final = arith.select %is_neg, %negated, %combined : f64\n  \n  return %final : f64\n}\n",
+      "ByteLength": 3358
+    },
+    {
+      "Hash": 243319113,
+      "GlobalName": "@str_243319113",
+      "Content": "sysv-amd64",
+      "ByteLength": 10
+    },
+    {
+      "Hash": 250282984,
+      "GlobalName": "@str_250282984",
+      "Content": "(assert (\u003E= r 1))",
+      "ByteLength": 17
+    },
+    {
+      "Hash": 253995643,
+      "GlobalName": "@str_253995643",
+      "Content": "map kind",
+      "ByteLength": 8
+    },
+    {
+      "Hash": 255777390,
+      "GlobalName": "@str_255777390",
+      "Content": "connect",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 263304893,
+      "GlobalName": "@str_263304893",
+      "Content": "pointer",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 271213845,
+      "GlobalName": "@str_271213845",
+      "Content": "logic",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 276339463,
+      "GlobalName": "@str_276339463",
+      "Content": " of its space ",
+      "ByteLength": 14
+    },
+    {
+      "Hash": 278555878,
+      "GlobalName": "@str_278555878",
+      "Content": "heap",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 283525828,
+      "GlobalName": "@str_283525828",
+      "Content": "invalid-slot",
+      "ByteLength": 12
+    },
+    {
+      "Hash": 290553095,
+      "GlobalName": "@str_290553095",
+      "Content": " exceeds the capacity of its space: ",
+      "ByteLength": 36
+    },
+    {
+      "Hash": 336857090,
+      "GlobalName": "@str_336857090",
+      "Content": "space ",
+      "ByteLength": 6
+    },
+    {
+      "Hash": 339802768,
+      "GlobalName": "@str_339802768",
+      "Content": "data[",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 343876079,
+      "GlobalName": "@str_343876079",
+      "Content": "case",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 345073454,
+      "GlobalName": "@str_345073454",
+      "Content": "base-misaligned",
+      "ByteLength": 15
+    },
+    {
+      "Hash": 363876269,
+      "GlobalName": "@str_363876269",
+      "Content": "i16",
+      "ByteLength": 3
+    },
+    {
+      "Hash": 370947833,
+      "GlobalName": "@str_370947833",
+      "Content": "mapkind",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 373572610,
+      "GlobalName": "@str_373572610",
+      "Content": "persistence",
+      "ByteLength": 11
+    },
+    {
+      "Hash": 382158515,
+      "GlobalName": "@str_382158515",
+      "Content": "ccm",
+      "ByteLength": 3
+    },
+    {
+      "Hash": 391853060,
+      "GlobalName": "@str_391853060",
+      "Content": " ",
+      "ByteLength": 1
+    },
+    {
+      "Hash": 392251967,
+      "GlobalName": "@str_392251967",
+      "Content": "declared size differs from the natural size ",
+      "ByteLength": 44
+    },
+    {
+      "Hash": 399061940,
+      "GlobalName": "@str_399061940",
+      "Content": "the capacity ",
+      "ByteLength": 13
+    },
+    {
+      "Hash": 400075405,
+      "GlobalName": "@str_400075405",
+      "Content": ", which is not declared (taken as 0)",
+      "ByteLength": 36
+    },
+    {
+      "Hash": 400253468,
+      "GlobalName": "@str_400253468",
+      "Content": "=",
+      "ByteLength": 1
+    },
+    {
+      "Hash": 410855701,
+      "GlobalName": "@str_410855701",
+      "Content": "data",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 433056502,
+      "GlobalName": "@str_433056502",
+      "Content": "231",
+      "ByteLength": 3
+    },
+    {
+      "Hash": 438277741,
+      "GlobalName": "@str_438277741",
+      "Content": "delimiter",
+      "ByteLength": 9
+    },
+    {
+      "Hash": 447002162,
+      "GlobalName": "@str_447002162",
+      "Content": "teardown",
+      "ByteLength": 8
+    },
+    {
+      "Hash": 449563373,
+      "GlobalName": "@str_449563373",
+      "Content": "9",
+      "ByteLength": 1
+    },
+    {
+      "Hash": 460756292,
+      "GlobalName": "@str_460756292",
+      "Content": "inline count must be positive",
+      "ByteLength": 29
+    },
+    {
+      "Hash": 468516332,
+      "GlobalName": "@str_468516332",
+      "Content": "getsockopt",
+      "ByteLength": 10
+    },
+    {
+      "Hash": 471262124,
+      "GlobalName": "@str_471262124",
+      "Content": ": ORIGIN =",
+      "ByteLength": 10
+    },
+    {
+      "Hash": 475024781,
+      "GlobalName": "@str_475024781",
+      "Content": "zero-initialised data; one-page budget",
+      "ByteLength": 38
+    },
+    {
+      "Hash": 483163919,
+      "GlobalName": "@str_483163919",
+      "Content": "big",
+      "ByteLength": 3
+    },
+    {
+      "Hash": 489615054,
+      "GlobalName": "@str_489615054",
+      "Content": "/",
+      "ByteLength": 1
+    },
+    {
+      "Hash": 497478826,
+      "GlobalName": "@str_497478826",
+      "Content": "(!llvm.struct\u003C(ptr, i64)\u003E, i8) -\u003E i1",
+      "ByteLength": 36
+    },
+    {
+      "Hash": 498041657,
+      "GlobalName": "@str_498041657",
+      "Content": " has an empty name",
+      "ByteLength": 18
+    },
+    {
+      "Hash": 507094781,
+      "GlobalName": "@str_507094781",
+      "Content": " at ",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 513132466,
+      "GlobalName": "@str_513132466",
+      "Content": "map\u003C",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 519002555,
+      "GlobalName": "@str_519002555",
+      "Content": "  ",
+      "ByteLength": 2
+    },
+    {
+      "Hash": 528793769,
+      "GlobalName": "@str_528793769",
+      "Content": " unexplained bytes before the field; natural offset is ",
+      "ByteLength": 55
+    },
+    {
+      "Hash": 552060412,
+      "GlobalName": "@str_552060412",
+      "Content": "ipc",
+      "ByteLength": 3
+    },
+    {
+      "Hash": 555759613,
+      "GlobalName": "@str_555759613",
+      "Content": "os",
+      "ByteLength": 2
+    },
+    {
+      "Hash": 568531360,
+      "GlobalName": "@str_568531360",
+      "Content": "the count handed to the reader of ",
+      "ByteLength": 34
+    },
+    {
+      "Hash": 583891652,
+      "GlobalName": "@str_583891652",
+      "Content": "]",
+      "ByteLength": 1
+    },
+    {
+      "Hash": 588331771,
+      "GlobalName": "@str_588331771",
+      "Content": "bump discipline of docs/Arena_Design.md; caller-provided block",
+      "ByteLength": 62
+    },
+    {
+      "Hash": 591950614,
+      "GlobalName": "@str_591950614",
+      "Content": "buffer names space \u0027",
+      "ByteLength": 20
+    },
+    {
+      "Hash": 595641911,
+      "GlobalName": "@str_595641911",
+      "Content": "pread64",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 605612423,
+      "GlobalName": "@str_605612423",
+      "Content": "until",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 613898074,
+      "GlobalName": "@str_613898074",
+      "Content": "the ",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 626676576,
+      "GlobalName": "@str_626676576",
+      "Content": "item",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 644276976,
+      "GlobalName": "@str_644276976",
+      "Content": "read",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 647403211,
+      "GlobalName": "@str_647403211",
+      "Content": "align",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 653025278,
+      "GlobalName": "@str_653025278",
+      "Content": "scope",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 661640411,
+      "GlobalName": "@str_661640411",
+      "Content": "CPU",
+      "ByteLength": 3
+    },
+    {
+      "Hash": 666638424,
+      "GlobalName": "@str_666638424",
+      "Content": "volatile",
+      "ByteLength": 8
+    },
+    {
+      "Hash": 668810117,
+      "GlobalName": "@str_668810117",
+      "Content": "field begins inside the preceding field, which ends at ",
+      "ByteLength": 55
+    },
+    {
+      "Hash": 679843299,
+      "GlobalName": "@str_679843299",
+      "Content": "the capacity of its space ",
+      "ByteLength": 26
+    },
+    {
+      "Hash": 680930750,
+      "GlobalName": "@str_680930750",
+      "Content": "cpu",
+      "ByteLength": 3
+    },
+    {
+      "Hash": 681723520,
+      "GlobalName": "@str_681723520",
+      "Content": "input-buffer-bound",
+      "ByteLength": 18
+    },
+    {
+      "Hash": 709185197,
+      "GlobalName": "@str_709185197",
+      "Content": "invalid-void-usage",
+      "ByteLength": 18
+    },
+    {
+      "Hash": 709317493,
+      "GlobalName": "@str_709317493",
+      "Content": "core os",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 719292077,
+      "GlobalName": "@str_719292077",
+      "Content": "union { ",
+      "ByteLength": 8
+    },
+    {
+      "Hash": 729283796,
+      "GlobalName": "@str_729283796",
+      "Content": "disjoint",
+      "ByteLength": 8
+    },
+    {
+      "Hash": 731584857,
+      "GlobalName": "@str_731584857",
+      "Content": "(- r 1)",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 741225677,
+      "GlobalName": "@str_741225677",
+      "Content": "stack: RLIMIT_STACK default soft limit 8 MiB (setrlimit(2)); 16-byte alignment, System V AMD64 ABI 3.2.2",
+      "ByteLength": 104
+    },
+    {
+      "Hash": 745704585,
+      "GlobalName": "@str_745704585",
+      "Content": "reset",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 748410102,
+      "GlobalName": "@str_748410102",
+      "Content": "CWE-787",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 762868724,
+      "GlobalName": "@str_762868724",
+      "Content": "true",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 780277170,
+      "GlobalName": "@str_780277170",
+      "Content": "pins",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 787644566,
+      "GlobalName": "@str_787644566",
+      "Content": "space-limit",
+      "ByteLength": 11
+    },
+    {
+      "Hash": 813809532,
+      "GlobalName": "@str_813809532",
+      "Content": "(assert ",
+      "ByteLength": 8
+    },
+    {
+      "Hash": 825408419,
+      "GlobalName": "@str_825408419",
+      "Content": "str",
+      "ByteLength": 3
+    },
+    {
+      "Hash": 829043824,
+      "GlobalName": "@str_829043824",
+      "Content": "uart",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 837656591,
+      "GlobalName": "@str_837656591",
+      "Content": "triple",
+      "ByteLength": 6
+    },
+    {
+      "Hash": 860423419,
+      "GlobalName": "@str_860423419",
+      "Content": "zero-count",
+      "ByteLength": 10
+    },
+    {
+      "Hash": 877725898,
+      "GlobalName": "@str_877725898",
+      "Content": "empty-enum",
+      "ByteLength": 10
+    },
+    {
+      "Hash": 879418861,
+      "GlobalName": "@str_879418861",
+      "Content": "schema",
+      "ByteLength": 6
+    },
+    {
+      "Hash": 879922834,
+      "GlobalName": "@str_879922834",
+      "Content": "limit is negative: ",
+      "ByteLength": 19
+    },
+    {
+      "Hash": 885814391,
+      "GlobalName": "@str_885814391",
+      "Content": "_",
+      "ByteLength": 1
+    },
+    {
+      "Hash": 889051670,
+      "GlobalName": "@str_889051670",
+      "Content": "aarch64",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 892432926,
+      "GlobalName": "@str_892432926",
+      "Content": "(set-logic ",
+      "ByteLength": 11
+    },
+    {
+      "Hash": 892629588,
+      "GlobalName": "@str_892629588",
+      "Content": ",",
+      "ByteLength": 1
+    },
+    {
+      "Hash": 893168341,
+      "GlobalName": "@str_893168341",
+      "Content": "script-message",
+      "ByteLength": 14
+    },
+    {
+      "Hash": 895983513,
+      "GlobalName": "@str_895983513",
+      "Content": "enum { ",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 897722384,
+      "GlobalName": "@str_897722384",
+      "Content": " \u0027",
+      "ByteLength": 2
+    },
+    {
+      "Hash": 902276125,
+      "GlobalName": "@str_902276125",
+      "Content": "(not ",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 906802078,
+      "GlobalName": "@str_906802078",
+      "Content": "fits_",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 948339474,
+      "GlobalName": "@str_948339474",
+      "Content": "write",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 955547568,
+      "GlobalName": "@str_955547568",
+      "Content": "syscall",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 962059800,
+      "GlobalName": "@str_962059800",
+      "Content": "space granularity is not a power of two: ",
+      "ByteLength": 41
+    },
+    {
+      "Hash": 967523546,
+      "GlobalName": "@str_967523546",
+      "Content": "peripheral",
+      "ByteLength": 10
+    },
+    {
+      "Hash": 971002506,
+      "GlobalName": "@str_971002506",
+      "Content": "CWE-131",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 975882912,
+      "GlobalName": "@str_975882912",
+      "Content": ": ",
+      "ByteLength": 2
+    },
+    {
+      "Hash": 978849427,
+      "GlobalName": "@str_978849427",
+      "Content": "\u0027 is declared more than once",
+      "ByteLength": 28
+    },
+    {
+      "Hash": 979199171,
+      "GlobalName": "@str_979199171",
+      "Content": " declares capacity ",
+      "ByteLength": 19
+    },
+    {
+      "Hash": 987322398,
+      "GlobalName": "@str_987322398",
+      "Content": " alignment ",
+      "ByteLength": 11
+    },
+    {
+      "Hash": 993118362,
+      "GlobalName": "@str_993118362",
+      "Content": "u64",
+      "ByteLength": 3
+    },
+    {
+      "Hash": 1014768668,
+      "GlobalName": "@str_1014768668",
+      "Content": "# BAREWire memory map: ",
+      "ByteLength": 23
+    },
+    {
+      "Hash": 1040913371,
+      "GlobalName": "@str_1040913371",
+      "Content": "view-backed",
+      "ByteLength": 11
+    },
+    {
+      "Hash": 1042734228,
+      "GlobalName": "@str_1042734228",
+      "Content": "transport rate and largest unit must be zero (undeclared) or positive",
+      "ByteLength": 69
+    },
+    {
+      "Hash": 1042955978,
+      "GlobalName": "@str_1042955978",
+      "Content": "offset is not a multiple of the natural alignment ",
+      "ByteLength": 50
+    },
+    {
+      "Hash": 1073621339,
+      "GlobalName": "@str_1073621339",
+      "Content": "and",
+      "ByteLength": 3
+    },
+    {
+      "Hash": 1083462640,
+      "GlobalName": "@str_1083462640",
+      "Content": "), the trimmed copy of r - 1 bytes is within ",
+      "ByteLength": 45
+    },
+    {
+      "Hash": 1087060374,
+      "GlobalName": "@str_1087060374",
+      "Content": " is its declared capacity (",
+      "ByteLength": 27
+    },
+    {
+      "Hash": 1100367709,
+      "GlobalName": "@str_1100367709",
+      "Content": " Int)",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 1103771932,
+      "GlobalName": "@str_1103771932",
+      "Content": "invalid-tag",
+      "ByteLength": 11
+    },
+    {
+      "Hash": 1106682103,
+      "GlobalName": "@str_1106682103",
+      "Content": "spaces with declared bases overlap",
+      "ByteLength": 34
+    },
+    {
+      "Hash": 1111073327,
+      "GlobalName": "@str_1111073327",
+      "Content": "riscv64",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 1124377164,
+      "GlobalName": "@str_1124377164",
+      "Content": "setsockopt",
+      "ByteLength": 10
+    },
+    {
+      "Hash": 1172532823,
+      "GlobalName": "@str_1172532823",
+      "Content": "\n",
+      "ByteLength": 1
+    },
+    {
+      "Hash": 1179822689,
+      "GlobalName": "@str_1179822689",
+      "Content": "  endpoint",
+      "ByteLength": 10
+    },
+    {
+      "Hash": 1188230901,
+      "GlobalName": "@str_1188230901",
+      "Content": " until ",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 1190976003,
+      "GlobalName": "@str_1190976003",
+      "Content": "dynamic",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 1191926550,
+      "GlobalName": "@str_1191926550",
+      "Content": "lifecycle",
+      "ByteLength": 9
+    },
+    {
+      "Hash": 1207953273,
+      "GlobalName": "@str_1207953273",
+      "Content": "missing-delimiter",
+      "ByteLength": 17
+    },
+    {
+      "Hash": 1208989576,
+      "GlobalName": "@str_1208989576",
+      "Content": " Bool)",
+      "ByteLength": 6
+    },
+    {
+      "Hash": 1217929894,
+      "GlobalName": "@str_1217929894",
+      "Content": "(!llvm.struct\u003C(ptr, i64)\u003E) -\u003E f64",
+      "ByteLength": 33
+    },
+    {
+      "Hash": 1237122792,
+      "GlobalName": "@str_1237122792",
+      "Content": "websocket",
+      "ByteLength": 9
+    },
+    {
+      "Hash": 1240864274,
+      "GlobalName": "@str_1240864274",
+      "Content": "-",
+      "ByteLength": 1
+    },
+    {
+      "Hash": 1244983204,
+      "GlobalName": "@str_1244983204",
+      "Content": "fidelity_parse_int",
+      "ByteLength": 18
+    },
+    {
+      "Hash": 1256164090,
+      "GlobalName": "@str_1256164090",
+      "Content": "CWE-125",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 1257422333,
+      "GlobalName": "@str_1257422333",
+      "Content": "rx",
+      "ByteLength": 2
+    },
+    {
+      "Hash": 1287059103,
+      "GlobalName": "@str_1287059103",
+      "Content": "dma",
+      "ByteLength": 3
+    },
+    {
+      "Hash": 1293521007,
+      "GlobalName": "@str_1293521007",
+      "Content": "symbol",
+      "ByteLength": 6
+    },
+    {
+      "Hash": 1316055051,
+      "GlobalName": "@str_1316055051",
       "Content": "LENGTH = ",
       "ByteLength": 9
     },
     {
-      "Hash": 4294440498,
-      "GlobalName": "@str_4294440498",
+      "Hash": 1337153777,
+      "GlobalName": "@str_1337153777",
+      "Content": "exit",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 1339861542,
+      "GlobalName": "@str_1339861542",
+      "Content": "|",
+      "ByteLength": 1
+    },
+    {
+      "Hash": 1349001298,
+      "GlobalName": "@str_1349001298",
+      "Content": "none",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 1364884275,
+      "GlobalName": "@str_1364884275",
+      "Content": "incompatible",
+      "ByteLength": 12
+    },
+    {
+      "Hash": 1388832228,
+      "GlobalName": "@str_1388832228",
+      "Content": "gap",
+      "ByteLength": 3
+    },
+    {
+      "Hash": 1397040649,
+      "GlobalName": "@str_1397040649",
+      "Content": "no findings",
+      "ByteLength": 11
+    },
+    {
+      "Hash": 1397752514,
+      "GlobalName": "@str_1397752514",
+      "Content": " bytes)",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 1400527568,
+      "GlobalName": "@str_1400527568",
+      "Content": "invalid-primitive",
+      "ByteLength": 17
+    },
+    {
+      "Hash": 1414037028,
+      "GlobalName": "@str_1414037028",
+      "Content": "execve",
+      "ByteLength": 6
+    },
+    {
+      "Hash": 1414214478,
+      "GlobalName": "@str_1414214478",
+      "Content": "int",
+      "ByteLength": 3
+    },
+    {
+      "Hash": 1416576906,
+      "GlobalName": "@str_1416576906",
+      "Content": "w",
+      "ByteLength": 1
+    },
+    {
+      "Hash": 1419956402,
+      "GlobalName": "@str_1419956402",
+      "Content": "kind",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 1422165074,
+      "GlobalName": "@str_1422165074",
+      "Content": "u32",
+      "ByteLength": 3
+    },
+    {
+      "Hash": 1433628284,
+      "GlobalName": "@str_1433628284",
+      "Content": " is not a multiple of the declared alignment ",
+      "ByteLength": 45
+    },
+    {
+      "Hash": 1436674737,
+      "GlobalName": "@str_1436674737",
+      "Content": "(check-sat)",
+      "ByteLength": 11
+    },
+    {
+      "Hash": 1437901652,
+      "GlobalName": "@str_1437901652",
+      "Content": "since",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 1439077617,
+      "GlobalName": "@str_1439077617",
+      "Content": "f64",
+      "ByteLength": 3
+    },
+    {
+      "Hash": 1441265781,
+      "GlobalName": "@str_1441265781",
+      "Content": "trim",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 1449456622,
+      "GlobalName": "@str_1449456622",
+      "Content": "consoleReadln capacity: Console.READLINE_CAPACITY in Console.clef",
+      "ByteLength": 65
+    },
+    {
+      "Hash": 1465705845,
+      "GlobalName": "@str_1465705845",
+      "Content": " : ",
+      "ByteLength": 3
+    },
+    {
+      "Hash": 1476722593,
+      "GlobalName": "@str_1476722593",
+      "Content": "capacity",
+      "ByteLength": 8
+    },
+    {
+      "Hash": 1491889170,
+      "GlobalName": "@str_1491889170",
+      "Content": "Enter your name: ",
+      "ByteLength": 17
+    },
+    {
+      "Hash": 1496924468,
+      "GlobalName": "@str_1496924468",
+      "Content": "228",
+      "ByteLength": 3
+    },
+    {
+      "Hash": 1519245149,
+      "GlobalName": "@str_1519245149",
+      "Content": "buffer",
+      "ByteLength": 6
+    },
+    {
+      "Hash": 1522446888,
+      "GlobalName": "@str_1522446888",
+      "Content": "endian",
+      "ByteLength": 6
+    },
+    {
+      "Hash": 1529935450,
+      "GlobalName": "@str_1529935450",
+      "Content": "CWE-121",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 1532000059,
+      "GlobalName": "@str_1532000059",
+      "Content": "ring framing needs a positive slot that divides the capacity: ",
+      "ByteLength": 62
+    },
+    {
+      "Hash": 1533152096,
+      "GlobalName": "@str_1533152096",
+      "Content": "durable",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 1543886738,
+      "GlobalName": "@str_1543886738",
+      "Content": "i386-sysv",
+      "ByteLength": 9
+    },
+    {
+      "Hash": 1547033974,
+      "GlobalName": "@str_1547033974",
+      "Content": "; substrate ",
+      "ByteLength": 12
+    },
+    {
+      "Hash": 1554928976,
+      "GlobalName": "@str_1554928976",
+      "Content": "description",
+      "ByteLength": 11
+    },
+    {
+      "Hash": 1557165878,
+      "GlobalName": "@str_1557165878",
+      "Content": "ro",
+      "ByteLength": 2
+    },
+    {
+      "Hash": 1560136384,
+      "GlobalName": "@str_1560136384",
+      "Content": "entry",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 1561863447,
+      "GlobalName": "@str_1561863447",
+      "Content": "program",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 1567817950,
+      "GlobalName": "@str_1567817950",
+      "Content": "r",
+      "ByteLength": 1
+    },
+    {
+      "Hash": 1570431886,
+      "GlobalName": "@str_1570431886",
+      "Content": "arena",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 1572818831,
+      "GlobalName": "@str_1572818831",
+      "Content": "delimited",
+      "ByteLength": 9
+    },
+    {
+      "Hash": 1576847609,
+      "GlobalName": "@str_1576847609",
+      "Content": "buffer capacity is not positive: ",
+      "ByteLength": 33
+    },
+    {
+      "Hash": 1588653501,
+      "GlobalName": "@str_1588653501",
+      "Content": "word",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 1596812742,
+      "GlobalName": "@str_1596812742",
+      "Content": "lru-hash",
+      "ByteLength": 8
+    },
+    {
+      "Hash": 1601340376,
+      "GlobalName": "@str_1601340376",
+      "Content": "request",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 1604068735,
+      "GlobalName": "@str_1604068735",
+      "Content": "void",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 1611705974,
+      "GlobalName": "@str_1611705974",
+      "Content": "session",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 1616977464,
+      "GlobalName": "@str_1616977464",
+      "Content": "capped",
+      "ByteLength": 6
+    },
+    {
+      "Hash": 1634804987,
+      "GlobalName": "@str_1634804987",
+      "Content": "address",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 1645364532,
+      "GlobalName": "@str_1645364532",
+      "Content": " = ",
+      "ByteLength": 3
+    },
+    {
+      "Hash": 1663170331,
+      "GlobalName": "@str_1663170331",
+      "Content": "mprotect",
+      "ByteLength": 8
+    },
+    {
+      "Hash": 1663476129,
+      "GlobalName": "@str_1663476129",
+      "Content": ", at most the stack-bytes limit ",
+      "ByteLength": 32
+    },
+    {
+      "Hash": 1668996656,
+      "GlobalName": "@str_1668996656",
+      "Content": "bvsub",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 1675813424,
+      "GlobalName": "@str_1675813424",
+      "Content": "(declare-const r Int)",
+      "ByteLength": 21
+    },
+    {
+      "Hash": 1677552549,
+      "GlobalName": "@str_1677552549",
+      "Content": "libc",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 1695094970,
+      "GlobalName": "@str_1695094970",
+      "Content": " struct {",
+      "ByteLength": 9
+    },
+    {
+      "Hash": 1702403296,
+      "GlobalName": "@str_1702403296",
+      "Content": " bytes) fits one unit of transport ",
+      "ByteLength": 35
+    },
+    {
+      "Hash": 1708429217,
+      "GlobalName": "@str_1708429217",
+      "Content": "capacity_positive_",
+      "ByteLength": 18
+    },
+    {
+      "Hash": 1720877192,
+      "GlobalName": "@str_1720877192",
+      "Content": "RLIMIT_STACK default soft limit; SysV AMD64 16-byte alignment",
+      "ByteLength": 61
+    },
+    {
+      "Hash": 1729064876,
+      "GlobalName": "@str_1729064876",
+      "Content": "\u003E[",
+      "ByteLength": 2
+    },
+    {
+      "Hash": 1772218092,
+      "GlobalName": "@str_1772218092",
+      "Content": "; origin: ",
+      "ByteLength": 10
+    },
+    {
+      "Hash": 1776834535,
+      "GlobalName": "@str_1776834535",
+      "Content": "x86_64",
+      "ByteLength": 6
+    },
+    {
+      "Hash": 1791609508,
+      "GlobalName": "@str_1791609508",
+      "Content": "persistent",
+      "ByteLength": 10
+    },
+    {
+      "Hash": 1796189417,
+      "GlobalName": "@str_1796189417",
+      "Content": " logic=",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 1803041184,
+      "GlobalName": "@str_1803041184",
+      "Content": "stack",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 1812334688,
+      "GlobalName": "@str_1812334688",
+      "Content": "mmap",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 1812343807,
+      "GlobalName": "@str_1812343807",
+      "Content": "block-ram",
+      "ByteLength": 9
+    },
+    {
+      "Hash": 1857999502,
+      "GlobalName": "@str_1857999502",
+      "Content": "spaces",
+      "ByteLength": 6
+    },
+    {
+      "Hash": 1865366282,
+      "GlobalName": "@str_1865366282",
+      "Content": "positive",
+      "ByteLength": 8
+    },
+    {
+      "Hash": 1866814666,
+      "GlobalName": "@str_1866814666",
+      "Content": "duplicate-name",
+      "ByteLength": 14
+    },
+    {
+      "Hash": 1881924419,
+      "GlobalName": "@str_1881924419",
+      "Content": "instruction-budget",
+      "ByteLength": 18
+    },
+    {
+      "Hash": 1901188239,
+      "GlobalName": "@str_1901188239",
+      "Content": "wo",
+      "ByteLength": 2
+    },
+    {
+      "Hash": 1906715286,
+      "GlobalName": "@str_1906715286",
+      "Content": "word size in bits is not a power of two: ",
+      "ByteLength": 41
+    },
+    {
+      "Hash": 1912649034,
+      "GlobalName": "@str_1912649034",
+      "Content": ") occupy pairwise-disjoint address ranges",
+      "ByteLength": 41
+    },
+    {
+      "Hash": 1922171641,
+      "GlobalName": "@str_1922171641",
+      "Content": " contract",
+      "ByteLength": 9
+    },
+    {
+      "Hash": 1952394894,
+      "GlobalName": "@str_1952394894",
+      "Content": " (",
+      "ByteLength": 2
+    },
+    {
+      "Hash": 1981652462,
+      "GlobalName": "@str_1981652462",
+      "Content": " | ",
+      "ByteLength": 3
+    },
+    {
+      "Hash": 1989292576,
+      "GlobalName": "@str_1989292576",
+      "Content": "capacity-exceeds-space",
+      "ByteLength": 22
+    },
+    {
+      "Hash": 1990518721,
+      "GlobalName": "@str_1990518721",
+      "Content": "input_copy_bound_",
+      "ByteLength": 17
+    },
+    {
+      "Hash": 2001549525,
+      "GlobalName": "@str_2001549525",
+      "Content": "i64",
+      "ByteLength": 3
+    },
+    {
+      "Hash": 2012191834,
+      "GlobalName": "@str_2012191834",
+      "Content": "pipe",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 2039576635,
+      "GlobalName": "@str_2039576635",
+      "Content": "ordered",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 2049612443,
+      "GlobalName": "@str_2049612443",
+      "Content": "open",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 2067797481,
+      "GlobalName": "@str_2067797481",
+      "Content": "))",
+      "ByteLength": 2
+    },
+    {
+      "Hash": 2073395439,
+      "GlobalName": "@str_2073395439",
+      "Content": "surface",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 2078088702,
+      "GlobalName": "@str_2078088702",
+      "Content": "linker-placed initialised data; one-page budget",
+      "ByteLength": 47
+    },
+    {
+      "Hash": 2100202792,
+      "GlobalName": "@str_2100202792",
+      "Content": "global-path",
+      "ByteLength": 11
+    },
+    {
+      "Hash": 2106877256,
+      "GlobalName": "@str_2106877256",
+      "Content": "socket",
+      "ByteLength": 6
+    },
+    {
+      "Hash": 2109250934,
+      "GlobalName": "@str_2109250934",
+      "Content": "!",
+      "ByteLength": 1
+    },
+    {
+      "Hash": 2119933254,
+      "GlobalName": "@str_2119933254",
+      "Content": "syscalls",
+      "ByteLength": 8
+    },
+    {
+      "Hash": 2126740142,
+      "GlobalName": "@str_2126740142",
+      "Content": "empty-struct",
+      "ByteLength": 12
+    },
+    {
+      "Hash": 2128344202,
+      "GlobalName": "@str_2128344202",
+      "Content": "actor",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 2145707985,
+      "GlobalName": "@str_2145707985",
+      "Content": "(declare-const ",
+      "ByteLength": 15
+    },
+    {
+      "Hash": 2154878614,
+      "GlobalName": "@str_2154878614",
+      "Content": "brk/mmap memory; capacity is TASK_SIZE_MAX, the address-space ceiling",
+      "ByteLength": 69
+    },
+    {
+      "Hash": 2158276134,
+      "GlobalName": "@str_2158276134",
+      "Content": "read-bound",
+      "ByteLength": 10
+    },
+    {
+      "Hash": 2160533312,
+      "GlobalName": "@str_2160533312",
+      "Content": "host-api",
+      "ByteLength": 8
+    },
+    {
+      "Hash": 2177104281,
+      "GlobalName": "@str_2177104281",
+      "Content": "pwrite64",
+      "ByteLength": 8
+    },
+    {
+      "Hash": 2182164032,
+      "GlobalName": "@str_2182164032",
+      "Content": "11",
+      "ByteLength": 2
+    },
+    {
+      "Hash": 2191177102,
+      "GlobalName": "@str_2191177102",
+      "Content": "close",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 2193863016,
+      "GlobalName": "@str_2193863016",
+      "Content": "up",
+      "ByteLength": 2
+    },
+    {
+      "Hash": 2201940191,
+      "GlobalName": "@str_2201940191",
+      "Content": "duplicate-enum-name",
+      "ByteLength": 19
+    },
+    {
+      "Hash": 2204875178,
+      "GlobalName": "@str_2204875178",
+      "Content": "(declare-const a (_ BitVec 64))",
+      "ByteLength": 31
+    },
+    {
+      "Hash": 2205941366,
+      "GlobalName": "@str_2205941366",
+      "Content": "a",
+      "ByteLength": 1
+    },
+    {
+      "Hash": 2206012998,
+      "GlobalName": "@str_2206012998",
+      "Content": "ffi",
+      "ByteLength": 3
+    },
+    {
+      "Hash": 2208032172,
+      "GlobalName": "@str_2208032172",
+      "Content": "bit field does not fit a register of width ",
+      "ByteLength": 43
+    },
+    {
+      "Hash": 2209958504,
+      "GlobalName": "@str_2209958504",
+      "Content": "refs",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 2253147154,
+      "GlobalName": "@str_2253147154",
+      "Content": "bind",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 2258031867,
+      "GlobalName": "@str_2258031867",
+      "Content": "    ",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 2265759676,
+      "GlobalName": "@str_2265759676",
+      "Content": "}",
+      "ByteLength": 1
+    },
+    {
+      "Hash": 2275443880,
+      "GlobalName": "@str_2275443880",
+      "Content": "size-mismatch",
+      "ByteLength": 13
+    },
+    {
+      "Hash": 2277907674,
+      "GlobalName": "@str_2277907674",
+      "Content": "rw",
+      "ByteLength": 2
+    },
+    {
+      "Hash": 2282586926,
+      "GlobalName": "@str_2282586926",
+      "Content": "#x",
+      "ByteLength": 2
+    },
+    {
+      "Hash": 2283735367,
+      "GlobalName": "@str_2283735367",
+      "Content": "empty-union",
+      "ByteLength": 11
+    },
+    {
+      "Hash": 2293252647,
+      "GlobalName": "@str_2293252647",
+      "Content": "\u002B",
+      "ByteLength": 1
+    },
+    {
+      "Hash": 2308040586,
+      "GlobalName": "@str_2308040586",
+      "Content": " }",
+      "ByteLength": 2
+    },
+    {
+      "Hash": 2321563000,
+      "GlobalName": "@str_2321563000",
+      "Content": "i8",
+      "ByteLength": 2
+    },
+    {
+      "Hash": 2378834617,
+      "GlobalName": "@str_2378834617",
+      "Content": "0",
+      "ByteLength": 1
+    },
+    {
+      "Hash": 2419635686,
+      "GlobalName": "@str_2419635686",
+      "Content": " spaces with declared bases (",
+      "ByteLength": 29
+    },
+    {
+      "Hash": 2420537886,
+      "GlobalName": "@str_2420537886",
+      "Content": "_start",
+      "ByteLength": 6
+    },
+    {
+      "Hash": 2429942219,
+      "GlobalName": "@str_2429942219",
+      "Content": "text",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 2502968822,
+      "GlobalName": "@str_2502968822",
+      "Content": " kind=",
+      "ByteLength": 6
+    },
+    {
+      "Hash": 2511765301,
+      "GlobalName": "@str_2511765301",
+      "Content": "non-positive-capacity",
+      "ByteLength": 21
+    },
+    {
+      "Hash": 2530103242,
+      "GlobalName": "@str_2530103242",
+      "Content": "input-copy-bound",
+      "ByteLength": 16
+    },
+    {
+      "Hash": 2541016594,
+      "GlobalName": "@str_2541016594",
+      "Content": "core",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 2541207078,
+      "GlobalName": "@str_2541207078",
+      "Content": "core arch",
+      "ByteLength": 9
+    },
+    {
+      "Hash": 2545799096,
+      "GlobalName": "@str_2545799096",
+      "Content": " (1 \u003C= r \u003C= ",
+      "ByteLength": 12
+    },
+    {
+      "Hash": 2562575977,
+      "GlobalName": "@str_2562575977",
+      "Content": "space",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 2563816165,
+      "GlobalName": "@str_2563816165",
+      "Content": "false",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 2566285544,
+      "GlobalName": "@str_2566285544",
+      "Content": "pointer-in-shared-layout",
+      "ByteLength": 24
+    },
+    {
+      "Hash": 2573989136,
+      "GlobalName": "@str_2573989136",
+      "Content": ", a power of two",
+      "ByteLength": 16
+    },
+    {
+      "Hash": 2578188446,
+      "GlobalName": "@str_2578188446",
+      "Content": "poll",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 2582546111,
+      "GlobalName": "@str_2582546111",
+      "Content": "persistent-store",
+      "ByteLength": 16
+    },
+    {
+      "Hash": 2592334533,
+      "GlobalName": "@str_2592334533",
+      "Content": "key",
+      "ByteLength": 3
+    },
+    {
+      "Hash": 2592611705,
+      "GlobalName": "@str_2592611705",
+      "Content": "writes at most count bytes into buf and returns n with 0 \u003C= n \u003C= count; n = 0 is end of input; a negative return is an errno",
+      "ByteLength": 124
+    },
+    {
+      "Hash": 2605688769,
+      "GlobalName": "@str_2605688769",
+      "Content": "signature",
+      "ByteLength": 9
+    },
+    {
+      "Hash": 2616395585,
+      "GlobalName": "@str_2616395585",
+      "Content": "websocket unit: WebSocket/Server.clef MaxFrameSize",
+      "ByteLength": 50
+    },
+    {
+      "Hash": 2617305119,
+      "GlobalName": "@str_2617305119",
+      "Content": "framing",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 2627748590,
+      "GlobalName": "@str_2627748590",
+      "Content": "\u003C=",
+      "ByteLength": 2
+    },
+    {
+      "Hash": 2628408306,
+      "GlobalName": "@str_2628408306",
+      "Content": "\u0027 is not a tag the vocabulary names",
+      "ByteLength": 35
+    },
+    {
+      "Hash": 2658041242,
+      "GlobalName": "@str_2658041242",
+      "Content": "field is declared before the field preceding it",
+      "ByteLength": 47
+    },
+    {
+      "Hash": 2658078878,
+      "GlobalName": "@str_2658078878",
+      "Content": "(- ",
+      "ByteLength": 3
+    },
+    {
+      "Hash": 2664039427,
+      "GlobalName": "@str_2664039427",
+      "Content": "maxunit",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 2669592810,
+      "GlobalName": "@str_2669592810",
+      "Content": "leq",
+      "ByteLength": 3
+    },
+    {
+      "Hash": 2673751178,
+      "GlobalName": "@str_2673751178",
+      "Content": "rate",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 2686238095,
+      "GlobalName": "@str_2686238095",
+      "Content": "unknown-space",
+      "ByteLength": 13
+    },
+    {
+      "Hash": 2689173134,
+      "GlobalName": "@str_2689173134",
+      "Content": "invalid-fixed-length",
+      "ByteLength": 20
+    },
+    {
+      "Hash": 2698375635,
+      "GlobalName": "@str_2698375635",
+      "Content": "flash",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 2701464653,
+      "GlobalName": "@str_2701464653",
+      "Content": "uint",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 2706438027,
+      "GlobalName": "@str_2706438027",
+      "Content": "invalid-availability",
+      "ByteLength": 20
+    },
+    {
+      "Hash": 2707119443,
+      "GlobalName": "@str_2707119443",
+      "Content": "\n\n",
+      "ByteLength": 2
+    },
+    {
+      "Hash": 2707926050,
+      "GlobalName": "@str_2707926050",
+      "Content": ":",
+      "ByteLength": 1
+    },
+    {
+      "Hash": 2719442791,
+      "GlobalName": "@str_2719442791",
+      "Content": "\u0027, which no surface declares",
+      "ByteLength": 28
+    },
+    {
+      "Hash": 2723134925,
+      "GlobalName": "@str_2723134925",
+      "Content": "little",
+      "ByteLength": 6
+    },
+    {
+      "Hash": 2727488487,
+      "GlobalName": "@str_2727488487",
+      "Content": "fixed",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 2735022917,
+      "GlobalName": "@str_2735022917",
+      "Content": "agrees: size ",
+      "ByteLength": 13
+    },
+    {
+      "Hash": 2737012509,
+      "GlobalName": "@str_2737012509",
+      "Content": "lifetime",
+      "ByteLength": 8
+    },
+    {
+      "Hash": 2738962941,
+      "GlobalName": "@str_2738962941",
+      "Content": "space alignment is not a power of two: ",
+      "ByteLength": 39
+    },
+    {
+      "Hash": 2763272398,
+      "GlobalName": "@str_2763272398",
+      "Content": ", ",
+      "ByteLength": 2
+    },
+    {
+      "Hash": 2765197596,
+      "GlobalName": "@str_2765197596",
+      "Content": "QF_BV",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 2769274196,
+      "GlobalName": "@str_2769274196",
+      "Content": "isa-level",
+      "ByteLength": 9
+    },
+    {
+      "Hash": 2772799018,
+      "GlobalName": "@str_2772799018",
+      "Content": "obligation ",
+      "ByteLength": 11
+    },
+    {
+      "Hash": 2783177717,
+      "GlobalName": "@str_2783177717",
+      "Content": "transport-unit",
+      "ByteLength": 14
+    },
+    {
+      "Hash": 2789522640,
+      "GlobalName": "@str_2789522640",
+      "Content": "clock_nanosleep",
+      "ByteLength": 15
+    },
+    {
+      "Hash": 2804548372,
+      "GlobalName": "@str_2804548372",
+      "Content": "endpoint name is declared on another surface too; transports resolve endpoints by name",
+      "ByteLength": 86
+    },
+    {
+      "Hash": 2814526812,
+      "GlobalName": "@str_2814526812",
+      "Content": "ring-buffer",
+      "ByteLength": 11
+    },
+    {
+      "Hash": 2822582929,
+      "GlobalName": "@str_2822582929",
+      "Content": "# ",
+      "ByteLength": 2
+    },
+    {
+      "Hash": 2828694682,
+      "GlobalName": "@str_2828694682",
+      "Content": "granularity",
+      "ByteLength": 11
+    },
+    {
+      "Hash": 2836939304,
+      "GlobalName": "@str_2836939304",
+      "Content": ")",
+      "ByteLength": 1
+    },
+    {
+      "Hash": 2864140680,
+      "GlobalName": "@str_2864140680",
+      "Content": "heap: TASK_SIZE_MAX for 4-level paging, arch/x86/include/asm/page_64_types.h, with RLIMIT_DATA unlimited",
+      "ByteLength": 104
+    },
+    {
+      "Hash": 2870690706,
+      "GlobalName": "@str_2870690706",
+      "Content": "getpid",
+      "ByteLength": 6
+    },
+    {
+      "Hash": 2894713823,
+      "GlobalName": "@str_2894713823",
+      "Content": "buffer ",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 2908414207,
+      "GlobalName": "@str_2908414207",
+      "Content": "declared alignment differs from the natural alignment ",
+      "ByteLength": 54
+    },
+    {
+      "Hash": 2919529623,
+      "GlobalName": "@str_2919529623",
+      "Content": "syscall-number",
+      "ByteLength": 14
+    },
+    {
+      "Hash": 2923042567,
+      "GlobalName": "@str_2923042567",
+      "Content": "duplicate-tag",
+      "ByteLength": 13
+    },
+    {
+      "Hash": 2935161305,
+      "GlobalName": "@str_2935161305",
+      "Content": ", at most ",
+      "ByteLength": 10
+    },
+    {
+      "Hash": 2940668726,
+      "GlobalName": "@str_2940668726",
+      "Content": "(reset)",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 2943178231,
+      "GlobalName": "@str_2943178231",
+      "Content": "base",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 2948234643,
+      "GlobalName": "@str_2948234643",
+      "Content": "accept",
+      "ByteLength": 6
+    },
+    {
+      "Hash": 2964194335,
+      "GlobalName": "@str_2964194335",
+      "Content": "port",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 2988468782,
+      "GlobalName": "@str_2988468782",
+      "Content": "overlap",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 2989996331,
+      "GlobalName": "@str_2989996331",
+      "Content": " source=",
+      "ByteLength": 8
+    },
+    {
+      "Hash": 3019505085,
+      "GlobalName": "@str_3019505085",
+      "Content": "\nfunc.func @fidelity_string_contains_char(%str: !llvm.struct\u003C(ptr, i64)\u003E, %target: i8) -\u003E i1 {\n  %ptr = llvm.extractvalue %str[0] : !llvm.struct\u003C(ptr, i64)\u003E\n  %len = llvm.extractvalue %str[1] : !llvm.struct\u003C(ptr, i64)\u003E\n  \n  %c0 = arith.constant 0 : i64\n  %c1 = arith.constant 1 : i64\n  %false = arith.constant false\n  \n  // Search loop: state = (found: i1, pos: i64)\n  %result:2 = scf.while (%found = %false, %pos = %c0) : (i1, i64) -\u003E (i1, i64) {\n    %in_bounds = arith.cmpi slt, %pos, %len : i64\n    %not_found = arith.cmpi eq, %found, %false : i1\n    %continue = arith.andi %in_bounds, %not_found : i1\n    scf.condition(%continue) %found, %pos : i1, i64\n  } do {\n  ^bb0(%found_arg: i1, %pos_arg: i64):\n    %char_ptr = llvm.getelementptr %ptr[%pos_arg] : (!llvm.ptr, i64) -\u003E !llvm.ptr, i8\n    %char = llvm.load %char_ptr : !llvm.ptr -\u003E i8\n    %is_match = arith.cmpi eq, %char, %target : i8\n    %new_pos = arith.addi %pos_arg, %c1 : i64\n    scf.yield %is_match, %new_pos : i1, i64\n  }\n  \n  return %result#0 : i1\n}\n",
+      "ByteLength": 1015
+    },
+    {
+      "Hash": 3020529697,
+      "GlobalName": "@str_3020529697",
+      "Content": "  reset",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 3031981374,
+      "GlobalName": "@str_3031981374",
+      "Content": "arena: BAREWire docs/Arena_Design.md, the caller-provided 4096-byte scope arena",
+      "ByteLength": 79
+    },
+    {
+      "Hash": 3033484846,
+      "GlobalName": "@str_3033484846",
+      "Content": ".",
+      "ByteLength": 1
+    },
+    {
+      "Hash": 3039374725,
+      "GlobalName": "@str_3039374725",
+      "Content": "cyclic-type-reference",
+      "ByteLength": 21
+    },
+    {
+      "Hash": 3047336353,
+      "GlobalName": "@str_3047336353",
+      "Content": "range-minus-one-leq",
+      "ByteLength": 19
+    },
+    {
+      "Hash": 3052179518,
+      "GlobalName": "@str_3052179518",
+      "Content": "stack_within_limit_",
+      "ByteLength": 19
+    },
+    {
+      "Hash": 3058569736,
+      "GlobalName": "@str_3058569736",
+      "Content": "bool",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 3059176217,
+      "GlobalName": "@str_3059176217",
+      "Content": "(and ",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 3061924252,
+      "GlobalName": "@str_3061924252",
+      "Content": "misaligned",
+      "ByteLength": 10
+    },
+    {
+      "Hash": 3063283871,
+      "GlobalName": "@str_3063283871",
+      "Content": "space capacity is not positive: ",
+      "ByteLength": 32
+    },
+    {
+      "Hash": 3067272582,
+      "GlobalName": "@str_3067272582",
+      "Content": "negative-return",
+      "ByteLength": 15
+    },
+    {
+      "Hash": 3068595327,
+      "GlobalName": "@str_3068595327",
+      "Content": "struct { ",
+      "ByteLength": 9
+    },
+    {
+      "Hash": 3107219716,
+      "GlobalName": "@str_3107219716",
+      "Content": "f32",
+      "ByteLength": 3
+    },
+    {
+      "Hash": 3109681556,
+      "GlobalName": "@str_3109681556",
+      "Content": "slot",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 3119537201,
+      "GlobalName": "@str_3119537201",
+      "Content": "endianness",
+      "ByteLength": 10
+    },
+    {
+      "Hash": 3122802523,
+      "GlobalName": "@str_3122802523",
+      "Content": "unknown representation ",
+      "ByteLength": 23
+    },
+    {
+      "Hash": 3123877631,
+      "GlobalName": "@str_3123877631",
+      "Content": "wait4",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 3145833770,
+      "GlobalName": "@str_3145833770",
+      "Content": "clock_gettime",
+      "ByteLength": 13
+    },
+    {
+      "Hash": 3147623219,
+      "GlobalName": "@str_3147623219",
+      "Content": "array",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 3154568969,
+      "GlobalName": "@str_3154568969",
+      "Content": "arch",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 3157270834,
+      "GlobalName": "@str_3157270834",
+      "Content": "or",
+      "ByteLength": 2
+    },
+    {
+      "Hash": 3163537654,
+      "GlobalName": "@str_3163537654",
+      "Content": "\u003E",
+      "ByteLength": 1
+    },
+    {
+      "Hash": 3167700675,
+      "GlobalName": "@str_3167700675",
+      "Content": "delimited framing declares no delimiter byte (0..255): ",
+      "ByteLength": 55
+    },
+    {
+      "Hash": 3172209487,
+      "GlobalName": "@str_3172209487",
+      "Content": "linker-placed constants; one-page budget, 50 bytes used by HelloProof",
+      "ByteLength": 69
+    },
+    {
+      "Hash": 3173230688,
+      "GlobalName": "@str_3173230688",
+      "Content": "undefined-root",
+      "ByteLength": 14
+    },
+    {
+      "Hash": 3174894295,
+      "GlobalName": "@str_3174894295",
+      "Content": "Linux x86-64 (libc)",
+      "ByteLength": 19
+    },
+    {
+      "Hash": 3195608962,
+      "GlobalName": "@str_3195608962",
+      "Content": "hibernating",
+      "ByteLength": 11
+    },
+    {
+      "Hash": 3199155500,
+      "GlobalName": "@str_3199155500",
+      "Content": "clock frequency is not positive: ",
+      "ByteLength": 33
+    },
+    {
+      "Hash": 3200107876,
+      "GlobalName": "@str_3200107876",
+      "Content": "package-pin",
+      "ByteLength": 11
+    },
+    {
+      "Hash": 3207309130,
+      "GlobalName": "@str_3207309130",
+      "Content": "spaces_disjoint",
+      "ByteLength": 15
+    },
+    {
+      "Hash": 3221073352,
+      "GlobalName": "@str_3221073352",
+      "Content": "brk",
+      "ByteLength": 3
+    },
+    {
+      "Hash": 3221896965,
+      "GlobalName": "@str_3221896965",
+      "Content": " declares a positive capacity (",
+      "ByteLength": 31
+    },
+    {
+      "Hash": 3232269258,
+      "GlobalName": "@str_3232269258",
+      "Content": "undefined-type",
+      "ByteLength": 14
+    },
+    {
+      "Hash": 3243209736,
+      "GlobalName": "@str_3243209736",
+      "Content": "unknown-endpoint",
+      "ByteLength": 16
+    },
+    {
+      "Hash": 3243225727,
+      "GlobalName": "@str_3243225727",
+      "Content": "assumed",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 3255236307,
+      "GlobalName": "@str_3255236307",
+      "Content": "",
+      "ByteLength": 0
+    },
+    {
+      "Hash": 3255652504,
+      "GlobalName": "@str_3255652504",
+      "Content": "ethernet",
+      "ByteLength": 8
+    },
+    {
+      "Hash": 3256147506,
+      "GlobalName": "@str_3256147506",
+      "Content": "external",
+      "ByteLength": 8
+    },
+    {
+      "Hash": 3257014598,
+      "GlobalName": "@str_3257014598",
+      "Content": "errno-convention",
+      "ByteLength": 16
+    },
+    {
+      "Hash": 3275855123,
+      "GlobalName": "@str_3275855123",
+      "Content": "space-alignment",
+      "ByteLength": 15
+    },
+    {
+      "Hash": 3297500999,
+      "GlobalName": "@str_3297500999",
+      "Content": "arm-aapcs",
+      "ByteLength": 9
+    },
+    {
+      "Hash": 3303635454,
+      "GlobalName": "@str_3303635454",
+      "Content": "shared-memory",
+      "ByteLength": 13
+    },
+    {
+      "Hash": 3322339632,
+      "GlobalName": "@str_3322339632",
+      "Content": "writes at most count bytes from buf and returns the number written or a negative errno",
+      "ByteLength": 86
+    },
+    {
+      "Hash": 3339219144,
+      "GlobalName": "@str_3339219144",
+      "Content": "fidelity_string_contains_char",
+      "ByteLength": 29
+    },
+    {
+      "Hash": 3365679337,
+      "GlobalName": "@str_3365679337",
+      "Content": "buffer schema of ",
+      "ByteLength": 17
+    },
+    {
+      "Hash": 3373415531,
+      "GlobalName": "@str_3373415531",
+      "Content": "), so the reader writes at most the allocation the same declaration sizes (",
+      "ByteLength": 75
+    },
+    {
+      "Hash": 3380951530,
+      "GlobalName": "@str_3380951530",
+      "Content": "listen",
+      "ByteLength": 6
+    },
+    {
+      "Hash": 3438068454,
+      "GlobalName": "@str_3438068454",
+      "Content": "  clock",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 3451201457,
+      "GlobalName": "@str_3451201457",
+      "Content": "b_",
+      "ByteLength": 2
+    },
+    {
+      "Hash": 3454381650,
+      "GlobalName": "@str_3454381650",
+      "Content": "overlapping-spaces",
+      "ByteLength": 18
+    },
+    {
+      "Hash": 3473133362,
+      "GlobalName": "@str_3473133362",
+      "Content": "pcie",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 3479602836,
+      "GlobalName": "@str_3479602836",
+      "Content": "distributed-ram",
+      "ByteLength": 15
+    },
+    {
+      "Hash": 3493197219,
+      "GlobalName": "@str_3493197219",
+      "Content": "access",
+      "ByteLength": 6
+    },
+    {
+      "Hash": 3504594978,
+      "GlobalName": "@str_3504594978",
+      "Content": "unknown-repr",
+      "ByteLength": 12
+    },
+    {
+      "Hash": 3544731357,
+      "GlobalName": "@str_3544731357",
+      "Content": "u16",
+      "ByteLength": 3
+    },
+    {
+      "Hash": 3546739544,
+      "GlobalName": "@str_3546739544",
+      "Content": "alignment-not-power-of-two",
+      "ByteLength": 26
+    },
+    {
+      "Hash": 3559145907,
+      "GlobalName": "@str_3559145907",
+      "Content": "(!llvm.struct\u003C(ptr, i64)\u003E) -\u003E i64",
+      "ByteLength": 33
+    },
+    {
+      "Hash": 3561241352,
+      "GlobalName": "@str_3561241352",
+      "Content": "u8",
+      "ByteLength": 2
+    },
+    {
+      "Hash": 3579902402,
+      "GlobalName": "@str_3579902402",
+      "Content": "shutdown",
+      "ByteLength": 8
+    },
+    {
+      "Hash": 3585030808,
+      "GlobalName": "@str_3585030808",
+      "Content": "recvfrom",
+      "ByteLength": 8
+    },
+    {
+      "Hash": 3591865459,
+      "GlobalName": "@str_3591865459",
+      "Content": " bytes",
+      "ByteLength": 6
+    },
+    {
+      "Hash": 3607129358,
+      "GlobalName": "@str_3607129358",
+      "Content": "list\u003C",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 3609122824,
+      "GlobalName": "@str_3609122824",
+      "Content": "; ",
+      "ByteLength": 2
+    },
+    {
+      "Hash": 3611363629,
+      "GlobalName": "@str_3611363629",
+      "Content": "hash",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 3631793723,
+      "GlobalName": "@str_3631793723",
+      "Content": "i32",
+      "ByteLength": 3
+    },
+    {
+      "Hash": 3644885621,
+      "GlobalName": "@str_3644885621",
+      "Content": "unknown-tag",
+      "ByteLength": 11
+    },
+    {
+      "Hash": 3651023084,
+      "GlobalName": "@str_3651023084",
+      "Content": "alignment-mismatch",
+      "ByteLength": 18
+    },
+    {
+      "Hash": 3661527389,
+      "GlobalName": "@str_3661527389",
+      "Content": "(",
+      "ByteLength": 1
+    },
+    {
+      "Hash": 3675638950,
+      "GlobalName": "@str_3675638950",
+      "Content": "growth",
+      "ByteLength": 6
+    },
+    {
+      "Hash": 3691582640,
+      "GlobalName": "@str_3691582640",
+      "Content": "invalid-map-key-type",
+      "ByteLength": 20
+    },
+    {
+      "Hash": 3701936002,
+      "GlobalName": "@str_3701936002",
+      "Content": "endpoints",
+      "ByteLength": 9
+    },
+    {
+      "Hash": 3705650300,
+      "GlobalName": "@str_3705650300",
+      "Content": "registers",
+      "ByteLength": 9
+    },
+    {
+      "Hash": 3708449272,
+      "GlobalName": "@str_3708449272",
+      "Content": "lseek",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 3710480871,
+      "GlobalName": "@str_3710480871",
+      "Content": " has a layout with a pointer field",
+      "ByteLength": 34
+    },
+    {
+      "Hash": 3710503295,
+      "GlobalName": "@str_3710503295",
+      "Content": "consoleReadln",
+      "ByteLength": 13
+    },
+    {
+      "Hash": 3715228065,
+      "GlobalName": "@str_3715228065",
+      "Content": "neuron-state",
+      "ByteLength": 12
+    },
+    {
+      "Hash": 3716601760,
+      "GlobalName": "@str_3716601760",
+      "Content": "type ",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 3735257497,
+      "GlobalName": "@str_3735257497",
+      "Content": "{",
+      "ByteLength": 1
+    },
+    {
+      "Hash": 3740413942,
+      "GlobalName": "@str_3740413942",
+      "Content": "negative-limit",
+      "ByteLength": 14
+    },
+    {
+      "Hash": 3748622886,
+      "GlobalName": "@str_3748622886",
+      "Content": "nanosleep",
+      "ByteLength": 9
+    },
+    {
+      "Hash": 3751194804,
+      "GlobalName": "@str_3751194804",
+      "Content": "fidelity_parse_float",
+      "ByteLength": 20
+    },
+    {
+      "Hash": 3752856985,
+      "GlobalName": "@str_3752856985",
+      "Content": "hz",
+      "ByteLength": 2
+    },
+    {
+      "Hash": 3755133791,
+      "GlobalName": "@str_3755133791",
+      "Content": "invalid-enum-base",
+      "ByteLength": 17
+    },
+    {
+      "Hash": 3766350965,
+      "GlobalName": "@str_3766350965",
+      "Content": "sram",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 3770867966,
+      "GlobalName": "@str_3770867966",
+      "Content": "bitfield-out-of-range",
+      "ByteLength": 21
+    },
+    {
+      "Hash": 3772028391,
+      "GlobalName": "@str_3772028391",
+      "Content": "QF_LIA",
+      "ByteLength": 6
+    },
+    {
+      "Hash": 3774061279,
+      "GlobalName": "@str_3774061279",
+      "Content": "duplicate-field",
+      "ByteLength": 15
+    },
+    {
+      "Hash": 3788887994,
+      "GlobalName": "@str_3788887994",
+      "Content": "per-cpu-hash",
+      "ByteLength": 12
+    },
+    {
+      "Hash": 3798333379,
+      "GlobalName": "@str_3798333379",
+      "Content": "endpoint of ",
+      "ByteLength": 12
+    },
+    {
+      "Hash": 3816010607,
+      "GlobalName": "@str_3816010607",
+      "Content": "map kind declared on a space that is not a map",
+      "ByteLength": 46
+    },
+    {
+      "Hash": 3819790768,
+      "GlobalName": "@str_3819790768",
+      "Content": "(assert (not ",
+      "ByteLength": 13
+    },
+    {
+      "Hash": 3825683996,
+      "GlobalName": "@str_3825683996",
+      "Content": "consoleWrite",
+      "ByteLength": 12
+    },
+    {
+      "Hash": 3826816185,
+      "GlobalName": "@str_3826816185",
       "Content": "available since ",
       "ByteLength": 16
+    },
+    {
+      "Hash": 3839896887,
+      "GlobalName": "@str_3839896887",
+      "Content": "input_bound_",
+      "ByteLength": 12
+    },
+    {
+      "Hash": 3850988123,
+      "GlobalName": "@str_3850988123",
+      "Content": "linker-placed code; one-page budget confirmed against the ELF R E segment",
+      "ByteLength": 73
+    },
+    {
+      "Hash": 3853906583,
+      "GlobalName": "@str_3853906583",
+      "Content": "buffer capacity ",
+      "ByteLength": 16
+    },
+    {
+      "Hash": 3858827230,
+      "GlobalName": "@str_3858827230",
+      "Content": "MEMORY",
+      "ByteLength": 6
+    },
+    {
+      "Hash": 3859595406,
+      "GlobalName": "@str_3859595406",
+      "Content": "  default",
+      "ByteLength": 9
+    },
+    {
+      "Hash": 3881531671,
+      "GlobalName": "@str_3881531671",
+      "Content": "location",
+      "ByteLength": 8
+    },
+    {
+      "Hash": 3890301420,
+      "GlobalName": "@str_3890301420",
+      "Content": "memory-map-disjointness",
+      "ByteLength": 23
+    },
+    {
+      "Hash": 3903954927,
+      "GlobalName": "@str_3903954927",
+      "Content": "1",
+      "ByteLength": 1
+    },
+    {
+      "Hash": 3904563179,
+      "GlobalName": "@str_3904563179",
+      "Content": "CWE-120",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 3911097056,
+      "GlobalName": "@str_3911097056",
+      "Content": "x86_64-unknown-linux-gnu",
+      "ByteLength": 24
+    },
+    {
+      "Hash": 3911756408,
+      "GlobalName": "@str_3911756408",
+      "Content": "cpu-linux-x86_64",
+      "ByteLength": 16
+    },
+    {
+      "Hash": 3918320123,
+      "GlobalName": "@str_3918320123",
+      "Content": "runtime",
+      "ByteLength": 7
+    },
+    {
+      "Hash": 3920379594,
+      "GlobalName": "@str_3920379594",
+      "Content": "linux",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 3924025698,
+      "GlobalName": "@str_3924025698",
+      "Content": "capacity_",
+      "ByteLength": 9
+    },
+    {
+      "Hash": 3931001529,
+      "GlobalName": "@str_3931001529",
+      "Content": "system-control",
+      "ByteLength": 14
+    },
+    {
+      "Hash": 3950358923,
+      "GlobalName": "@str_3950358923",
+      "Content": "helper-number",
+      "ByteLength": 13
+    },
+    {
+      "Hash": 3969339427,
+      "GlobalName": "@str_3969339427",
+      "Content": "full",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 3984727895,
+      "GlobalName": "@str_3984727895",
+      "Content": "stack-bytes",
+      "ByteLength": 11
+    },
+    {
+      "Hash": 4005976304,
+      "GlobalName": "@str_4005976304",
+      "Content": " declares alignment ",
+      "ByteLength": 20
+    },
+    {
+      "Hash": 4007532788,
+      "GlobalName": "@str_4007532788",
+      "Content": "syscall numbers: Syscalls.clef, arch/x86/entry/syscalls/syscall_64.tbl",
+      "ByteLength": 70
+    },
+    {
+      "Hash": 4007556453,
+      "GlobalName": "@str_4007556453",
+      "Content": "bss",
+      "ByteLength": 3
+    },
+    {
+      "Hash": 4017298464,
+      "GlobalName": "@str_4017298464",
+      "Content": "sendto",
+      "ByteLength": 6
+    },
+    {
+      "Hash": 4023681780,
+      "GlobalName": "@str_4023681780",
+      "Content": "Hello",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 4028289381,
+      "GlobalName": "@str_4028289381",
+      "Content": "limit",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 4041085732,
+      "GlobalName": "@str_4041085732",
+      "Content": "down",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 4041316984,
+      "GlobalName": "@str_4041316984",
+      "Content": "value",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 4059001752,
+      "GlobalName": "@str_4059001752",
+      "Content": "fork",
+      "ByteLength": 4
+    },
+    {
+      "Hash": 4063373356,
+      "GlobalName": "@str_4063373356",
+      "Content": "write-bound",
+      "ByteLength": 11
+    },
+    {
+      "Hash": 4084839935,
+      "GlobalName": "@str_4084839935",
+      "Content": "section budgets: one page each, confirmed against HelloProof targets/helloworld (readelf -SW)",
+      "ByteLength": 93
+    },
+    {
+      "Hash": 4090770472,
+      "GlobalName": "@str_4090770472",
+      "Content": "duplicate-case-type",
+      "ByteLength": 19
+    },
+    {
+      "Hash": 4110966894,
+      "GlobalName": "@str_4110966894",
+      "Content": "\nfunc.func @fidelity_parse_int(%str: !llvm.struct\u003C(ptr, i64)\u003E) -\u003E i64 {\n  // Extract pointer and length\n  %ptr = llvm.extractvalue %str[0] : !llvm.struct\u003C(ptr, i64)\u003E\n  %len = llvm.extractvalue %str[1] : !llvm.struct\u003C(ptr, i64)\u003E\n  \n  // Constants\n  %c0 = arith.constant 0 : i64\n  %c1 = arith.constant 1 : i64\n  %c10 = arith.constant 10 : i64\n  %c48 = arith.constant 48 : i64    // \u00270\u0027\n  %c45 = arith.constant 45 : i8     // \u0027-\u0027\n  \n  // Check if first char is \u0027-\u0027\n  %first_char = llvm.load %ptr : !llvm.ptr -\u003E i8\n  %is_neg = arith.cmpi eq, %first_char, %c45 : i8\n  \n  // Starting position: 1 if negative, 0 if positive\n  %start_pos = arith.select %is_neg, %c1, %c0 : i64\n  \n  // Parse digits with scf.while loop\n  // State: (value: i64, pos: i64)\n  %result:2 = scf.while (%val = %c0, %pos = %start_pos) : (i64, i64) -\u003E (i64, i64) {\n    %in_bounds = arith.cmpi slt, %pos, %len : i64\n    scf.condition(%in_bounds) %val, %pos : i64, i64\n  } do {\n  ^bb0(%val_arg: i64, %pos_arg: i64):\n    // Load character at position\n    %char_ptr = llvm.getelementptr %ptr[%pos_arg] : (!llvm.ptr, i64) -\u003E !llvm.ptr, i8\n    %char = llvm.load %char_ptr : !llvm.ptr -\u003E i8\n    %char_i64 = arith.extui %char : i8 to i64\n    \n    // Convert char to digit: digit = char - \u00270\u0027\n    %digit = arith.subi %char_i64, %c48 : i64\n    \n    // Update value: val = val * 10 \u002B digit\n    %val_times_10 = arith.muli %val_arg, %c10 : i64\n    %new_val = arith.addi %val_times_10, %digit : i64\n    \n    // Increment position\n    %new_pos = arith.addi %pos_arg, %c1 : i64\n    \n    scf.yield %new_val, %new_pos : i64, i64\n  }\n  \n  // Apply sign: if negative, negate result\n  %negated = arith.subi %c0, %result#0 : i64\n  %final = arith.select %is_neg, %negated, %result#0 : i64\n  \n  return %final : i64\n}\n",
+      "ByteLength": 1758
+    },
+    {
+      "Hash": 4116468004,
+      "GlobalName": "@str_4116468004",
+      "Content": "__ARRAY_SIZE_TYPE__",
+      "ByteLength": 19
+    },
+    {
+      "Hash": 4124606253,
+      "GlobalName": "@str_4124606253",
+      "Content": "non-positive-frequency",
+      "ByteLength": 22
+    },
+    {
+      "Hash": 4130564742,
+      "GlobalName": "@str_4130564742",
+      "Content": "align_",
+      "ByteLength": 6
+    },
+    {
+      "Hash": 4132396848,
+      "GlobalName": "@str_4132396848",
+      "Content": "activehigh",
+      "ByteLength": 10
+    },
+    {
+      "Hash": 4140478791,
+      "GlobalName": "@str_4140478791",
+      "Content": "transport names endpoint \u0027",
+      "ByteLength": 26
+    },
+    {
+      "Hash": 4175945770,
+      "GlobalName": "@str_4175945770",
+      "Content": "clock",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 4191170895,
+      "GlobalName": "@str_4191170895",
+      "Content": "for any successful read of r bytes into ",
+      "ByteLength": 40
+    },
+    {
+      "Hash": 4193614281,
+      "GlobalName": "@str_4193614281",
+      "Content": "contract",
+      "ByteLength": 8
+    },
+    {
+      "Hash": 4199797486,
+      "GlobalName": "@str_4199797486",
+      "Content": "duplicate-enum-value",
+      "ByteLength": 20
+    },
+    {
+      "Hash": 4211548024,
+      "GlobalName": "@str_4211548024",
+      "Content": " \u003E 0)",
+      "ByteLength": 5
+    },
+    {
+      "Hash": 4217223344,
+      "GlobalName": "@str_4217223344",
+      "Content": "optional\u003C",
+      "ByteLength": 9
+    },
+    {
+      "Hash": 4217414768,
+      "GlobalName": "@str_4217414768",
+      "Content": "exit_group",
+      "ByteLength": 10
+    },
+    {
+      "Hash": 4230383477,
+      "GlobalName": "@str_4230383477",
+      "Content": "transport",
+      "ByteLength": 9
+    },
+    {
+      "Hash": 4242363008,
+      "GlobalName": "@str_4242363008",
+      "Content": "per-cpu-array",
+      "ByteLength": 13
+    },
+    {
+      "Hash": 4259924111,
+      "GlobalName": "@str_4259924111",
+      "Content": "backward",
+      "ByteLength": 8
+    },
+    {
+      "Hash": 4277017408,
+      "GlobalName": "@str_4277017408",
+      "Content": "wayland",
+      "ByteLength": 7
     }
   ],
   "version": "2.0",

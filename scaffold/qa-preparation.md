@@ -128,11 +128,14 @@ If they know the ecosystem well enough to press on verification:
 **You are a downstream consumer here, and that is the good news.** Answer as a user, not
 as an author.
 
-> *"I didn't write them. The DCont dialect is Kang and colleagues at Carnegie Mellon,
-> built for WebAssembly stack switching, which I love as a use case. The Inet dialect is
-> Martín Coll at Buenos Aires, implementing Lafont's interaction combinators as rewrite
-> rules. I use both far more generally than either was built for, and that only works
-> because they were disciplined about shared edges."*
+> *"I didn't write them, and I don't ship them. The delimited-continuation dialect is Kang
+> and colleagues at Carnegie Mellon, built for WebAssembly stack switching, which I love as
+> a use case. The interaction-net dialect is Martín Coll at Buenos Aires, implementing
+> Lafont's interaction combinators as rewrite rules. What I took from both is the
+> structure — enumerated shared edges, rules that fire only on a complete source set — and
+> I put that structure in the program graph itself, above the compiler's witness boundary,
+> so what reaches MLIR is standard dialects. Their dialects are prior art I learned from,
+> not a dependency."*
 
 If pressed on what is actually yours:
 

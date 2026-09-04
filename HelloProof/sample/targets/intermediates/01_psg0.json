@@ -2,7 +2,7 @@
   "summary": {
     "phase": 4,
     "phaseName": "Reachability Analysis",
-    "timestamp": "2026-09-04T10:40:48.1010375Z",
+    "timestamp": "2026-09-04T10:59:17.3180755Z",
     "nodeCount": 25679,
     "reachableCount": 72,
     "entryPointCount": 1,

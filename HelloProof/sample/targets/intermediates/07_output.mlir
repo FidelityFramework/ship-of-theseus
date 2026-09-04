@@ -13,7 +13,7 @@ module @main {
     %v10 = arith.constant 0 : i32
     func.return %v10 : i32
 }
-  memref.global "private" constant @str_252472541 : memref<2xi8> = dense<[10, 0]>
+  memref.global "private" constant @str_252472541 : memref<2xi8> = dense<[10, 0]> {clef.obligations = ["storage_newline", "view_newline", "sentinel_newline", "layout_user_strings"]}
   func.func @Console.writeln(%arg0: memref<?xi8>) -> i32 {
     %v4 = func.call @Console.write(%arg0) : (memref<?xi8>) -> i32
     %v24 = arith.constant 1 : i64
@@ -29,8 +29,8 @@ module @main {
     %v34 = arith.constant 0 : i32
     func.return %v34 : i32
 }
-  memref.global "private" constant @str_2312110321 : memref<3xi8> = dense<[44, 32, 0]>
-  memref.global "private" constant @str_604802540 : memref<2xi8> = dense<[33, 0]>
+  memref.global "private" constant @str_2312110321 : memref<3xi8> = dense<[44, 32, 0]> {clef.obligations = ["storage_comma_space", "view_comma_space", "sentinel_comma_space", "layout_user_strings", "concat_comma_space"]}
+  memref.global "private" constant @str_604802540 : memref<2xi8> = dense<[33, 0]> {clef.obligations = ["storage_bang", "view_bang", "sentinel_bang", "layout_user_strings", "concat_bang"]}
   func.func @Examples.HelloWorldFullCurried.greet(%arg0: memref<?xi8>, %arg1: memref<?xi8>) -> i32 {
     %v7 = memref.get_global @str_2312110321 : memref<3xi8>
     %v8 = memref.reinterpret_cast %v7 to offset: [0], sizes: [2], strides: [1] : memref<3xi8> to memref<2xi8>
@@ -95,8 +95,8 @@ module @main {
     %v69 = func.call @Console.writeln(%v56) : (memref<?xi8>) -> i32
     func.return %v69 : i32
 }
-  memref.global "private" constant @str_4116459851 : memref<6xi8> = dense<[72, 101, 108, 108, 111, 0]>
-  memref.global "private" constant @str_231668709 : memref<18xi8> = dense<[69, 110, 116, 101, 114, 32, 121, 111, 117, 114, 32, 110, 97, 109, 101, 58, 32, 0]>
+  memref.global "private" constant @str_4116459851 : memref<6xi8> = dense<[72, 101, 108, 108, 111, 0]> {clef.obligations = ["storage_hello", "view_hello", "sentinel_hello", "layout_user_strings"]}
+  memref.global "private" constant @str_231668709 : memref<18xi8> = dense<[69, 110, 116, 101, 114, 32, 121, 111, 117, 114, 32, 110, 97, 109, 101, 58, 32, 0]> {clef.obligations = ["storage_enter_your_name", "view_enter_your_name", "sentinel_enter_your_name", "layout_user_strings"]}
   func.func @Console.readln(%arg0: i32) -> memref<?xi8> {
     %v1 = arith.constant 0 : i64
     %v11 = arith.constant 1024 : index

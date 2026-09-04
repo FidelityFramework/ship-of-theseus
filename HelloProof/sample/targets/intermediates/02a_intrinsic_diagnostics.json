@@ -1,1 +1,197 @@
-[]
+[
+  {
+    "NodeId": 304,
+    "ElaborationKind": "Intrinsic",
+    "Result": {
+      "RecipeCreated": {
+        "OriginalNodeId": 304,
+        "NewNodes": [],
+        "ReplacementRootId": 303,
+        "ElaborationKind": "Intrinsic",
+        "ElaborationSource": "Convert.toUInt64 (same-size elimination)"
+      }
+    }
+  },
+  {
+    "NodeId": 311,
+    "ElaborationKind": "Intrinsic",
+    "Result": {
+      "RecipeCreated": {
+        "OriginalNodeId": 311,
+        "NewNodes": [],
+        "ReplacementRootId": 310,
+        "ElaborationKind": "Intrinsic",
+        "ElaborationSource": "Convert.toUInt64 (same-size elimination)"
+      }
+    }
+  },
+  {
+    "NodeId": 902,
+    "ElaborationKind": "Intrinsic",
+    "Result": {
+      "RecipeCreated": {
+        "OriginalNodeId": 902,
+        "NewNodes": [],
+        "ReplacementRootId": 901,
+        "ElaborationKind": "Intrinsic",
+        "ElaborationSource": "Convert.toUInt16 (same-size elimination)"
+      }
+    }
+  },
+  {
+    "NodeId": 917,
+    "ElaborationKind": "Intrinsic",
+    "Result": {
+      "RecipeCreated": {
+        "OriginalNodeId": 917,
+        "NewNodes": [],
+        "ReplacementRootId": 916,
+        "ElaborationKind": "Intrinsic",
+        "ElaborationSource": "Convert.toUInt32 (same-size elimination)"
+      }
+    }
+  },
+  {
+    "NodeId": 932,
+    "ElaborationKind": "Intrinsic",
+    "Result": {
+      "RecipeCreated": {
+        "OriginalNodeId": 932,
+        "NewNodes": [],
+        "ReplacementRootId": 931,
+        "ElaborationKind": "Intrinsic",
+        "ElaborationSource": "Convert.toUInt64 (same-size elimination)"
+      }
+    }
+  },
+  {
+    "NodeId": 1042,
+    "ElaborationKind": "Intrinsic",
+    "Result": {
+      "RecipeCreated": {
+        "OriginalNodeId": 1042,
+        "NewNodes": [],
+        "ReplacementRootId": 1041,
+        "ElaborationKind": "Intrinsic",
+        "ElaborationSource": "Convert.toUInt64 (same-size elimination)"
+      }
+    }
+  },
+  {
+    "NodeId": 1051,
+    "ElaborationKind": "Intrinsic",
+    "Result": {
+      "RecipeCreated": {
+        "OriginalNodeId": 1051,
+        "NewNodes": [],
+        "ReplacementRootId": 1050,
+        "ElaborationKind": "Intrinsic",
+        "ElaborationSource": "Convert.toUInt64 (same-size elimination)"
+      }
+    }
+  },
+  {
+    "NodeId": 1678,
+    "ElaborationKind": "Intrinsic",
+    "Result": {
+      "RecipeCreated": {
+        "OriginalNodeId": 1678,
+        "NewNodes": [],
+        "ReplacementRootId": 1677,
+        "ElaborationKind": "Intrinsic",
+        "ElaborationSource": "Convert.toSByte (same-size elimination)"
+      }
+    }
+  },
+  {
+    "NodeId": 1703,
+    "ElaborationKind": "Intrinsic",
+    "Result": {
+      "RecipeCreated": {
+        "OriginalNodeId": 1703,
+        "NewNodes": [],
+        "ReplacementRootId": 1702,
+        "ElaborationKind": "Intrinsic",
+        "ElaborationSource": "Convert.toInt16 (same-size elimination)"
+      }
+    }
+  },
+  {
+    "NodeId": 1728,
+    "ElaborationKind": "Intrinsic",
+    "Result": {
+      "RecipeCreated": {
+        "OriginalNodeId": 1728,
+        "NewNodes": [],
+        "ReplacementRootId": 1727,
+        "ElaborationKind": "Intrinsic",
+        "ElaborationSource": "Convert.toInt32 (same-size elimination)"
+      }
+    }
+  },
+  {
+    "NodeId": 1753,
+    "ElaborationKind": "Intrinsic",
+    "Result": {
+      "RecipeCreated": {
+        "OriginalNodeId": 1753,
+        "NewNodes": [],
+        "ReplacementRootId": 1752,
+        "ElaborationKind": "Intrinsic",
+        "ElaborationSource": "Convert.toInt64 (same-size elimination)"
+      }
+    }
+  },
+  {
+    "NodeId": 1976,
+    "ElaborationKind": "Intrinsic",
+    "Result": {
+      "RecipeCreated": {
+        "OriginalNodeId": 1976,
+        "NewNodes": [],
+        "ReplacementRootId": 1975,
+        "ElaborationKind": "Intrinsic",
+        "ElaborationSource": "Convert.toInt64 (same-size elimination)"
+      }
+    }
+  },
+  {
+    "NodeId": 1988,
+    "ElaborationKind": "Intrinsic",
+    "Result": {
+      "RecipeCreated": {
+        "OriginalNodeId": 1988,
+        "NewNodes": [],
+        "ReplacementRootId": 1987,
+        "ElaborationKind": "Intrinsic",
+        "ElaborationSource": "Convert.toInt64 (same-size elimination)"
+      }
+    }
+  },
+  {
+    "NodeId": 18110,
+    "ElaborationKind": "Intrinsic",
+    "Result": {
+      "RecipeCreated": {
+        "OriginalNodeId": 18110,
+        "NewNodes": [],
+        "ReplacementRootId": 18109,
+        "ElaborationKind": "Intrinsic",
+        "ElaborationSource": "Convert.toUInt64 (same-size elimination)"
+      }
+    }
+  },
+  {
+    "NodeId": 23734,
+    "ElaborationKind": "Intrinsic",
+    "Result": {
+      "RecipeCreated": {
+        "OriginalNodeId": 23734,
+        "NewNodes": [],
+        "ReplacementRootId": 23733,
+        "ElaborationKind": "Intrinsic",
+        "ElaborationSource": "Convert.toUInt64 (same-size elimination)"
+      }
+    }
+  }
+]

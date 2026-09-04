@@ -1,4 +1,4 @@
-; solver scope 0
+; solver scope 4
 (set-logic QF_LIA)
 (declare-const storage_comma_space Bool)
 (assert (let ((tmp (+ 2 1)))

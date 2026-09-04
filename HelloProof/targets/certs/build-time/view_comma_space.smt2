@@ -1,4 +1,4 @@
-; solver scope 1
+; solver scope 5
 (set-logic QF_LIA)
 (declare-const view_comma_space Bool)
 (assert (let ((tmp (< 2 3)))

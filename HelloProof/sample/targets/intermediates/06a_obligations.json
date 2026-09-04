@@ -1,6 +1,49 @@
 {
-  "description": "Proof obligations coeffect: born in the PSG, design-time form",
+  "description": "Proof obligations: born in the PSG as graph citizens, design-time form",
   "obligations": [
+    {
+      "id": "capacity_positive_consolereadln",
+      "kind": "buffer-capacity",
+      "logic": "QF_LIA",
+      "refs": [
+        "CWE-131",
+        "CWE-120"
+      ],
+      "source": "cpu-linux-x86_64:consoleReadln",
+      "statement": "buffer consoleReadln declares a positive capacity (1024 \u003E 0)"
+    },
+    {
+      "id": "capacity_consolereadln",
+      "kind": "buffer-capacity",
+      "logic": "QF_LIA",
+      "refs": [
+        "CWE-131",
+        "CWE-120"
+      ],
+      "source": "cpu-linux-x86_64:consoleReadln",
+      "statement": "buffer consoleReadln declares capacity 1024, at most the capacity 4096 of its space arena"
+    },
+    {
+      "id": "input_bound_consolereadln",
+      "kind": "input-buffer-bound",
+      "logic": "QF_LIA",
+      "refs": [
+        "CWE-120"
+      ],
+      "source": "cpu-linux-x86_64:consoleReadln",
+      "statement": "the count handed to the reader of consoleReadln is its declared capacity (1024), so the reader writes at most the allocation the same declaration sizes (1024)"
+    },
+    {
+      "id": "input_copy_bound_consolereadln",
+      "kind": "input-copy-bound",
+      "logic": "QF_LIA",
+      "refs": [
+        "CWE-120",
+        "CWE-787"
+      ],
+      "source": "cpu-linux-x86_64:consoleReadln",
+      "statement": "for any successful read of r bytes into consoleReadln (1 \u003C= r \u003C= 1024), the trimmed copy of r - 1 bytes is within 1023 bytes"
+    },
     {
       "id": "storage_comma_space",
       "kind": "storage-reservation",
@@ -159,8 +202,8 @@
         "CWE-787",
         "CWE-125"
       ],
-      "source": "all reachable string literals, entry unit and platform library",
-      "statement": "the 5 reachable string storages, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly 31 bytes"
+      "source": "cpu-linux-x86_64:rodata",
+      "statement": "the 5 reachable string storages, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly 31 bytes, within the 4096-byte capacity of the declared space rodata"
     },
     {
       "id": "concat_comma_space",

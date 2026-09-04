@@ -1,4 +1,4 @@
-; solver scope 8
+; solver scope 12
 (set-logic QF_BV)
 (declare-const sentinel_hello Bool)
 (assert (let ((tmp (= #x00 #x00)))

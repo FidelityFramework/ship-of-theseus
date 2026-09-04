@@ -1,4 +1,4 @@
-; solver scope 7
+; solver scope 11
 (set-logic QF_LIA)
 (declare-const view_hello Bool)
 (assert (let ((tmp (< 5 6)))

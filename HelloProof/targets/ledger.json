@@ -1,7 +1,7 @@
 {
   "coverage": {
-    "status": "FAIL: 2 observable behaviors have no compiler obligation",
-    "unverifiedObservable": 2
+    "status": "PASS: every observable behavior is covered by a compiler obligation",
+    "unverifiedObservable": 0
   },
   "elfModel": {
     "moduleGlobals": [
@@ -56,7 +56,62 @@
   "obligations": [
     {
       "build": "unsat",
-      "crossCheck": "emitted @str_2312110321: memref\u003C3xi8\u003E at 07:54",
+      "crossCheck": "declaration-only (cited: cpu-linux-x86_64:consoleReadln); dispatched at both stages",
+      "design": "unsat",
+      "id": "capacity_positive_consolereadln",
+      "kind": "buffer-capacity",
+      "logic": "QF_LIA",
+      "refs": [
+        "CWE-131",
+        "CWE-120"
+      ],
+      "source": "cpu-linux-x86_64:consoleReadln",
+      "statement": "buffer consoleReadln declares a positive capacity (1024 \u003E 0)"
+    },
+    {
+      "build": "unsat",
+      "crossCheck": "declaration-only (cited: cpu-linux-x86_64:consoleReadln); dispatched at both stages",
+      "design": "unsat",
+      "id": "capacity_consolereadln",
+      "kind": "buffer-capacity",
+      "logic": "QF_LIA",
+      "refs": [
+        "CWE-131",
+        "CWE-120"
+      ],
+      "source": "cpu-linux-x86_64:consoleReadln",
+      "statement": "buffer consoleReadln declares capacity 1024, at most the capacity 4096 of its space arena"
+    },
+    {
+      "build": "unsat",
+      "crossCheck": "readln @read count 1024 into memref.alloc(1024) at 07:107",
+      "design": "unsat",
+      "id": "input_bound_consolereadln",
+      "kind": "input-buffer-bound",
+      "logic": "QF_LIA",
+      "refs": [
+        "CWE-120"
+      ],
+      "source": "cpu-linux-x86_64:consoleReadln",
+      "statement": "the count handed to the reader of consoleReadln is its declared capacity (1024), so the reader writes at most the allocation the same declaration sizes (1024)"
+    },
+    {
+      "build": "unsat",
+      "crossCheck": "readln trimmed copy (arith.subi) at 07:110 over read count 1024",
+      "design": "unsat",
+      "id": "input_copy_bound_consolereadln",
+      "kind": "input-copy-bound",
+      "logic": "QF_LIA",
+      "refs": [
+        "CWE-120",
+        "CWE-787"
+      ],
+      "source": "cpu-linux-x86_64:consoleReadln",
+      "statement": "for any successful read of r bytes into consoleReadln (1 \u003C= r \u003C= 1024), the trimmed copy of r - 1 bytes is within 1023 bytes"
+    },
+    {
+      "build": "unsat",
+      "crossCheck": "emitted @str_2312110321: memref\u003C3xi8\u003E at 07:32",
       "design": "unsat",
       "id": "storage_comma_space",
       "kind": "storage-reservation",
@@ -69,7 +124,7 @@
     },
     {
       "build": "unsat",
-      "crossCheck": "reinterpret_cast sizes: [2] at 07:58",
+      "crossCheck": "reinterpret_cast sizes: [2] at 07:36",
       "design": "unsat",
       "id": "view_comma_space",
       "kind": "view-containment",
@@ -95,7 +150,7 @@
     },
     {
       "build": "unsat",
-      "crossCheck": "emitted @str_604802540: memref\u003C2xi8\u003E at 07:55",
+      "crossCheck": "emitted @str_604802540: memref\u003C2xi8\u003E at 07:33",
       "design": "unsat",
       "id": "storage_bang",
       "kind": "storage-reservation",
@@ -108,7 +163,7 @@
     },
     {
       "build": "unsat",
-      "crossCheck": "reinterpret_cast sizes: [1] at 07:97",
+      "crossCheck": "reinterpret_cast sizes: [1] at 07:75",
       "design": "unsat",
       "id": "view_bang",
       "kind": "view-containment",
@@ -134,7 +189,7 @@
     },
     {
       "build": "unsat",
-      "crossCheck": "emitted @str_4116459851: memref\u003C6xi8\u003E at 07:120",
+      "crossCheck": "emitted @str_4116459851: memref\u003C6xi8\u003E at 07:98",
       "design": "unsat",
       "id": "storage_hello",
       "kind": "storage-reservation",
@@ -147,7 +202,7 @@
     },
     {
       "build": "unsat",
-      "crossCheck": "reinterpret_cast sizes: [5] at 07:130",
+      "crossCheck": "reinterpret_cast sizes: [5] at 07:134",
       "design": "unsat",
       "id": "view_hello",
       "kind": "view-containment",
@@ -173,7 +228,7 @@
     },
     {
       "build": "unsat",
-      "crossCheck": "emitted @str_231668709: memref\u003C18xi8\u003E at 07:121",
+      "crossCheck": "emitted @str_231668709: memref\u003C18xi8\u003E at 07:99",
       "design": "unsat",
       "id": "storage_enter_your_name",
       "kind": "storage-reservation",
@@ -186,7 +241,7 @@
     },
     {
       "build": "unsat",
-      "crossCheck": "reinterpret_cast sizes: [17] at 07:124",
+      "crossCheck": "reinterpret_cast sizes: [17] at 07:125",
       "design": "unsat",
       "id": "view_enter_your_name",
       "kind": "view-containment",
@@ -212,7 +267,7 @@
     },
     {
       "build": "unsat",
-      "crossCheck": "emitted @str_252472541: memref\u003C2xi8\u003E at 07:38",
+      "crossCheck": "emitted @str_252472541: memref\u003C2xi8\u003E at 07:16",
       "design": "unsat",
       "id": "storage_newline",
       "kind": "storage-reservation",
@@ -225,7 +280,7 @@
     },
     {
       "build": "unsat",
-      "crossCheck": "reinterpret_cast sizes: [1] at 07:43",
+      "crossCheck": "reinterpret_cast sizes: [1] at 07:21",
       "design": "unsat",
       "id": "view_newline",
       "kind": "view-containment",
@@ -260,8 +315,8 @@
         "CWE-787",
         "CWE-125"
       ],
-      "source": "all reachable string literals, entry unit and platform library",
-      "statement": "the 5 reachable string storages, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly 31 bytes"
+      "source": "cpu-linux-x86_64:rodata",
+      "statement": "the 5 reachable string storages, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly 31 bytes, within the 4096-byte capacity of the declared space rodata"
     },
     {
       "build": "unsat",
@@ -306,29 +361,5 @@
       "statement": "for ANY operand lengths a, b \u003E= 0, with b = 1 (\u0022!\u0022), the two copy windows of this concatenation ([0,a) then [a,a\u002Bb)) lie within its (a\u002Bb)-byte allocation: a symbolic theorem over all runs, not a constant check"
     }
   ],
-  "unverifiedBehavior": [
-    {
-      "class": "LEAK",
-      "id": "read_bound",
-      "logic": "QF_LIA",
-      "refs": [
-        "CWE-120"
-      ],
-      "source": "07_output.mlir:12 (readln @read call)",
-      "statement": "the read() syscall is limited to 1024 bytes into a buffer allocated with exactly 1024 bytes \u2014 no design-time twin: the bound lives in witness code, not the graph",
-      "verdict": "unsat"
-    },
-    {
-      "class": "LEAK",
-      "id": "read_copy_bound",
-      "logic": "QF_LIA",
-      "refs": [
-        "CWE-120",
-        "CWE-787"
-      ],
-      "source": "07_output.mlir:15 (readln copy size)",
-      "statement": "for ANY successful read of r bytes (1 \u003C= r \u003C= 1024), the trimmed copy allocates r-1 bytes, within the 1024-byte bound \u2014 no design-time twin",
-      "verdict": "unsat"
-    }
-  ]
+  "unverifiedBehavior": []
 }

@@ -1,5 +1,5 @@
 ; rodata_map [layout]: the 5 emitted string globals, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly 31 bytes (layout schema; the concrete linker addresses are audited by the Rocq coda)
-; origin: 07_output.mlir lines 38,54,55,120,121
+; origin: 07_output.mlir lines 16,32,33,98,99
 (set-logic QF_LIA)
 (declare-const rodata_map Bool)
 (declare-const b_newline Int)
@@ -14,26 +14,5 @@
 (assert (= b_enter_your_name (+ b_hello 6)))
 (assert (= rodata_map (and (or (<= (+ b_newline 2) b_comma_space) (<= (+ b_comma_space 3) b_newline)) (or (<= (+ b_newline 2) b_bang) (<= (+ b_bang 2) b_newline)) (or (<= (+ b_newline 2) b_hello) (<= (+ b_hello 6) b_newline)) (or (<= (+ b_newline 2) b_enter_your_name) (<= (+ b_enter_your_name 18) b_newline)) (or (<= (+ b_comma_space 3) b_bang) (<= (+ b_bang 2) b_comma_space)) (or (<= (+ b_comma_space 3) b_hello) (<= (+ b_hello 6) b_comma_space)) (or (<= (+ b_comma_space 3) b_enter_your_name) (<= (+ b_enter_your_name 18) b_comma_space)) (or (<= (+ b_bang 2) b_hello) (<= (+ b_hello 6) b_bang)) (or (<= (+ b_bang 2) b_enter_your_name) (<= (+ b_enter_your_name 18) b_bang)) (or (<= (+ b_hello 6) b_enter_your_name) (<= (+ b_enter_your_name 18) b_hello)) (= (+ b_enter_your_name 18) (+ b_newline 31)))))
 (assert (not rodata_map))
-(check-sat)
-(reset)
-
-; read_bound [LEAK]: the read() syscall is limited to 1024 bytes into a buffer allocated with exactly 1024 bytes — no design-time twin: the bound lives in witness code, not the graph
-; origin: 07_output.mlir:12 (readln @read call)
-(set-logic QF_LIA)
-(declare-const read_bound Bool)
-(assert (= read_bound (<= 1024 1024)))
-(assert (not read_bound))
-(check-sat)
-(reset)
-
-; read_copy_bound [LEAK]: for ANY successful read of r bytes (1 <= r <= 1024), the trimmed copy allocates r-1 bytes, within the 1024-byte bound — no design-time twin
-; origin: 07_output.mlir:15 (readln copy size)
-(set-logic QF_LIA)
-(declare-const read_copy_bound Bool)
-(declare-const r Int)
-(assert (>= r 1))
-(assert (<= r 1024))
-(assert (= read_copy_bound (<= (- r 1) 1023)))
-(assert (not read_copy_bound))
 (check-sat)
 (reset)

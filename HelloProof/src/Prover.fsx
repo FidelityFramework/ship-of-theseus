@@ -320,6 +320,32 @@ let crossChecks, ledgeredContents =
                 // dispatched at both stages above; artifact extraction of the
                 // alloc/memcpy chain is not built yet (artifact-side totality work)
                 yield { Id = ob.Id; Fact = "artifact extraction pending (concat chain)"; Ok = true }
+            | "buffer-capacity" ->
+                // declared facts of the platform's buffer schema, dispatched at both
+                // stages; the artifact carries no counterpart to extract
+                yield { Id = ob.Id; Fact = "declaration-only (cited: " + ob.Source + "); dispatched at both stages"; Ok = true }
+            | "input-buffer-bound" ->
+                // the count handed to read() and the allocation it writes into must
+                // both be the declared capacity the ledger cites
+                let m = Regex.Match(ob.Statement, "declared capacity \\((\\d+)\\)")
+                match readlnFacts, m.Success with
+                | Some (bufSize, readLen, readLine, _), true ->
+                    let cap = int m.Groups[1].Value
+                    yield { Id = ob.Id
+                            Fact = sprintf "readln @read count %d into memref.alloc(%d) at 07:%d" readLen bufSize readLine
+                            Ok = readLen = cap && bufSize = cap }
+                | None, _ -> yield { Id = ob.Id; Fact = "no readln site in the artifact"; Ok = false }
+                | _ -> yield { Id = ob.Id; Fact = "unparseable statement"; Ok = false }
+            | "input-copy-bound" ->
+                let m = Regex.Match(ob.Statement, "\\(1 <= r <= (\\d+)\\)")
+                match readlnFacts, m.Success with
+                | Some (_, readLen, _, copyLine), true ->
+                    let cap = int m.Groups[1].Value
+                    yield { Id = ob.Id
+                            Fact = sprintf "readln trimmed copy (arith.subi) at 07:%d over read count %d" copyLine readLen
+                            Ok = readLen = cap }
+                | None, _ -> yield { Id = ob.Id; Fact = "no readln site in the artifact"; Ok = false }
+                | _ -> yield { Id = ob.Id; Fact = "unparseable statement"; Ok = false }
             | other ->
                 yield { Id = ob.Id; Fact = sprintf "no cross-check rule for kind %s" other; Ok = false } ]
     rows, ledgered
@@ -402,15 +428,21 @@ let exceptions =
                     @ [ sprintf "(assert (= rodata_map (and %s (= (+ %s %d) (+ %s %d)))))"
                           (String.Join(" ", disjoint)) bases[bases.Length-1] sizes[sizes.Length-1] bases[0] span
                         "(assert (not rodata_map))" ] }
-      // -- readln bounds: observable, witness-resident today: the canonical leaks
+      // -- readln bounds: graph-born once the readln discipline resides in platform
+      //    source (input_bound_consolereadln / input_copy_bound_consolereadln in 06a,
+      //    citing cpu-linux-x86_64:consoleReadln). A leak only while the ledger
+      //    lacks them -- the same gate the string globals use above.
+      let ledgeredId id = record |> List.exists (fun r -> r.Id = id)
       match readlnFacts with
       | None -> ()
       | Some (bufSize, readLen, readLine, copyLine) ->
+       if not (ledgeredId "input_bound_consolereadln") then
         yield { Id = "read_bound"; Class = "LEAK"
                 Statement = sprintf "the read() syscall is limited to %d bytes into a buffer allocated with exactly %d bytes — no design-time twin: the bound lives in witness code, not the graph" readLen bufSize
                 Source = mlirAt readLine "readln @read call"; Logic = "QF_LIA"; Refs = ["CWE-120"]
                 Smt = [ sprintf "(assert (= read_bound (<= %d %d)))" readLen bufSize
                         "(assert (not read_bound))" ] }
+       if not (ledgeredId "input_copy_bound_consolereadln") then
         yield { Id = "read_copy_bound"; Class = "LEAK"
                 Statement = sprintf "for ANY successful read of r bytes (1 <= r <= %d), the trimmed copy allocates r-1 bytes, within the %d-byte bound — no design-time twin" readLen readLen
                 Source = mlirAt copyLine "readln copy size"; Logic = "QF_LIA"; Refs = ["CWE-120"; "CWE-787"]

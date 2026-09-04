@@ -3,11 +3,9 @@ Composer Compiler v0.0.2+9a1a60b12c8efedab1cc24ed7043495f5aa9c4db
 
 [38;5;12mLinux/x86_64/Syscalls.clef:191[0m: [38;5;12minfo[0m [38;5;12mFS0001[0m: Type mismatch at /home/hhh/repos/Fidelity.Platform/CPU/Linux/x86_64/Syscalls.clef(191,8): expected 'string * int', got 'int' [2m[unreachable][0m
 [38;5;12mLinux/x86_64/Helpers.clef:5[0m: [38;5;12minfo[0m [38;5;12mFS8500[0m: Cannot open namespace 'Microsoft.FSharp.Quotations'. BCL namespaces are not available in native compilation. Use intrinsics instead. [2m[unreachable][0m
-[38;5;12mLinux/x86_64/Helpers.clef:224[0m: [38;5;12minfo[0m [38;5;12mFS0001[0m: The value or constructor 'List.map' is not defined. [2m[unreachable][0m
 [38;5;12mLinux/x86_64/Syscalls.clef:5[0m: [38;5;12minfo[0m [38;5;12mFS8500[0m: Cannot open namespace 'Microsoft.FSharp.Quotations'. BCL namespaces are not available in native compilation. Use intrinsics instead. [2m[unreachable][0m
-[38;5;12mLinux/x86_64/Syscalls.clef:191[0m: [38;5;12minfo[0m [38;5;12mFS0001[0m: The value or constructor 'Map.ofList' is not defined. [2m[unreachable][0m
 
-  [38;5;12m5 info[0m
+  [38;5;12m3 info[0m
 Project:  HelloWorldFullCurried
 Platform: CPU
 Backend:  LLVM

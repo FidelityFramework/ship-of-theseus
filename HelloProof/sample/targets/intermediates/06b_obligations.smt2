@@ -1,3 +1,42 @@
+; capacity_positive_consolereadln: buffer consoleReadln declares a positive capacity (1024 > 0)
+; origin: cpu-linux-x86_64:consoleReadln
+(set-logic QF_LIA)
+(declare-const capacity_positive_consolereadln Bool)
+(assert (= capacity_positive_consolereadln (> 1024 0)))
+(assert (not capacity_positive_consolereadln))
+(check-sat)
+(reset)
+
+; capacity_consolereadln: buffer consoleReadln declares capacity 1024, at most the capacity 4096 of its space arena
+; origin: cpu-linux-x86_64:consoleReadln
+(set-logic QF_LIA)
+(declare-const capacity_consolereadln Bool)
+(assert (= capacity_consolereadln (<= 1024 4096)))
+(assert (not capacity_consolereadln))
+(check-sat)
+(reset)
+
+; input_bound_consolereadln: the count handed to the reader of consoleReadln is its declared capacity (1024), so the reader writes at most the allocation the same declaration sizes (1024)
+; origin: cpu-linux-x86_64:consoleReadln
+(set-logic QF_LIA)
+(declare-const input_bound_consolereadln Bool)
+(assert (= input_bound_consolereadln (<= 1024 1024)))
+(assert (not input_bound_consolereadln))
+(check-sat)
+(reset)
+
+; input_copy_bound_consolereadln: for any successful read of r bytes into consoleReadln (1 <= r <= 1024), the trimmed copy of r - 1 bytes is within 1023 bytes
+; origin: cpu-linux-x86_64:consoleReadln
+(set-logic QF_LIA)
+(declare-const input_copy_bound_consolereadln Bool)
+(declare-const r Int)
+(assert (>= r 1))
+(assert (<= r 1024))
+(assert (= input_copy_bound_consolereadln (<= (- r 1) 1023)))
+(assert (not input_copy_bound_consolereadln))
+(check-sat)
+(reset)
+
 ; storage_comma_space: storage for ", " is exactly its logical length 2 plus one terminator byte (3 = 2 + 1)
 ; origin: /home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:33
 (set-logic QF_LIA)
@@ -133,8 +172,8 @@
 (check-sat)
 (reset)
 
-; layout_user_strings: the 5 reachable string storages, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly 31 bytes
-; origin: all reachable string literals, entry unit and platform library
+; layout_user_strings: the 5 reachable string storages, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly 31 bytes, within the 4096-byte capacity of the declared space rodata
+; origin: cpu-linux-x86_64:rodata
 (set-logic QF_LIA)
 (declare-const layout_user_strings Bool)
 (declare-const b0 Int)
@@ -147,7 +186,7 @@
 (assert (= b2 (+ b1 2)))
 (assert (= b3 (+ b2 6)))
 (assert (= b4 (+ b3 18)))
-(assert (= layout_user_strings (and (or (<= (+ b0 3) b1) (<= (+ b1 2) b0)) (or (<= (+ b0 3) b2) (<= (+ b2 6) b0)) (or (<= (+ b0 3) b3) (<= (+ b3 18) b0)) (or (<= (+ b0 3) b4) (<= (+ b4 2) b0)) (or (<= (+ b1 2) b2) (<= (+ b2 6) b1)) (or (<= (+ b1 2) b3) (<= (+ b3 18) b1)) (or (<= (+ b1 2) b4) (<= (+ b4 2) b1)) (or (<= (+ b2 6) b3) (<= (+ b3 18) b2)) (or (<= (+ b2 6) b4) (<= (+ b4 2) b2)) (or (<= (+ b3 18) b4) (<= (+ b4 2) b3)) (= (+ b4 2) (+ b0 31)))))
+(assert (= layout_user_strings (and (or (<= (+ b0 3) b1) (<= (+ b1 2) b0)) (or (<= (+ b0 3) b2) (<= (+ b2 6) b0)) (or (<= (+ b0 3) b3) (<= (+ b3 18) b0)) (or (<= (+ b0 3) b4) (<= (+ b4 2) b0)) (or (<= (+ b1 2) b2) (<= (+ b2 6) b1)) (or (<= (+ b1 2) b3) (<= (+ b3 18) b1)) (or (<= (+ b1 2) b4) (<= (+ b4 2) b1)) (or (<= (+ b2 6) b3) (<= (+ b3 18) b2)) (or (<= (+ b2 6) b4) (<= (+ b4 2) b2)) (or (<= (+ b3 18) b4) (<= (+ b4 2) b3)) (= (+ b4 2) (+ b0 31)) (<= 31 4096))))
 (assert (not layout_user_strings))
 (check-sat)
 (reset)

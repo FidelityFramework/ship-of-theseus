@@ -1,18 +1,2156 @@
 {
   "kind": "Saturation",
-  "recipeCount": 1,
-  "totalNewNodes": 1,
+  "recipeCount": 215,
+  "totalNewNodes": 427,
   "recipes": [
   {
-    "originalNodeId": 40,
-    "replacementRootId": 1537,
-    "newNodeIds": [1537],
+    "originalNodeId": 2238,
+    "replacementRootId": 26157,
+    "newNodeIds": [26157],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3642,
+    "replacementRootId": 26158,
+    "newNodeIds": [26158],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3643,
+    "replacementRootId": 26159,
+    "newNodeIds": [26159],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3652,
+    "replacementRootId": 26160,
+    "newNodeIds": [26160],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3727,
+    "replacementRootId": 26161,
+    "newNodeIds": [26161],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3729,
+    "replacementRootId": 26162,
+    "newNodeIds": [26162],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3732,
+    "replacementRootId": 26163,
+    "newNodeIds": [26163],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3734,
+    "replacementRootId": 26164,
+    "newNodeIds": [26164],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3737,
+    "replacementRootId": 26165,
+    "newNodeIds": [26165],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3739,
+    "replacementRootId": 26166,
+    "newNodeIds": [26166],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3742,
+    "replacementRootId": 26167,
+    "newNodeIds": [26167],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3744,
+    "replacementRootId": 26168,
+    "newNodeIds": [26168],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3747,
+    "replacementRootId": 26169,
+    "newNodeIds": [26169],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3749,
+    "replacementRootId": 26170,
+    "newNodeIds": [26170],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3752,
+    "replacementRootId": 26171,
+    "newNodeIds": [26171],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3754,
+    "replacementRootId": 26172,
+    "newNodeIds": [26172],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3757,
+    "replacementRootId": 26173,
+    "newNodeIds": [26173],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3759,
+    "replacementRootId": 26174,
+    "newNodeIds": [26174],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3762,
+    "replacementRootId": 26175,
+    "newNodeIds": [26175],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3764,
+    "replacementRootId": 26176,
+    "newNodeIds": [26176],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3767,
+    "replacementRootId": 26177,
+    "newNodeIds": [26177],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3769,
+    "replacementRootId": 26178,
+    "newNodeIds": [26178],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3772,
+    "replacementRootId": 26179,
+    "newNodeIds": [26179],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3774,
+    "replacementRootId": 26180,
+    "newNodeIds": [26180],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3777,
+    "replacementRootId": 26181,
+    "newNodeIds": [26181],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3779,
+    "replacementRootId": 26182,
+    "newNodeIds": [26182],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3782,
+    "replacementRootId": 26183,
+    "newNodeIds": [26183],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3784,
+    "replacementRootId": 26184,
+    "newNodeIds": [26184],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3787,
+    "replacementRootId": 26185,
+    "newNodeIds": [26185],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3789,
+    "replacementRootId": 26186,
+    "newNodeIds": [26186],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3792,
+    "replacementRootId": 26187,
+    "newNodeIds": [26187],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3794,
+    "replacementRootId": 26188,
+    "newNodeIds": [26188],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3797,
+    "replacementRootId": 26189,
+    "newNodeIds": [26189],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3799,
+    "replacementRootId": 26190,
+    "newNodeIds": [26190],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3802,
+    "replacementRootId": 26191,
+    "newNodeIds": [26191],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3804,
+    "replacementRootId": 26192,
+    "newNodeIds": [26192],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3808,
+    "replacementRootId": 26193,
+    "newNodeIds": [26193],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3810,
+    "replacementRootId": 26194,
+    "newNodeIds": [26194],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3821,
+    "replacementRootId": 26195,
+    "newNodeIds": [26195],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3823,
+    "replacementRootId": 26196,
+    "newNodeIds": [26196],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3829,
+    "replacementRootId": 26197,
+    "newNodeIds": [26197],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3831,
+    "replacementRootId": 26198,
+    "newNodeIds": [26198],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3836,
+    "replacementRootId": 26199,
+    "newNodeIds": [26199],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3838,
+    "replacementRootId": 26200,
+    "newNodeIds": [26200],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3849,
+    "replacementRootId": 26201,
+    "newNodeIds": [26201],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3851,
+    "replacementRootId": 26202,
+    "newNodeIds": [26202],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3863,
+    "replacementRootId": 26203,
+    "newNodeIds": [26203],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3865,
+    "replacementRootId": 26204,
+    "newNodeIds": [26204],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3871,
+    "replacementRootId": 26205,
+    "newNodeIds": [26205],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3873,
+    "replacementRootId": 26206,
+    "newNodeIds": [26206],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3878,
+    "replacementRootId": 26207,
+    "newNodeIds": [26207],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3880,
+    "replacementRootId": 26208,
+    "newNodeIds": [26208],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3885,
+    "replacementRootId": 26209,
+    "newNodeIds": [26209],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 3887,
+    "replacementRootId": 26210,
+    "newNodeIds": [26210],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 4243,
+    "replacementRootId": 26213,
+    "newNodeIds": [26211, 4221, 26212, 4226, 26213],
+    "newNodeCount": 5,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 4270,
+    "replacementRootId": 26215,
+    "newNodeIds": [26214, 4256, 26215],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 4304,
+    "replacementRootId": 26218,
+    "newNodeIds": [26216, 4280, 26217, 4287, 26218],
+    "newNodeCount": 5,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 4331,
+    "replacementRootId": 26220,
+    "newNodeIds": [26219, 4317, 26220],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 4433,
+    "replacementRootId": 26228,
+    "newNodeIds": [26221, 4344, 26222, 4356, 26223, 4367, 26224, 4377, 26225, 4387, 26226, 4410, 26227, 4422, 26228],
+    "newNodeCount": 15,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 4638,
+    "replacementRootId": 26230,
+    "newNodeIds": [26229, 4630, 26230],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 4652,
+    "replacementRootId": 26232,
+    "newNodeIds": [26231, 4644, 26232],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 4682,
+    "replacementRootId": 26234,
+    "newNodeIds": [26233, 4658, 26234],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 4695,
+    "replacementRootId": 26236,
+    "newNodeIds": [26235, 4688, 26236],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 4708,
+    "replacementRootId": 26238,
+    "newNodeIds": [26237, 4701, 26238],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 4733,
+    "replacementRootId": 26240,
+    "newNodeIds": [26239, 4714, 26240],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 4757,
+    "replacementRootId": 26242,
+    "newNodeIds": [26241, 4739, 26242],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 4784,
+    "replacementRootId": 26244,
+    "newNodeIds": [26243, 4763, 26244],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 4811,
+    "replacementRootId": 26246,
+    "newNodeIds": [26245, 4790, 26246],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 4825,
+    "replacementRootId": 26248,
+    "newNodeIds": [26247, 4817, 26248],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 4829,
+    "replacementRootId": 26259,
+    "newNodeIds": [26249, 4628, 26250, 4642, 26251, 4656, 26252, 4686, 26253, 4699, 26254, 4712, 26255, 4737, 26256, 4761, 26257, 4788, 26258, 4815, 26259],
+    "newNodeCount": 21,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 5178,
+    "replacementRootId": 26270,
+    "newNodeIds": [26260, 4982, 26261, 4992, 26262, 5010, 26263, 5018, 26264, 5034, 26265, 5050, 26266, 5087, 26267, 5146, 26268, 5156, 26269, 5166, 26270],
+    "newNodeCount": 21,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 5919,
+    "replacementRootId": 26272,
+    "newNodeIds": [26271, 5911, 26272],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 6374,
+    "replacementRootId": 26281,
+    "newNodeIds": [26273, 6256, 26274, 6260, 26275, 6275, 26276, 6279, 26277, 6304, 26278, 6350, 26279, 6358, 26280, 6366, 26281],
+    "newNodeCount": 17,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 6664,
+    "replacementRootId": 26283,
+    "newNodeIds": [26282, 6643, 26283],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 6830,
+    "replacementRootId": 26285,
+    "newNodeIds": [26284, 6827, 26285],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 6983,
+    "replacementRootId": 26295,
+    "newNodeIds": [26286, 6892, 26287, 6898, 26288, 6904, 26289, 6910, 26290, 6922, 26291, 6934, 26292, 6946, 26293, 6958, 26294, 6970, 26295],
+    "newNodeCount": 19,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 7023,
+    "replacementRootId": 26296,
+    "newNodeIds": [26296],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 7025,
+    "replacementRootId": 26297,
+    "newNodeIds": [26297],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 7039,
+    "replacementRootId": 26298,
+    "newNodeIds": [26298],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 7041,
+    "replacementRootId": 26299,
+    "newNodeIds": [26299],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 7062,
+    "replacementRootId": 26301,
+    "newNodeIds": [26300, 7046, 26301],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 7088,
+    "replacementRootId": 26303,
+    "newNodeIds": [26302, 7076, 26303],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 7102,
+    "replacementRootId": 26305,
+    "newNodeIds": [26304, 7094, 26305],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 7116,
+    "replacementRootId": 26307,
+    "newNodeIds": [26306, 7108, 26307],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 7129,
+    "replacementRootId": 26309,
+    "newNodeIds": [26308, 7122, 26309],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 7244,
+    "replacementRootId": 26311,
+    "newNodeIds": [26310, 7231, 26311],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 7266,
+    "replacementRootId": 26313,
+    "newNodeIds": [26312, 7253, 26313],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 7300,
+    "replacementRootId": 26315,
+    "newNodeIds": [26314, 7275, 26315],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 7339,
+    "replacementRootId": 26317,
+    "newNodeIds": [26316, 7309, 26317],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 7361,
+    "replacementRootId": 26319,
+    "newNodeIds": [26318, 7348, 26319],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 7470,
+    "replacementRootId": 26321,
+    "newNodeIds": [26320, 7457, 26321],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 7986,
+    "replacementRootId": 26323,
+    "newNodeIds": [26322, 7975, 26323],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 8000,
+    "replacementRootId": 26325,
+    "newNodeIds": [26324, 7989, 26325],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 8013,
+    "replacementRootId": 26328,
+    "newNodeIds": [26326, 7973, 26327, 7987, 26328],
+    "newNodeCount": 5,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 8050,
+    "replacementRootId": 26330,
+    "newNodeIds": [26329, 8040, 26330],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 8051,
+    "replacementRootId": 26332,
+    "newNodeIds": [26331, 8037, 26332],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 8302,
+    "replacementRootId": 26343,
+    "newNodeIds": [26333, 8172, 26334, 8174, 26335, 8186, 26336, 8190, 26337, 8204, 26338, 8218, 26339, 8244, 26340, 8272, 26341, 8286, 26342, 8300, 26343],
+    "newNodeCount": 21,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 8640,
+    "replacementRootId": 26345,
+    "newNodeIds": [26344, 8560, 26345],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 9250,
+    "replacementRootId": 26346,
+    "newNodeIds": [26346],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 9272,
+    "replacementRootId": 26347,
+    "newNodeIds": [26347],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 9292,
+    "replacementRootId": 26348,
+    "newNodeIds": [26348],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 9312,
+    "replacementRootId": 26349,
+    "newNodeIds": [26349],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 9314,
+    "replacementRootId": 26350,
+    "newNodeIds": [26350],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 9411,
+    "replacementRootId": 26351,
+    "newNodeIds": [26351],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 9412,
+    "replacementRootId": 26352,
+    "newNodeIds": [26352],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 9419,
+    "replacementRootId": 26353,
+    "newNodeIds": [26353],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 9666,
+    "replacementRootId": 26354,
+    "newNodeIds": [26354],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 9667,
+    "replacementRootId": 26355,
+    "newNodeIds": [26355],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 9674,
+    "replacementRootId": 26356,
+    "newNodeIds": [26356],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 10065,
+    "replacementRootId": 26357,
+    "newNodeIds": [26357],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 10131,
+    "replacementRootId": 26358,
+    "newNodeIds": [26358],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 13544,
+    "replacementRootId": 26359,
+    "newNodeIds": [26359],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 13545,
+    "replacementRootId": 26360,
+    "newNodeIds": [26360],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 13553,
+    "replacementRootId": 26361,
+    "newNodeIds": [26361],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 13618,
+    "replacementRootId": 26362,
+    "newNodeIds": [26362],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 13630,
+    "replacementRootId": 26363,
+    "newNodeIds": [26363],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 13631,
+    "replacementRootId": 26364,
+    "newNodeIds": [26364],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 13734,
+    "replacementRootId": 26365,
+    "newNodeIds": [26365],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 13738,
+    "replacementRootId": 26366,
+    "newNodeIds": [26366],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 13739,
+    "replacementRootId": 26367,
+    "newNodeIds": [26367],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 13812,
+    "replacementRootId": 26369,
+    "newNodeIds": [26368, 13767, 26369],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 13832,
+    "replacementRootId": 26370,
+    "newNodeIds": [26370],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 13852,
+    "replacementRootId": 26371,
+    "newNodeIds": [26371],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 13854,
+    "replacementRootId": 26372,
+    "newNodeIds": [26372],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 13855,
+    "replacementRootId": 26373,
+    "newNodeIds": [26373],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 13878,
+    "replacementRootId": 26374,
+    "newNodeIds": [26374],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 13898,
+    "replacementRootId": 26375,
+    "newNodeIds": [26375],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 13900,
+    "replacementRootId": 26376,
+    "newNodeIds": [26376],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 13901,
+    "replacementRootId": 26377,
+    "newNodeIds": [26377],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 13924,
+    "replacementRootId": 26378,
+    "newNodeIds": [26378],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 13944,
+    "replacementRootId": 26379,
+    "newNodeIds": [26379],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 13946,
+    "replacementRootId": 26380,
+    "newNodeIds": [26380],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 13947,
+    "replacementRootId": 26381,
+    "newNodeIds": [26381],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 13970,
+    "replacementRootId": 26382,
+    "newNodeIds": [26382],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 13990,
+    "replacementRootId": 26383,
+    "newNodeIds": [26383],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 13992,
+    "replacementRootId": 26384,
+    "newNodeIds": [26384],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 13993,
+    "replacementRootId": 26385,
+    "newNodeIds": [26385],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 14016,
+    "replacementRootId": 26386,
+    "newNodeIds": [26386],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 14036,
+    "replacementRootId": 26387,
+    "newNodeIds": [26387],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 14038,
+    "replacementRootId": 26388,
+    "newNodeIds": [26388],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 14039,
+    "replacementRootId": 26389,
+    "newNodeIds": [26389],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 14062,
+    "replacementRootId": 26390,
+    "newNodeIds": [26390],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 14082,
+    "replacementRootId": 26391,
+    "newNodeIds": [26391],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 14084,
+    "replacementRootId": 26392,
+    "newNodeIds": [26392],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 14085,
+    "replacementRootId": 26393,
+    "newNodeIds": [26393],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 14108,
+    "replacementRootId": 26394,
+    "newNodeIds": [26394],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 14128,
+    "replacementRootId": 26395,
+    "newNodeIds": [26395],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 14130,
+    "replacementRootId": 26396,
+    "newNodeIds": [26396],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 14131,
+    "replacementRootId": 26397,
+    "newNodeIds": [26397],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 14154,
+    "replacementRootId": 26398,
+    "newNodeIds": [26398],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 14174,
+    "replacementRootId": 26399,
+    "newNodeIds": [26399],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 14176,
+    "replacementRootId": 26400,
+    "newNodeIds": [26400],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 14177,
+    "replacementRootId": 26401,
+    "newNodeIds": [26401],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 14200,
+    "replacementRootId": 26402,
+    "newNodeIds": [26402],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 14220,
+    "replacementRootId": 26403,
+    "newNodeIds": [26403],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 14222,
+    "replacementRootId": 26404,
+    "newNodeIds": [26404],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 14223,
+    "replacementRootId": 26405,
+    "newNodeIds": [26405],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 14246,
+    "replacementRootId": 26406,
+    "newNodeIds": [26406],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 14266,
+    "replacementRootId": 26407,
+    "newNodeIds": [26407],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 14268,
+    "replacementRootId": 26408,
+    "newNodeIds": [26408],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 14269,
+    "replacementRootId": 26409,
+    "newNodeIds": [26409],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 14292,
+    "replacementRootId": 26410,
+    "newNodeIds": [26410],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 14312,
+    "replacementRootId": 26411,
+    "newNodeIds": [26411],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 14314,
+    "replacementRootId": 26412,
+    "newNodeIds": [26412],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 14315,
+    "replacementRootId": 26413,
+    "newNodeIds": [26413],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 15884,
+    "replacementRootId": 26414,
+    "newNodeIds": [26414],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 15892,
+    "replacementRootId": 26415,
+    "newNodeIds": [26415],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 15893,
+    "replacementRootId": 26416,
+    "newNodeIds": [26416],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 15914,
+    "replacementRootId": 26417,
+    "newNodeIds": [26417],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 15922,
+    "replacementRootId": 26418,
+    "newNodeIds": [26418],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 15923,
+    "replacementRootId": 26419,
+    "newNodeIds": [26419],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 15944,
+    "replacementRootId": 26420,
+    "newNodeIds": [26420],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 15952,
+    "replacementRootId": 26421,
+    "newNodeIds": [26421],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 15953,
+    "replacementRootId": 26422,
+    "newNodeIds": [26422],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 15974,
+    "replacementRootId": 26423,
+    "newNodeIds": [26423],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 15982,
+    "replacementRootId": 26424,
+    "newNodeIds": [26424],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 15983,
+    "replacementRootId": 26425,
+    "newNodeIds": [26425],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 16030,
+    "replacementRootId": 26426,
+    "newNodeIds": [26426],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 16037,
+    "replacementRootId": 26427,
+    "newNodeIds": [26427],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 16038,
+    "replacementRootId": 26428,
+    "newNodeIds": [26428],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 16253,
+    "replacementRootId": 26429,
+    "newNodeIds": [26429],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 16261,
+    "replacementRootId": 26430,
+    "newNodeIds": [26430],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 16262,
+    "replacementRootId": 26431,
+    "newNodeIds": [26431],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 16646,
+    "replacementRootId": 26432,
+    "newNodeIds": [26432],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 16666,
+    "replacementRootId": 26433,
+    "newNodeIds": [26433],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 16688,
+    "replacementRootId": 26434,
+    "newNodeIds": [26434],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 16690,
+    "replacementRootId": 26435,
+    "newNodeIds": [26435],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 16739,
+    "replacementRootId": 26437,
+    "newNodeIds": [26436, 16730, 26437],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 18069,
+    "replacementRootId": 26439,
+    "newNodeIds": [26438, 18066, 26439],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 18185,
+    "replacementRootId": 26441,
+    "newNodeIds": [26440, 18182, 26441],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 18192,
+    "replacementRootId": 26443,
+    "newNodeIds": [26442, 18189, 26443],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 18198,
+    "replacementRootId": 26444,
+    "newNodeIds": [26444],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 18204,
+    "replacementRootId": 26445,
+    "newNodeIds": [26445],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 18556,
+    "replacementRootId": 26447,
+    "newNodeIds": [26446, 18512, 26447],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 19644,
+    "replacementRootId": 26449,
+    "newNodeIds": [26448, 19637, 26449],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 19870,
+    "replacementRootId": 26451,
+    "newNodeIds": [26450, 19866, 26451],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 19937,
+    "replacementRootId": 26453,
+    "newNodeIds": [26452, 19932, 26453],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 20162,
+    "replacementRootId": 26455,
+    "newNodeIds": [26454, 20155, 26455],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 21282,
+    "replacementRootId": 26457,
+    "newNodeIds": [26456, 21271, 26457],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 21595,
+    "replacementRootId": 26458,
+    "newNodeIds": [26458],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 22022,
+    "replacementRootId": 26460,
+    "newNodeIds": [26459, 22018, 26460],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 22053,
+    "replacementRootId": 26462,
+    "newNodeIds": [26461, 22025, 26462],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 22319,
+    "replacementRootId": 26463,
+    "newNodeIds": [26463],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 22332,
+    "replacementRootId": 26465,
+    "newNodeIds": [26464, 22329, 26465],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 22721,
+    "replacementRootId": 26467,
+    "newNodeIds": [26466, 22717, 26467],
+    "newNodeCount": 3,
+    "elaborationKind": "Baker",
+    "elaborationSource": "Match"
+  },
+  {
+    "originalNodeId": 24230,
+    "replacementRootId": 26468,
+    "newNodeIds": [26468],
     "newNodeCount": 1,
     "elaborationKind": "Baker",
     "elaborationSource": "Lambda"
+  },
+  {
+    "originalNodeId": 25426,
+    "replacementRootId": 26469,
+    "newNodeIds": [26469],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 25441,
+    "replacementRootId": 26470,
+    "newNodeIds": [26470],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 25456,
+    "replacementRootId": 26471,
+    "newNodeIds": [26471],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 25471,
+    "replacementRootId": 26472,
+    "newNodeIds": [26472],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 25486,
+    "replacementRootId": 26473,
+    "newNodeIds": [26473],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 25501,
+    "replacementRootId": 26474,
+    "newNodeIds": [26474],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 25516,
+    "replacementRootId": 26475,
+    "newNodeIds": [26475],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 25695,
+    "replacementRootId": 26476,
+    "newNodeIds": [26476],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
+  },
+  {
+    "originalNodeId": 25697,
+    "replacementRootId": 26477,
+    "newNodeIds": [26477],
+    "newNodeCount": 1,
+    "elaborationKind": "Baker",
+    "elaborationSource": "UnionCase"
   }
   ],
   "newNodes": [
-    {"id": 1537, "kind": "Lambda\n  ([(\"h\",\n     TVar\n       { Id = 9\n       ..."}
+    {"id": 26157, "kind": "DUConstruct (\"Some\", 1, None, None)"},
+    {"id": 26158, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26159, "kind": "DUConstruct (\"Some\", 1, None, None)"},
+    {"id": 26160, "kind": "DUConstruct (\"Some\", 1, Some (NodeId 3651), None)"},
+    {"id": 26161, "kind": "DUConstruct (\"Prim\", 0, None, None)"},
+    {"id": 26162, "kind": "DUConstruct (\"Prim\", 0, Some (NodeId 3728), None)"},
+    {"id": 26163, "kind": "DUConstruct (\"Prim\", 0, None, None)"},
+    {"id": 26164, "kind": "DUConstruct (\"Prim\", 0, Some (NodeId 3733), None)"},
+    {"id": 26165, "kind": "DUConstruct (\"Prim\", 0, None, None)"},
+    {"id": 26166, "kind": "DUConstruct (\"Prim\", 0, Some (NodeId 3738), None)"},
+    {"id": 26167, "kind": "DUConstruct (\"Prim\", 0, None, None)"},
+    {"id": 26168, "kind": "DUConstruct (\"Prim\", 0, Some (NodeId 3743), None)"},
+    {"id": 26169, "kind": "DUConstruct (\"Prim\", 0, None, None)"},
+    {"id": 26170, "kind": "DUConstruct (\"Prim\", 0, Some (NodeId 3748), None)"},
+    {"id": 26171, "kind": "DUConstruct (\"Prim\", 0, None, None)"},
+    {"id": 26172, "kind": "DUConstruct (\"Prim\", 0, Some (NodeId 3753), None)"},
+    {"id": 26173, "kind": "DUConstruct (\"Prim\", 0, None, None)"},
+    {"id": 26174, "kind": "DUConstruct (\"Prim\", 0, Some (NodeId 3758), None)"},
+    {"id": 26175, "kind": "DUConstruct (\"Prim\", 0, None, None)"},
+    {"id": 26176, "kind": "DUConstruct (\"Prim\", 0, Some (NodeId 3763), None)"},
+    {"id": 26177, "kind": "DUConstruct (\"Prim\", 0, None, None)"},
+    {"id": 26178, "kind": "DUConstruct (\"Prim\", 0, Some (NodeId 3768), None)"},
+    {"id": 26179, "kind": "DUConstruct (\"Prim\", 0, None, None)"},
+    {"id": 26180, "kind": "DUConstruct (\"Prim\", 0, Some (NodeId 3773), None)"},
+    {"id": 26181, "kind": "DUConstruct (\"Prim\", 0, None, None)"},
+    {"id": 26182, "kind": "DUConstruct (\"Prim\", 0, Some (NodeId 3778), None)"},
+    {"id": 26183, "kind": "DUConstruct (\"Prim\", 0, None, None)"},
+    {"id": 26184, "kind": "DUConstruct (\"Prim\", 0, Some (NodeId 3783), None)"},
+    {"id": 26185, "kind": "DUConstruct (\"Prim\", 0, None, None)"},
+    {"id": 26186, "kind": "DUConstruct (\"Prim\", 0, Some (NodeId 3788), None)"},
+    {"id": 26187, "kind": "DUConstruct (\"Prim\", 0, None, None)"},
+    {"id": 26188, "kind": "DUConstruct (\"Prim\", 0, Some (NodeId 3793), None)"},
+    {"id": 26189, "kind": "DUConstruct (\"Prim\", 0, None, None)"},
+    {"id": 26190, "kind": "DUConstruct (\"Prim\", 0, Some (NodeId 3798), None)"},
+    {"id": 26191, "kind": "DUConstruct (\"Prim\", 0, None, None)"},
+    {"id": 26192, "kind": "DUConstruct (\"Prim\", 0, Some (NodeId 3803), None)"},
+    {"id": 26193, "kind": "DUConstruct (\"FixedData\", 1, None, None)"},
+    {"id": 26194, "kind": "DUConstruct (\"FixedData\", 1, Some (NodeId 3809), N..."},
+    {"id": 26195, "kind": "DUConstruct (\"Enum\", 2, None, None)"},
+    {"id": 26196, "kind": "DUConstruct (\"Enum\", 2, Some (NodeId 3822), None)"},
+    {"id": 26197, "kind": "DUConstruct (\"Optional\", 3, None, None)"},
+    {"id": 26198, "kind": "DUConstruct (\"Optional\", 3, Some (NodeId 3830), No..."},
+    {"id": 26199, "kind": "DUConstruct (\"List\", 4, None, None)"},
+    {"id": 26200, "kind": "DUConstruct (\"List\", 4, Some (NodeId 3837), None)"},
+    {"id": 26201, "kind": "DUConstruct (\"FixedList\", 5, None, None)"},
+    {"id": 26202, "kind": "DUConstruct (\"FixedList\", 5, Some (NodeId 3850), N..."},
+    {"id": 26203, "kind": "DUConstruct (\"Map\", 6, None, None)"},
+    {"id": 26204, "kind": "DUConstruct (\"Map\", 6, Some (NodeId 3864), None)"},
+    {"id": 26205, "kind": "DUConstruct (\"Union\", 7, None, None)"},
+    {"id": 26206, "kind": "DUConstruct (\"Union\", 7, Some (NodeId 3872), None)"},
+    {"id": 26207, "kind": "DUConstruct (\"Struct\", 8, None, None)"},
+    {"id": 26208, "kind": "DUConstruct (\"Struct\", 8, Some (NodeId 3879), None..."},
+    {"id": 26209, "kind": "DUConstruct (\"TypeRef\", 9, None, None)"},
+    {"id": 26210, "kind": "DUConstruct (\"TypeRef\", 9, Some (NodeId 3886), Non..."},
+    {"id": 26211, "kind": "DUEliminate (NodeId 4220, 0, \"Prim\", TApp ({ Name ..."},
+    {"id": 4221, "kind": "Binding (\"k\", false, false, None)"},
+    {"id": 26212, "kind": "DUEliminate\n  (NodeId 4220, 9, \"TypeRef\", TApp ({ ..."},
+    {"id": 4226, "kind": "Binding (\"name\", false, false, None)"},
+    {"id": 26213, "kind": "CaseElimination\n  (NodeId 4220,\n   [{ Pattern =\n  ..."},
+    {"id": 26214, "kind": "DUEliminate\n  (NodeId 4255, 1, \"Some\",\n   TVar { I..."},
+    {"id": 4256, "kind": "Binding (\"tt\", false, false, None)"},
+    {"id": 26215, "kind": "CaseElimination\n  (NodeId 4255,\n   [{ Pattern =\n  ..."},
+    {"id": 26216, "kind": "DUEliminate (NodeId 4279, 0, \"Prim\", TApp ({ Name ..."},
+    {"id": 4280, "kind": "Binding (\"k\", false, false, None)"},
+    {"id": 26217, "kind": "DUEliminate\n  (NodeId 4279, 9, \"TypeRef\", TApp ({ ..."},
+    {"id": 4287, "kind": "Binding (\"name\", false, false, None)"},
+    {"id": 26218, "kind": "CaseElimination\n  (NodeId 4279,\n   [{ Pattern =\n  ..."},
+    {"id": 26219, "kind": "DUEliminate\n  (NodeId 4316, 1, \"Some\",\n   TVar { I..."},
+    {"id": 4317, "kind": "Binding (\"tt\", false, false, None)"},
+    {"id": 26220, "kind": "CaseElimination\n  (NodeId 4316,\n   [{ Pattern =\n  ..."},
+    {"id": 26221, "kind": "DUEliminate\n  (NodeId 4343, 8, \"Struct\",\n   TApp\n ..."},
+    {"id": 4344, "kind": "Binding (\"fields\", false, false, None)"},
+    {"id": 26222, "kind": "DUEliminate\n  (NodeId 4343, 5, \"FixedList\", TApp (..."},
+    {"id": 4356, "kind": "Binding (\"spec\", false, false, None)"},
+    {"id": 26223, "kind": "DUEliminate (NodeId 4343, 4, \"List\", TApp ({ Name ..."},
+    {"id": 4367, "kind": "Binding (\"inner\", false, false, None)"},
+    {"id": 26224, "kind": "DUEliminate\n  (NodeId 4343, 3, \"Optional\", TApp ({..."},
+    {"id": 4377, "kind": "Binding (\"inner\", false, false, None)"},
+    {"id": 26225, "kind": "DUEliminate (NodeId 4343, 6, \"Map\", TApp ({ Name =..."},
+    {"id": 4387, "kind": "Binding (\"spec\", false, false, None)"},
+    {"id": 26226, "kind": "DUEliminate\n  (NodeId 4343, 7, \"Union\",\n   TApp\n  ..."},
+    {"id": 4410, "kind": "Binding (\"cases\", false, false, None)"},
+    {"id": 26227, "kind": "DUEliminate\n  (NodeId 4343, 9, \"TypeRef\", TApp ({ ..."},
+    {"id": 4422, "kind": "Binding (\"name\", false, false, None)"},
+    {"id": 26228, "kind": "CaseElimination\n  (NodeId 4343,\n   [{ Pattern =\n  ..."},
+    {"id": 26229, "kind": "DUEliminate (NodeId 4629, 0, \"Prim\", TApp ({ Name ..."},
+    {"id": 4630, "kind": "Binding (\"kb\", false, false, None)"},
+    {"id": 26230, "kind": "CaseElimination\n  (NodeId 4629,\n   [{ Pattern =\n  ..."},
+    {"id": 26231, "kind": "DUEliminate\n  (NodeId 4643, 1, \"FixedData\",\n   TAp..."},
+    {"id": 4644, "kind": "Binding (\"nb\", false, false, None)"},
+    {"id": 26232, "kind": "CaseElimination\n  (NodeId 4643,\n   [{ Pattern =\n  ..."},
+    {"id": 26233, "kind": "DUEliminate (NodeId 4657, 2, \"Enum\", TApp ({ Name ..."},
+    {"id": 4658, "kind": "Binding (\"sb\", false, false, None)"},
+    {"id": 26234, "kind": "CaseElimination\n  (NodeId 4657,\n   [{ Pattern =\n  ..."},
+    {"id": 26235, "kind": "DUEliminate\n  (NodeId 4687, 3, \"Optional\", TApp ({..."},
+    {"id": 4688, "kind": "Binding (\"ib\", false, false, None)"},
+    {"id": 26236, "kind": "CaseElimination\n  (NodeId 4687,\n   [{ Pattern =\n  ..."},
+    {"id": 26237, "kind": "DUEliminate (NodeId 4700, 4, \"List\", TApp ({ Name ..."},
+    {"id": 4701, "kind": "Binding (\"ib\", false, false, None)"},
+    {"id": 26238, "kind": "CaseElimination\n  (NodeId 4700,\n   [{ Pattern =\n  ..."},
+    {"id": 26239, "kind": "DUEliminate\n  (NodeId 4713, 5, \"FixedList\", TApp (..."},
+    {"id": 4714, "kind": "Binding (\"fb\", false, false, None)"},
+    {"id": 26240, "kind": "CaseElimination\n  (NodeId 4713,\n   [{ Pattern =\n  ..."},
+    {"id": 26241, "kind": "DUEliminate (NodeId 4738, 6, \"Map\", TApp ({ Name =..."},
+    {"id": 4739, "kind": "Binding (\"mb\", false, false, None)"},
+    {"id": 26242, "kind": "CaseElimination\n  (NodeId 4738,\n   [{ Pattern =\n  ..."},
+    {"id": 26243, "kind": "DUEliminate\n  (NodeId 4762, 7, \"Union\",\n   TApp\n  ..."},
+    {"id": 4763, "kind": "Binding (\"cb\", false, false, None)"},
+    {"id": 26244, "kind": "CaseElimination\n  (NodeId 4762,\n   [{ Pattern =\n  ..."},
+    {"id": 26245, "kind": "DUEliminate\n  (NodeId 4789, 8, \"Struct\",\n   TApp\n ..."},
+    {"id": 4790, "kind": "Binding (\"fb\", false, false, None)"},
+    {"id": 26246, "kind": "CaseElimination\n  (NodeId 4789,\n   [{ Pattern =\n  ..."},
+    {"id": 26247, "kind": "DUEliminate\n  (NodeId 4816, 9, \"TypeRef\", TApp ({ ..."},
+    {"id": 4817, "kind": "Binding (\"nb\", false, false, None)"},
+    {"id": 26248, "kind": "CaseElimination\n  (NodeId 4816,\n   [{ Pattern =\n  ..."},
+    {"id": 26249, "kind": "DUEliminate (NodeId 4627, 0, \"Prim\", TApp ({ Name ..."},
+    {"id": 4628, "kind": "Binding (\"ka\", false, false, None)"},
+    {"id": 26250, "kind": "DUEliminate\n  (NodeId 4627, 1, \"FixedData\",\n   TAp..."},
+    {"id": 4642, "kind": "Binding (\"na\", false, false, None)"},
+    {"id": 26251, "kind": "DUEliminate (NodeId 4627, 2, \"Enum\", TApp ({ Name ..."},
+    {"id": 4656, "kind": "Binding (\"sa\", false, false, None)"},
+    {"id": 26252, "kind": "DUEliminate\n  (NodeId 4627, 3, \"Optional\", TApp ({..."},
+    {"id": 4686, "kind": "Binding (\"ia\", false, false, None)"},
+    {"id": 26253, "kind": "DUEliminate (NodeId 4627, 4, \"List\", TApp ({ Name ..."},
+    {"id": 4699, "kind": "Binding (\"ia\", false, false, None)"},
+    {"id": 26254, "kind": "DUEliminate\n  (NodeId 4627, 5, \"FixedList\", TApp (..."},
+    {"id": 4712, "kind": "Binding (\"fa\", false, false, None)"},
+    {"id": 26255, "kind": "DUEliminate (NodeId 4627, 6, \"Map\", TApp ({ Name =..."},
+    {"id": 4737, "kind": "Binding (\"ma\", false, false, None)"},
+    {"id": 26256, "kind": "DUEliminate\n  (NodeId 4627, 7, \"Union\",\n   TApp\n  ..."},
+    {"id": 4761, "kind": "Binding (\"ca\", false, false, None)"},
+    {"id": 26257, "kind": "DUEliminate\n  (NodeId 4627, 8, \"Struct\",\n   TApp\n ..."},
+    {"id": 4788, "kind": "Binding (\"fa\", false, false, None)"},
+    {"id": 26258, "kind": "DUEliminate\n  (NodeId 4627, 9, \"TypeRef\", TApp ({ ..."},
+    {"id": 4815, "kind": "Binding (\"na\", false, false, None)"},
+    {"id": 26259, "kind": "CaseElimination\n  (NodeId 4627,\n   [{ Pattern =\n  ..."},
+    {"id": 26260, "kind": "DUEliminate (NodeId 4981, 0, \"Prim\", TApp ({ Name ..."},
+    {"id": 4982, "kind": "Binding (\"k\", false, false, None)"},
+    {"id": 26261, "kind": "DUEliminate\n  (NodeId 4981, 1, \"FixedData\",\n   TAp..."},
+    {"id": 4992, "kind": "Binding (\"n\", false, false, None)"},
+    {"id": 26262, "kind": "DUEliminate (NodeId 4981, 2, \"Enum\", TApp ({ Name ..."},
+    {"id": 5010, "kind": "Binding (\"spec\", false, false, None)"},
+    {"id": 26263, "kind": "DUEliminate\n  (NodeId 4981, 3, \"Optional\", TApp ({..."},
+    {"id": 5018, "kind": "Binding (\"inner\", false, false, None)"},
+    {"id": 26264, "kind": "DUEliminate (NodeId 4981, 4, \"List\", TApp ({ Name ..."},
+    {"id": 5034, "kind": "Binding (\"inner\", false, false, None)"},
+    {"id": 26265, "kind": "DUEliminate\n  (NodeId 4981, 5, \"FixedList\", TApp (..."},
+    {"id": 5050, "kind": "Binding (\"spec\", false, false, None)"},
+    {"id": 26266, "kind": "DUEliminate (NodeId 4981, 6, \"Map\", TApp ({ Name =..."},
+    {"id": 5087, "kind": "Binding (\"spec\", false, false, None)"},
+    {"id": 26267, "kind": "DUEliminate\n  (NodeId 4981, 7, \"Union\",\n   TApp\n  ..."},
+    {"id": 5146, "kind": "Binding (\"cases\", false, false, None)"},
+    {"id": 26268, "kind": "DUEliminate\n  (NodeId 4981, 8, \"Struct\",\n   TApp\n ..."},
+    {"id": 5156, "kind": "Binding (\"fields\", false, false, None)"},
+    {"id": 26269, "kind": "DUEliminate\n  (NodeId 4981, 9, \"TypeRef\", TApp ({ ..."},
+    {"id": 5166, "kind": "Binding (\"name\", false, false, None)"},
+    {"id": 26270, "kind": "CaseElimination\n  (NodeId 4981,\n   [{ Pattern =\n  ..."},
+    {"id": 26271, "kind": "DUEliminate (NodeId 5910, 0, \"Prim\", TApp ({ Name ..."},
+    {"id": 5911, "kind": "Binding (\"k\", false, false, None)"},
+    {"id": 26272, "kind": "CaseElimination\n  (NodeId 5910,\n   [{ Pattern =\n  ..."},
+    {"id": 26273, "kind": "DUEliminate (NodeId 6255, 0, \"Prim\", TApp ({ Name ..."},
+    {"id": 6256, "kind": "Binding (\"k\", false, false, None)"},
+    {"id": 26274, "kind": "DUEliminate\n  (NodeId 6255, 1, \"FixedData\",\n   TAp..."},
+    {"id": 6260, "kind": "Binding (\"n\", false, false, None)"},
+    {"id": 26275, "kind": "DUEliminate (NodeId 6255, 2, \"Enum\", TApp ({ Name ..."},
+    {"id": 6275, "kind": "Binding (\"spec\", false, false, None)"},
+    {"id": 26276, "kind": "DUEliminate\n  (NodeId 6255, 3, \"Optional\", TApp ({..."},
+    {"id": 6279, "kind": "Binding (\"inner\", false, false, None)"},
+    {"id": 26277, "kind": "DUEliminate\n  (NodeId 6255, 5, \"FixedList\", TApp (..."},
+    {"id": 6304, "kind": "Binding (\"spec\", false, false, None)"},
+    {"id": 26278, "kind": "DUEliminate\n  (NodeId 6255, 7, \"Union\",\n   TApp\n  ..."},
+    {"id": 6350, "kind": "Binding (\"cases\", false, false, None)"},
+    {"id": 26279, "kind": "DUEliminate\n  (NodeId 6255, 8, \"Struct\",\n   TApp\n ..."},
+    {"id": 6358, "kind": "Binding (\"fields\", false, false, None)"},
+    {"id": 26280, "kind": "DUEliminate\n  (NodeId 6255, 9, \"TypeRef\", TApp ({ ..."},
+    {"id": 6366, "kind": "Binding (\"name\", false, false, None)"},
+    {"id": 26281, "kind": "CaseElimination\n  (NodeId 6255,\n   [{ Pattern =\n  ..."},
+    {"id": 26282, "kind": "DUEliminate\n  (NodeId 6639, 1, \"Some\",\n   TVar { I..."},
+    {"id": 6643, "kind": "Binding (\"tt\", false, false, None)"},
+    {"id": 26283, "kind": "CaseElimination\n  (NodeId 6639,\n   [{ Pattern =\n  ..."},
+    {"id": 26284, "kind": "DUEliminate\n  (NodeId 6826, 9, \"TypeRef\", TApp ({ ..."},
+    {"id": 6827, "kind": "Binding (\"name\", false, false, None)"},
+    {"id": 26285, "kind": "CaseElimination\n  (NodeId 6826,\n   [{ Pattern =\n  ..."},
+    {"id": 26286, "kind": "DUEliminate (NodeId 6891, 0, \"Prim\", TApp ({ Name ..."},
+    {"id": 6892, "kind": "Binding (\"ka\", false, false, None)"},
+    {"id": 26287, "kind": "DUEliminate\n  (NodeId 6891, 1, \"FixedData\",\n   TAp..."},
+    {"id": 6898, "kind": "Binding (\"na\", false, false, None)"},
+    {"id": 26288, "kind": "DUEliminate (NodeId 6891, 2, \"Enum\", TApp ({ Name ..."},
+    {"id": 6904, "kind": "Binding (\"ea\", false, false, None)"},
+    {"id": 26289, "kind": "DUEliminate\n  (NodeId 6891, 3, \"Optional\", TApp ({..."},
+    {"id": 6910, "kind": "Binding (\"ia\", false, false, None)"},
+    {"id": 26290, "kind": "DUEliminate (NodeId 6891, 4, \"List\", TApp ({ Name ..."},
+    {"id": 6922, "kind": "Binding (\"ia\", false, false, None)"},
+    {"id": 26291, "kind": "DUEliminate\n  (NodeId 6891, 5, \"FixedList\", TApp (..."},
+    {"id": 6934, "kind": "Binding (\"fa\", false, false, None)"},
+    {"id": 26292, "kind": "DUEliminate (NodeId 6891, 6, \"Map\", TApp ({ Name =..."},
+    {"id": 6946, "kind": "Binding (\"ma\", false, false, None)"},
+    {"id": 26293, "kind": "DUEliminate\n  (NodeId 6891, 7, \"Union\",\n   TApp\n  ..."},
+    {"id": 6958, "kind": "Binding (\"ca\", false, false, None)"},
+    {"id": 26294, "kind": "DUEliminate\n  (NodeId 6891, 8, \"Struct\",\n   TApp\n ..."},
+    {"id": 6970, "kind": "Binding (\"fa\", false, false, None)"},
+    {"id": 26295, "kind": "CaseElimination\n  (NodeId 6891,\n   [{ Pattern =\n  ..."},
+    {"id": 26296, "kind": "DUConstruct (\"Some\", 1, None, None)"},
+    {"id": 26297, "kind": "DUConstruct (\"Some\", 1, Some (NodeId 7024), None)"},
+    {"id": 26298, "kind": "DUConstruct (\"Some\", 1, None, None)"},
+    {"id": 26299, "kind": "DUConstruct (\"Some\", 1, Some (NodeId 7040), None)"},
+    {"id": 26300, "kind": "DUEliminate\n  (NodeId 7044, 1, \"Some\",\n   TVar { I..."},
+    {"id": 7046, "kind": "Binding (\"xa\", false, false, None)"},
+    {"id": 26301, "kind": "CaseElimination\n  (NodeId 7044,\n   [{ Pattern =\n  ..."},
+    {"id": 26302, "kind": "DUEliminate\n  (NodeId 7074, 1, \"Some\",\n   TVar { I..."},
+    {"id": 7076, "kind": "Binding (\"xb\", false, false, None)"},
+    {"id": 26303, "kind": "CaseElimination\n  (NodeId 7074,\n   [{ Pattern =\n  ..."},
+    {"id": 26304, "kind": "DUEliminate (NodeId 7093, 0, \"Prim\", TApp ({ Name ..."},
+    {"id": 7094, "kind": "Binding (\"kb\", false, false, None)"},
+    {"id": 26305, "kind": "CaseElimination\n  (NodeId 7093,\n   [{ Pattern =\n  ..."},
+    {"id": 26306, "kind": "DUEliminate\n  (NodeId 7107, 1, \"FixedData\",\n   TAp..."},
+    {"id": 7108, "kind": "Binding (\"nb\", false, false, None)"},
+    {"id": 26307, "kind": "CaseElimination\n  (NodeId 7107,\n   [{ Pattern =\n  ..."},
+    {"id": 26308, "kind": "DUEliminate (NodeId 7121, 2, \"Enum\", TApp ({ Name ..."},
+    {"id": 7122, "kind": "Binding (\"eb\", false, false, None)"},
+    {"id": 26309, "kind": "CaseElimination\n  (NodeId 7121,\n   [{ Pattern =\n  ..."},
+    {"id": 26310, "kind": "DUEliminate\n  (NodeId 7230, 3, \"Optional\", TApp ({..."},
+    {"id": 7231, "kind": "Binding (\"ib\", false, false, None)"},
+    {"id": 26311, "kind": "CaseElimination\n  (NodeId 7230,\n   [{ Pattern =\n  ..."},
+    {"id": 26312, "kind": "DUEliminate (NodeId 7252, 4, \"List\", TApp ({ Name ..."},
+    {"id": 7253, "kind": "Binding (\"ib\", false, false, None)"},
+    {"id": 26313, "kind": "CaseElimination\n  (NodeId 7252,\n   [{ Pattern =\n  ..."},
+    {"id": 26314, "kind": "DUEliminate\n  (NodeId 7274, 5, \"FixedList\", TApp (..."},
+    {"id": 7275, "kind": "Binding (\"fb\", false, false, None)"},
+    {"id": 26315, "kind": "CaseElimination\n  (NodeId 7274,\n   [{ Pattern =\n  ..."},
+    {"id": 26316, "kind": "DUEliminate (NodeId 7308, 6, \"Map\", TApp ({ Name =..."},
+    {"id": 7309, "kind": "Binding (\"mb\", false, false, None)"},
+    {"id": 26317, "kind": "CaseElimination\n  (NodeId 7308,\n   [{ Pattern =\n  ..."},
+    {"id": 26318, "kind": "DUEliminate\n  (NodeId 7347, 7, \"Union\",\n   TApp\n  ..."},
+    {"id": 7348, "kind": "Binding (\"cb\", false, false, None)"},
+    {"id": 26319, "kind": "CaseElimination\n  (NodeId 7347,\n   [{ Pattern =\n  ..."},
+    {"id": 26320, "kind": "DUEliminate\n  (NodeId 7456, 8, \"Struct\",\n   TApp\n ..."},
+    {"id": 7457, "kind": "Binding (\"fb\", false, false, None)"},
+    {"id": 26321, "kind": "CaseElimination\n  (NodeId 7456,\n   [{ Pattern =\n  ..."},
+    {"id": 26322, "kind": "DUEliminate\n  (NodeId 7974, 7, \"Union\",\n   TApp\n  ..."},
+    {"id": 7975, "kind": "Binding (\"nc\", false, false, None)"},
+    {"id": 26323, "kind": "CaseElimination\n  (NodeId 7974,\n   [{ Pattern =\n  ..."},
+    {"id": 26324, "kind": "DUEliminate\n  (NodeId 7988, 8, \"Struct\",\n   TApp\n ..."},
+    {"id": 7989, "kind": "Binding (\"nfs\", false, false, None)"},
+    {"id": 26325, "kind": "CaseElimination\n  (NodeId 7988,\n   [{ Pattern =\n  ..."},
+    {"id": 26326, "kind": "DUEliminate\n  (NodeId 7972, 7, \"Union\",\n   TApp\n  ..."},
+    {"id": 7973, "kind": "Binding (\"oc\", false, false, None)"},
+    {"id": 26327, "kind": "DUEliminate\n  (NodeId 7972, 8, \"Struct\",\n   TApp\n ..."},
+    {"id": 7987, "kind": "Binding (\"ofs\", false, false, None)"},
+    {"id": 26328, "kind": "CaseElimination\n  (NodeId 7972,\n   [{ Pattern =\n  ..."},
+    {"id": 26329, "kind": "DUEliminate\n  (NodeId 8038, 1, \"Some\",\n   TVar { I..."},
+    {"id": 8040, "kind": "Binding (\"n\", false, false, None)"},
+    {"id": 26330, "kind": "CaseElimination\n  (NodeId 8038,\n   [{ Pattern =\n  ..."},
+    {"id": 26331, "kind": "DUEliminate\n  (NodeId 8035, 1, \"Some\",\n   TVar { I..."},
+    {"id": 8037, "kind": "Binding (\"o\", false, false, None)"},
+    {"id": 26332, "kind": "CaseElimination\n  (NodeId 8035,\n   [{ Pattern =\n  ..."},
+    {"id": 26333, "kind": "DUEliminate (NodeId 8171, 0, \"Prim\", TApp ({ Name ..."},
+    {"id": 8172, "kind": "Binding (\"k\", false, false, None)"},
+    {"id": 26334, "kind": "DUEliminate\n  (NodeId 8171, 1, \"FixedData\",\n   TAp..."},
+    {"id": 8174, "kind": "Binding (\"n\", false, false, None)"},
+    {"id": 26335, "kind": "DUEliminate (NodeId 8171, 2, \"Enum\", TApp ({ Name ..."},
+    {"id": 8186, "kind": "Binding (\"spec\", false, false, None)"},
+    {"id": 26336, "kind": "DUEliminate\n  (NodeId 8171, 3, \"Optional\", TApp ({..."},
+    {"id": 8190, "kind": "Binding (\"inner\", false, false, None)"},
+    {"id": 26337, "kind": "DUEliminate (NodeId 8171, 4, \"List\", TApp ({ Name ..."},
+    {"id": 8204, "kind": "Binding (\"inner\", false, false, None)"},
+    {"id": 26338, "kind": "DUEliminate\n  (NodeId 8171, 5, \"FixedList\", TApp (..."},
+    {"id": 8218, "kind": "Binding (\"spec\", false, false, None)"},
+    {"id": 26339, "kind": "DUEliminate (NodeId 8171, 6, \"Map\", TApp ({ Name =..."},
+    {"id": 8244, "kind": "Binding (\"spec\", false, false, None)"},
+    {"id": 26340, "kind": "DUEliminate\n  (NodeId 8171, 7, \"Union\",\n   TApp\n  ..."},
+    {"id": 8272, "kind": "Binding (\"cases\", false, false, None)"},
+    {"id": 26341, "kind": "DUEliminate\n  (NodeId 8171, 8, \"Struct\",\n   TApp\n ..."},
+    {"id": 8286, "kind": "Binding (\"fields\", false, false, None)"},
+    {"id": 26342, "kind": "DUEliminate\n  (NodeId 8171, 9, \"TypeRef\", TApp ({ ..."},
+    {"id": 8300, "kind": "Binding (\"name\", false, false, None)"},
+    {"id": 26343, "kind": "CaseElimination\n  (NodeId 8171,\n   [{ Pattern =\n  ..."},
+    {"id": 26344, "kind": "DUEliminate\n  (NodeId 8559, 8, \"Struct\",\n   TApp\n ..."},
+    {"id": 8560, "kind": "Binding (\"fields\", false, false, None)"},
+    {"id": 26345, "kind": "CaseElimination\n  (NodeId 8559,\n   [{ Pattern =\n  ..."},
+    {"id": 26346, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26347, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26348, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26349, "kind": "DUConstruct (\"Some\", 1, None, None)"},
+    {"id": 26350, "kind": "DUConstruct (\"Some\", 1, Some (NodeId 9313), None)"},
+    {"id": 26351, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26352, "kind": "DUConstruct (\"Some\", 1, None, None)"},
+    {"id": 26353, "kind": "DUConstruct (\"Some\", 1, Some (NodeId 9418), None)"},
+    {"id": 26354, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26355, "kind": "DUConstruct (\"Some\", 1, None, None)"},
+    {"id": 26356, "kind": "DUConstruct (\"Some\", 1, Some (NodeId 9673), None)"},
+    {"id": 26357, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26358, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26359, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26360, "kind": "DUConstruct (\"Some\", 1, None, None)"},
+    {"id": 26361, "kind": "DUConstruct (\"Some\", 1, Some (NodeId 13552), None)"},
+    {"id": 26362, "kind": "DUConstruct (\"Some\", 1, None, None)"},
+    {"id": 26363, "kind": "DUConstruct (\"Some\", 1, Some (NodeId 13629), None)"},
+    {"id": 26364, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26365, "kind": "DUConstruct (\"Some\", 1, None, None)"},
+    {"id": 26366, "kind": "DUConstruct (\"Some\", 1, Some (NodeId 13737), None)"},
+    {"id": 26367, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26368, "kind": "DUEliminate\n  (NodeId 13765, 1, \"Some\",\n   TVar { ..."},
+    {"id": 13767, "kind": "Binding (\"f\", false, false, None)"},
+    {"id": 26369, "kind": "CaseElimination\n  (NodeId 13765,\n   [{ Pattern =\n ..."},
+    {"id": 26370, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26371, "kind": "DUConstruct (\"Some\", 1, None, None)"},
+    {"id": 26372, "kind": "DUConstruct (\"Some\", 1, Some (NodeId 13853), None)"},
+    {"id": 26373, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26374, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26375, "kind": "DUConstruct (\"Some\", 1, None, None)"},
+    {"id": 26376, "kind": "DUConstruct (\"Some\", 1, Some (NodeId 13899), None)"},
+    {"id": 26377, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26378, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26379, "kind": "DUConstruct (\"Some\", 1, None, None)"},
+    {"id": 26380, "kind": "DUConstruct (\"Some\", 1, Some (NodeId 13945), None)"},
+    {"id": 26381, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26382, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26383, "kind": "DUConstruct (\"Some\", 1, None, None)"},
+    {"id": 26384, "kind": "DUConstruct (\"Some\", 1, Some (NodeId 13991), None)"},
+    {"id": 26385, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26386, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26387, "kind": "DUConstruct (\"Some\", 1, None, None)"},
+    {"id": 26388, "kind": "DUConstruct (\"Some\", 1, Some (NodeId 14037), None)"},
+    {"id": 26389, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26390, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26391, "kind": "DUConstruct (\"Some\", 1, None, None)"},
+    {"id": 26392, "kind": "DUConstruct (\"Some\", 1, Some (NodeId 14083), None)"},
+    {"id": 26393, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26394, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26395, "kind": "DUConstruct (\"Some\", 1, None, None)"},
+    {"id": 26396, "kind": "DUConstruct (\"Some\", 1, Some (NodeId 14129), None)"},
+    {"id": 26397, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26398, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26399, "kind": "DUConstruct (\"Some\", 1, None, None)"},
+    {"id": 26400, "kind": "DUConstruct (\"Some\", 1, Some (NodeId 14175), None)"},
+    {"id": 26401, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26402, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26403, "kind": "DUConstruct (\"Some\", 1, None, None)"},
+    {"id": 26404, "kind": "DUConstruct (\"Some\", 1, Some (NodeId 14221), None)"},
+    {"id": 26405, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26406, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26407, "kind": "DUConstruct (\"Some\", 1, None, None)"},
+    {"id": 26408, "kind": "DUConstruct (\"Some\", 1, Some (NodeId 14267), None)"},
+    {"id": 26409, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26410, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26411, "kind": "DUConstruct (\"Some\", 1, None, None)"},
+    {"id": 26412, "kind": "DUConstruct (\"Some\", 1, Some (NodeId 14313), None)"},
+    {"id": 26413, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26414, "kind": "DUConstruct (\"Some\", 1, None, None)"},
+    {"id": 26415, "kind": "DUConstruct (\"Some\", 1, Some (NodeId 15891), None)"},
+    {"id": 26416, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26417, "kind": "DUConstruct (\"Some\", 1, None, None)"},
+    {"id": 26418, "kind": "DUConstruct (\"Some\", 1, Some (NodeId 15921), None)"},
+    {"id": 26419, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26420, "kind": "DUConstruct (\"Some\", 1, None, None)"},
+    {"id": 26421, "kind": "DUConstruct (\"Some\", 1, Some (NodeId 15951), None)"},
+    {"id": 26422, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26423, "kind": "DUConstruct (\"Some\", 1, None, None)"},
+    {"id": 26424, "kind": "DUConstruct (\"Some\", 1, Some (NodeId 15981), None)"},
+    {"id": 26425, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26426, "kind": "DUConstruct (\"Some\", 1, None, None)"},
+    {"id": 26427, "kind": "DUConstruct (\"Some\", 1, Some (NodeId 16036), None)"},
+    {"id": 26428, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26429, "kind": "DUConstruct (\"Some\", 1, None, None)"},
+    {"id": 26430, "kind": "DUConstruct (\"Some\", 1, Some (NodeId 16260), None)"},
+    {"id": 26431, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26432, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26433, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26434, "kind": "DUConstruct (\"Some\", 1, None, None)"},
+    {"id": 26435, "kind": "DUConstruct (\"Some\", 1, Some (NodeId 16689), None)"},
+    {"id": 26436, "kind": "DUEliminate\n  (NodeId 16729, 1, \"Some\",\n   TVar\n  ..."},
+    {"id": 16730, "kind": "Binding (\"v\", false, false, None)"},
+    {"id": 26437, "kind": "CaseElimination\n  (NodeId 16729,\n   [{ Pattern =\n ..."},
+    {"id": 26438, "kind": "DUEliminate\n  (NodeId 18065, 1, \"Some\",\n   TVar { ..."},
+    {"id": 18066, "kind": "Binding (\"b\", false, false, None)"},
+    {"id": 26439, "kind": "CaseElimination\n  (NodeId 18065,\n   [{ Pattern =\n ..."},
+    {"id": 26440, "kind": "DUEliminate\n  (NodeId 18181, 1, \"Some\",\n   TVar { ..."},
+    {"id": 18182, "kind": "Binding (\"v\", false, false, None)"},
+    {"id": 26441, "kind": "CaseElimination\n  (NodeId 18181,\n   [{ Pattern =\n ..."},
+    {"id": 26442, "kind": "DUEliminate\n  (NodeId 18188, 1, \"Some\",\n   TVar { ..."},
+    {"id": 18189, "kind": "Binding (\"v\", false, false, None)"},
+    {"id": 26443, "kind": "CaseElimination\n  (NodeId 18188,\n   [{ Pattern =\n ..."},
+    {"id": 26444, "kind": "CaseElimination\n  (NodeId 18195,\n   [{ Pattern =\n ..."},
+    {"id": 26445, "kind": "CaseElimination\n  (NodeId 18201,\n   [{ Pattern =\n ..."},
+    {"id": 26446, "kind": "DUEliminate\n  (NodeId 18490, 1, \"Some\",\n   TVar { ..."},
+    {"id": 18512, "kind": "Binding (\"s\", false, false, None)"},
+    {"id": 26447, "kind": "CaseElimination\n  (NodeId 18490,\n   [{ Pattern =\n ..."},
+    {"id": 26448, "kind": "DUEliminate\n  (NodeId 19636, 1, \"Some\",\n   TVar { ..."},
+    {"id": 19637, "kind": "Binding (\"c\", false, false, None)"},
+    {"id": 26449, "kind": "CaseElimination\n  (NodeId 19636,\n   [{ Pattern =\n ..."},
+    {"id": 26450, "kind": "DUEliminate\n  (NodeId 19865, 1, \"Some\",\n   TVar { ..."},
+    {"id": 19866, "kind": "Binding (\"sp\", false, false, None)"},
+    {"id": 26451, "kind": "CaseElimination\n  (NodeId 19865,\n   [{ Pattern =\n ..."},
+    {"id": 26452, "kind": "DUEliminate\n  (NodeId 19931, 1, \"Some\",\n   TVar { ..."},
+    {"id": 19932, "kind": "Binding (\"l\", false, false, None)"},
+    {"id": 26453, "kind": "CaseElimination\n  (NodeId 19931,\n   [{ Pattern =\n ..."},
+    {"id": 26454, "kind": "DUEliminate\n  (NodeId 20154, 1, \"Some\",\n   TVar { ..."},
+    {"id": 20155, "kind": "Binding (\"b\", false, false, None)"},
+    {"id": 26455, "kind": "CaseElimination\n  (NodeId 20154,\n   [{ Pattern =\n ..."},
+    {"id": 26456, "kind": "DUEliminate\n  (NodeId 21270, 1, \"Some\",\n   TVar { ..."},
+    {"id": 21271, "kind": "Binding (\"c\", false, false, None)"},
+    {"id": 26457, "kind": "CaseElimination\n  (NodeId 21270,\n   [{ Pattern =\n ..."},
+    {"id": 26458, "kind": "CaseElimination\n  (NodeId 21592,\n   [{ Pattern =\n ..."},
+    {"id": 26459, "kind": "DUEliminate\n  (NodeId 22017, 1, \"Some\",\n   TVar\n  ..."},
+    {"id": 22018, "kind": "Binding (\"sp\", false, false, None)"},
+    {"id": 26460, "kind": "CaseElimination\n  (NodeId 22017,\n   [{ Pattern =\n ..."},
+    {"id": 26461, "kind": "DUEliminate\n  (NodeId 22024, 1, \"Some\",\n   TVar\n  ..."},
+    {"id": 22025, "kind": "Binding (\"sp\", false, false, None)"},
+    {"id": 26462, "kind": "CaseElimination\n  (NodeId 22024,\n   [{ Pattern =\n ..."},
+    {"id": 26463, "kind": "CaseElimination\n  (NodeId 22316,\n   [{ Pattern =\n ..."},
+    {"id": 26464, "kind": "DUEliminate\n  (NodeId 22328, 1, \"Some\",\n   TVar\n  ..."},
+    {"id": 22329, "kind": "Binding (\"v\", false, false, None)"},
+    {"id": 26465, "kind": "CaseElimination\n  (NodeId 22328,\n   [{ Pattern =\n ..."},
+    {"id": 26466, "kind": "DUEliminate\n  (NodeId 22716, 1, \"Some\",\n   TVar\n  ..."},
+    {"id": 22717, "kind": "Binding (\"l\", false, false, None)"},
+    {"id": 26467, "kind": "CaseElimination\n  (NodeId 22716,\n   [{ Pattern =\n ..."},
+    {"id": 26468, "kind": "Lambda\n  ([(\"h\",\n     TVar\n       { Id = 2946\n    ..."},
+    {"id": 26469, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26470, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26471, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26472, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26473, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26474, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26475, "kind": "DUConstruct (\"None\", 0, None, None)"},
+    {"id": 26476, "kind": "DUConstruct (\"Some\", 1, None, None)"},
+    {"id": 26477, "kind": "DUConstruct (\"Some\", 1, Some (NodeId 25696), None)"}
   ]
 }

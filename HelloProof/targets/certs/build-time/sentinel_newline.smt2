@@ -1,4 +1,4 @@
-; solver scope 14
+; solver scope 18
 (set-logic QF_BV)
 (declare-const sentinel_newline Bool)
 (assert (let ((tmp (= #x00 #x00)))

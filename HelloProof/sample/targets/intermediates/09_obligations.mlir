@@ -1,4 +1,67 @@
 module @obligations {
+  // capacity_positive_consolereadln: buffer consoleReadln declares a positive capacity (1024 > 0)
+  // origin: cpu-linux-x86_64:consoleReadln
+  smt.solver () : () -> () {
+    smt.set_logic "QF_LIA"
+    %v0 = smt.int.constant 1024
+    %v1 = smt.int.constant 0
+    %v2 = smt.int.cmp gt %v0, %v1
+    %v3 = smt.declare_fun "capacity_positive_consolereadln" : !smt.bool
+    %v4 = smt.eq %v3, %v2 : !smt.bool
+    smt.assert %v4
+    %v5 = smt.not %v3
+    smt.assert %v5
+    smt.check sat {} unknown {} unsat {}
+  }
+  // capacity_consolereadln: buffer consoleReadln declares capacity 1024, at most the capacity 4096 of its space arena
+  // origin: cpu-linux-x86_64:consoleReadln
+  smt.solver () : () -> () {
+    smt.set_logic "QF_LIA"
+    %v0 = smt.int.constant 1024
+    %v1 = smt.int.constant 4096
+    %v2 = smt.int.cmp le %v0, %v1
+    %v3 = smt.declare_fun "capacity_consolereadln" : !smt.bool
+    %v4 = smt.eq %v3, %v2 : !smt.bool
+    smt.assert %v4
+    %v5 = smt.not %v3
+    smt.assert %v5
+    smt.check sat {} unknown {} unsat {}
+  }
+  // input_bound_consolereadln: the count handed to the reader of consoleReadln is its declared capacity (1024), so the reader writes at most the allocation the same declaration sizes (1024)
+  // origin: cpu-linux-x86_64:consoleReadln
+  smt.solver () : () -> () {
+    smt.set_logic "QF_LIA"
+    %v0 = smt.int.constant 1024
+    %v1 = smt.int.constant 1024
+    %v2 = smt.int.cmp le %v0, %v1
+    %v3 = smt.declare_fun "input_bound_consolereadln" : !smt.bool
+    %v4 = smt.eq %v3, %v2 : !smt.bool
+    smt.assert %v4
+    %v5 = smt.not %v3
+    smt.assert %v5
+    smt.check sat {} unknown {} unsat {}
+  }
+  // input_copy_bound_consolereadln: for any successful read of r bytes into consoleReadln (1 <= r <= 1024), the trimmed copy of r - 1 bytes is within 1023 bytes
+  // origin: cpu-linux-x86_64:consoleReadln
+  smt.solver () : () -> () {
+    smt.set_logic "QF_LIA"
+    %v0 = smt.declare_fun "r" : !smt.int
+    %v1 = smt.int.constant 1
+    %v3 = smt.int.cmp ge %v0, %v1
+    smt.assert %v3
+    %v2 = smt.int.constant 1024
+    %v4 = smt.int.cmp le %v0, %v2
+    smt.assert %v4
+    %v5 = smt.int.sub %v0, %v1
+    %v6 = smt.int.constant 1023
+    %v7 = smt.int.cmp le %v5, %v6
+    %v8 = smt.declare_fun "input_copy_bound_consolereadln" : !smt.bool
+    %v9 = smt.eq %v8, %v7 : !smt.bool
+    smt.assert %v9
+    %v10 = smt.not %v8
+    smt.assert %v10
+    smt.check sat {} unknown {} unsat {}
+  }
   // storage_comma_space: storage for ", " is exactly its logical length 2 plus one terminator byte (3 = 2 + 1)
   // origin: /home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef:7:33
   smt.solver () : () -> () {
@@ -234,8 +297,8 @@ module @obligations {
     smt.assert %v5
     smt.check sat {} unknown {} unsat {}
   }
-  // layout_user_strings: the 5 reachable string storages, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly 31 bytes
-  // origin: all reachable string literals, entry unit and platform library
+  // layout_user_strings: the 5 reachable string storages, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly 31 bytes, within the 4096-byte capacity of the declared space rodata
+  // origin: cpu-linux-x86_64:rodata
   smt.solver () : () -> () {
     smt.set_logic "QF_LIA"
     %v0 = smt.declare_fun "b0" : !smt.int
@@ -338,12 +401,14 @@ module @obligations {
     %v92 = smt.int.add %v0, %v91
     %v93 = smt.eq %v90, %v92 : !smt.int
     %v95 = smt.and %v25, %v32, %v39, %v46, %v53, %v60, %v67, %v74, %v81, %v88
-    %v94 = smt.and %v95, %v93
-    %v96 = smt.declare_fun "layout_user_strings" : !smt.bool
-    %v97 = smt.eq %v96, %v94 : !smt.bool
-    smt.assert %v97
-    %v98 = smt.not %v96
-    smt.assert %v98
+    %v96 = smt.int.constant 4096
+    %v97 = smt.int.cmp le %v91, %v96
+    %v94 = smt.and %v95, %v93, %v97
+    %v98 = smt.declare_fun "layout_user_strings" : !smt.bool
+    %v99 = smt.eq %v98, %v94 : !smt.bool
+    smt.assert %v99
+    %v100 = smt.not %v98
+    smt.assert %v100
     smt.check sat {} unknown {} unsat {}
   }
   // concat_comma_space: for ANY operand lengths a, b >= 0, with b = 2 (", "), the two copy windows of this concatenation ([0,a) then [a,a+b)) lie within its (a+b)-byte allocation: a symbolic theorem over all runs, not a constant check

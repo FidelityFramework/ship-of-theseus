@@ -6,46 +6,15 @@ source_filename = "LLVMDialectModule"
 @str_604802540 = private constant [2 x i8] c"!\00"
 @str_4116459851 = private constant [6 x i8] c"Hello\00"
 @str_231668709 = private constant [18 x i8] c"Enter your name: \00"
+@__clef_module_value_helloGreeter_26020 = private global [1 x { ptr, ptr, i64, [1 x i64], [1 x i64] }] undef
 
 declare ptr @malloc(i64)
-
-declare i64 @read(i64, i64, i64)
 
 declare i64 @write(i64, i64, i64)
 
 declare i64 @memcpy(i64, i64, i64)
 
-define { ptr, ptr, i64, [1 x i64], [1 x i64] } @Console.readln(i32 %0) {
-  %2 = call ptr @malloc(i64 1024)
-  %3 = ptrtoint ptr %2 to i64
-  %4 = call i64 @read(i64 0, i64 %3, i64 1024)
-  %5 = sub i64 %4, 1
-  %6 = getelementptr i8, ptr null, i64 %5
-  %7 = ptrtoint ptr %6 to i64
-  %8 = call ptr @malloc(i64 %7)
-  %9 = insertvalue { ptr, ptr, i64, [1 x i64], [1 x i64] } poison, ptr %8, 0
-  %10 = insertvalue { ptr, ptr, i64, [1 x i64], [1 x i64] } %9, ptr %8, 1
-  %11 = insertvalue { ptr, ptr, i64, [1 x i64], [1 x i64] } %10, i64 0, 2
-  %12 = insertvalue { ptr, ptr, i64, [1 x i64], [1 x i64] } %11, i64 %5, 3, 0
-  %13 = insertvalue { ptr, ptr, i64, [1 x i64], [1 x i64] } %12, i64 1, 4, 0
-  br label %14
-
-14:                                               ; preds = %17, %1
-  %15 = phi i64 [ %21, %17 ], [ 0, %1 ]
-  %16 = icmp slt i64 %15, %5
-  br i1 %16, label %17, label %22
-
-17:                                               ; preds = %14
-  %18 = getelementptr inbounds nuw i8, ptr %2, i64 %15
-  %19 = load i8, ptr %18, align 1
-  %20 = getelementptr inbounds nuw i8, ptr %8, i64 %15
-  store i8 %19, ptr %20, align 1
-  %21 = add i64 %15, 1
-  br label %14
-
-22:                                               ; preds = %14
-  ret { ptr, ptr, i64, [1 x i64], [1 x i64] } %13
-}
+declare i64 @read(i64, i64, i64)
 
 define i32 @Console.write(ptr %0, ptr %1, i64 %2, i64 %3, i64 %4) {
   %6 = ptrtoint ptr %1 to i64
@@ -90,6 +59,38 @@ define i32 @Examples.HelloWorldFullCurried.greet(ptr %0, ptr %1, i64 %2, i64 %3,
   %38 = call i64 @memcpy(i64 %37, i64 ptrtoint (ptr @str_604802540 to i64), i64 1)
   %39 = call i32 @Console.writeln(ptr %33, ptr %33, i64 0, i64 %30, i64 1)
   ret i32 %39
+}
+
+define { ptr, ptr, i64, [1 x i64], [1 x i64] } @Console.readln(i32 %0) {
+  %2 = call ptr @malloc(i64 1024)
+  %3 = ptrtoint ptr %2 to i64
+  %4 = call i64 @read(i64 0, i64 %3, i64 1024)
+  %5 = sub i64 %4, 1
+  %6 = getelementptr i8, ptr null, i64 %5
+  %7 = ptrtoint ptr %6 to i64
+  %8 = call ptr @malloc(i64 %7)
+  %9 = insertvalue { ptr, ptr, i64, [1 x i64], [1 x i64] } poison, ptr %8, 0
+  %10 = insertvalue { ptr, ptr, i64, [1 x i64], [1 x i64] } %9, ptr %8, 1
+  %11 = insertvalue { ptr, ptr, i64, [1 x i64], [1 x i64] } %10, i64 0, 2
+  %12 = insertvalue { ptr, ptr, i64, [1 x i64], [1 x i64] } %11, i64 %5, 3, 0
+  %13 = insertvalue { ptr, ptr, i64, [1 x i64], [1 x i64] } %12, i64 1, 4, 0
+  br label %14
+
+14:                                               ; preds = %17, %1
+  %15 = phi i64 [ %21, %17 ], [ 0, %1 ]
+  %16 = icmp slt i64 %15, %5
+  br i1 %16, label %17, label %22
+
+17:                                               ; preds = %14
+  %18 = getelementptr inbounds nuw i8, ptr %2, i64 %15
+  %19 = load i8, ptr %18, align 1
+  %20 = getelementptr inbounds nuw i8, ptr %8, i64 %15
+  store i8 %19, ptr %20, align 1
+  %21 = add i64 %15, 1
+  br label %14
+
+22:                                               ; preds = %14
+  ret { ptr, ptr, i64, [1 x i64], [1 x i64] } %13
 }
 
 define i64 @main(ptr %0, ptr %1, i64 %2, i64 %3, i64 %4) {

@@ -14,12 +14,12 @@
       "value": {
         "kind": "Lambda",
         "parameters": [
-          {"name": "prefix","type": "TVar\n  { Id = 163\n    Name = \"'?163\"\n    Kind = Type\n    Constraints = []\n    Parent = Bound (TApp ({ Name = \"string\"\n                            Module = []\n                            ParamKinds = []\n                            Layout = Opaque\n                            NTUKind = Some NTUstring\n                            FieldCount = 0\n                            CaseCount = 0\n                            Qualifiers = None\n                            FieldPinAttributes = map [] }, []))\n    Range =\n     { File =\n        \"/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef\"\n       Start = { Line = 5\n                 Column = 4 }\n       End = { Line = 5\n               Column = 16 } } }"}
+          {"name": "prefix","type": "TVar\n  { Id = 3120\n    Name = \"'?3120\"\n    Kind = Type\n    Constraints = []\n    Parent = Bound (TApp ({ Name = \"string\"\n                            Module = []\n                            ParamKinds = []\n                            Layout = Opaque\n                            NTUKind = Some NTUstring\n                            FieldCount = 0\n                            CaseCount = 0\n                            Qualifiers = None\n                            FieldPinAttributes = map [] }, []))\n    Range =\n     { File =\n        \"/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef\"\n       Start = { Line = 5\n                 Column = 4 }\n       End = { Line = 5\n               Column = 16 } } }"}
         ],
         "body": {
           "kind": "Lambda",
           "parameters": [
-            {"name": "name","type": "TVar\n  { Id = 164\n    Name = \"'?164\"\n    Kind = Type\n    Constraints = []\n    Parent = Bound (TApp ({ Name = \"string\"\n                            Module = []\n                            ParamKinds = []\n                            Layout = Opaque\n                            NTUKind = Some NTUstring\n                            FieldCount = 0\n                            CaseCount = 0\n                            Qualifiers = None\n                            FieldPinAttributes = map [] }, []))\n    Range =\n     { File =\n        \"/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef\"\n       Start = { Line = 6\n                 Column = 4 }\n       End = { Line = 7\n               Column = 44 } } }"}
+            {"name": "name","type": "TVar\n  { Id = 3121\n    Name = \"'?3121\"\n    Kind = Type\n    Constraints = []\n    Parent = Bound (TApp ({ Name = \"string\"\n                            Module = []\n                            ParamKinds = []\n                            Layout = Opaque\n                            NTUKind = Some NTUstring\n                            FieldCount = 0\n                            CaseCount = 0\n                            Qualifiers = None\n                            FieldPinAttributes = map [] }, []))\n    Range =\n     { File =\n        \"/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef\"\n       Start = { Line = 6\n                 Column = 4 }\n       End = { Line = 7\n               Column = 44 } } }"}
           ],
           "body": {
             "kind": "Application",
@@ -28,7 +28,7 @@
               "name": "Console.writeln",
               "type": "TFun\n  (TApp ({ Name = \"string\"\n           Module = []\n           ParamKinds = []\n           Layout = Opaque\n           NTUKind = Some NTUstring\n           FieldCount = 0\n           CaseCount = 0\n           Qualifiers = None\n           FieldPinAttributes = map [] }, []),\n   TApp ({ Name = \"unit\"\n           Module = []\n           ParamKinds = []\n           Layout = Inline (0, 1)\n           NTUKind = Some NTUunit\n           FieldCount = 0\n           CaseCount = 0\n           Qualifiers = None\n           FieldPinAttributes = map [] }, []))",
               "isMutable": false,
-              "definitionId": 1194
+              "definitionId": 25385
             },
             "arguments": [
               {
@@ -57,7 +57,7 @@
                             "name": "prefix",
                             "type": "TApp ({ Name = \"string\"\n        Module = []\n        ParamKinds = []\n        Layout = Opaque\n        NTUKind = Some NTUstring\n        FieldCount = 0\n        CaseCount = 0\n        Qualifiers = None\n        FieldPinAttributes = map [] }, [])",
                             "isMutable": false,
-                            "definitionId": 1492
+                            "definitionId": 25994
                           },
                           {
                             "kind": "Literal",
@@ -73,7 +73,7 @@
                         "name": "name",
                         "type": "TApp ({ Name = \"string\"\n        Module = []\n        ParamKinds = []\n        Layout = Opaque\n        NTUKind = Some NTUstring\n        FieldCount = 0\n        CaseCount = 0\n        Qualifiers = None\n        FieldPinAttributes = map [] }, [])",
                         "isMutable": false,
-                        "definitionId": 1493
+                        "definitionId": 25995
                       }
                     ],
                     "returnType": "TApp ({ Name = \"string\"\n        Module = []\n        ParamKinds = []\n        Layout = Opaque\n        NTUKind = Some NTUstring\n        FieldCount = 0\n        CaseCount = 0\n        Qualifiers = None\n        FieldPinAttributes = map [] }, [])",
@@ -114,7 +114,7 @@
           "name": "greet",
           "type": "TFun\n  (TApp ({ Name = \"string\"\n           Module = []\n           ParamKinds = []\n           Layout = Opaque\n           NTUKind = Some NTUstring\n           FieldCount = 0\n           CaseCount = 0\n           Qualifiers = None\n           FieldPinAttributes = map [] }, []),\n   TFun\n     (TApp ({ Name = \"string\"\n              Module = []\n              ParamKinds = []\n              Layout = Opaque\n              NTUKind = Some NTUstring\n              FieldCount = 0\n              CaseCount = 0\n              Qualifiers = None\n              FieldPinAttributes = map [] }, []),\n      TApp ({ Name = \"unit\"\n              Module = []\n              ParamKinds = []\n              Layout = Inline (0, 1)\n              NTUKind = Some NTUunit\n              FieldCount = 0\n              CaseCount = 0\n              Qualifiers = None\n              FieldPinAttributes = map [] }, [])))",
           "isMutable": false,
-          "definitionId": 1514
+          "definitionId": 26016
         },
         "arguments": [
           {
@@ -136,7 +136,7 @@
       "value": {
         "kind": "Lambda",
         "parameters": [
-          {"name": "argv","type": "TVar\n  { Id = 165\n    Name = \"'?165\"\n    Kind = Type\n    Constraints = []\n    Parent =\n     Bound\n       (TApp\n          ({ Name = \"array\"\n             Module = []\n             ParamKinds = [Type]\n             Layout = FatPointer\n             NTUKind = Some NTUarray\n             FieldCount = 0\n             CaseCount = 0\n             Qualifiers = None\n             FieldPinAttributes = map [] },\n           [TApp ({ Name = \"string\"\n                    Module = []\n                    ParamKinds = []\n                    Layout = Opaque\n                    NTUKind = Some NTUstring\n                    FieldCount = 0\n                    CaseCount = 0\n                    Qualifiers = None\n                    FieldPinAttributes = map [] }, [])]))\n    Range =\n     { File =\n        \"/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef\"\n       Start = { Line = 11\n                 Column = 0 }\n       End = { Line = 12\n               Column = 13 } } }"}
+          {"name": "argv","type": "TVar\n  { Id = 3122\n    Name = \"'?3122\"\n    Kind = Type\n    Constraints = []\n    Parent =\n     Bound\n       (TApp\n          ({ Name = \"array\"\n             Module = []\n             ParamKinds = [Type]\n             Layout = FatPointer\n             NTUKind = Some NTUarray\n             FieldCount = 0\n             CaseCount = 0\n             Qualifiers = None\n             FieldPinAttributes = map [] },\n           [TApp ({ Name = \"string\"\n                    Module = []\n                    ParamKinds = []\n                    Layout = Opaque\n                    NTUKind = Some NTUstring\n                    FieldCount = 0\n                    CaseCount = 0\n                    Qualifiers = None\n                    FieldPinAttributes = map [] }, [])]))\n    Range =\n     { File =\n        \"/home/hhh/repos/ship-of-theseus/HelloProof/sample/HelloWorld.clef\"\n       Start = { Line = 11\n                 Column = 0 }\n       End = { Line = 12\n               Column = 13 } } }"}
         ],
         "body": {
           "kind": "Sequential",
@@ -148,7 +148,7 @@
               "name": "Console.write",
               "type": "TFun\n  (TApp ({ Name = \"string\"\n           Module = []\n           ParamKinds = []\n           Layout = Opaque\n           NTUKind = Some NTUstring\n           FieldCount = 0\n           CaseCount = 0\n           Qualifiers = None\n           FieldPinAttributes = map [] }, []),\n   TApp ({ Name = \"unit\"\n           Module = []\n           ParamKinds = []\n           Layout = Inline (0, 1)\n           NTUKind = Some NTUunit\n           FieldCount = 0\n           CaseCount = 0\n           Qualifiers = None\n           FieldPinAttributes = map [] }, []))",
               "isMutable": false,
-              "definitionId": 1177
+              "definitionId": 25368
             },
             "arguments": [
               {
@@ -174,7 +174,7 @@
                   "name": "Console.readln",
                   "type": "TFun\n  (TApp ({ Name = \"unit\"\n           Module = []\n           ParamKinds = []\n           Layout = Inline (0, 1)\n           NTUKind = Some NTUunit\n           FieldCount = 0\n           CaseCount = 0\n           Qualifiers = None\n           FieldPinAttributes = map [] }, []),\n   TApp ({ Name = \"string\"\n           Module = []\n           ParamKinds = []\n           Layout = Opaque\n           NTUKind = Some NTUstring\n           FieldCount = 0\n           CaseCount = 0\n           Qualifiers = None\n           FieldPinAttributes = map [] }, []))",
                   "isMutable": false,
-                  "definitionId": 1164
+                  "definitionId": 25355
                 },
                 "arguments": [
                   {
@@ -199,7 +199,7 @@
                   "name": "helloGreeter",
                   "type": "TFun\n  (TApp ({ Name = \"string\"\n           Module = []\n           ParamKinds = []\n           Layout = Opaque\n           NTUKind = Some NTUstring\n           FieldCount = 0\n           CaseCount = 0\n           Qualifiers = None\n           FieldPinAttributes = map [] }, []),\n   TApp ({ Name = \"unit\"\n           Module = []\n           ParamKinds = []\n           Layout = Inline (0, 1)\n           NTUKind = Some NTUunit\n           FieldCount = 0\n           CaseCount = 0\n           Qualifiers = None\n           FieldPinAttributes = map [] }, []))",
                   "isMutable": false,
-                  "definitionId": 1518
+                  "definitionId": 26020
                 },
                 "arguments": [
                   {
@@ -207,7 +207,7 @@
                     "name": "name",
                     "type": "TApp ({ Name = \"string\"\n        Module = []\n        ParamKinds = []\n        Layout = Opaque\n        NTUKind = Some NTUstring\n        FieldCount = 0\n        CaseCount = 0\n        Qualifiers = None\n        FieldPinAttributes = map [] }, [])",
                     "isMutable": false,
-                    "definitionId": 1526
+                    "definitionId": 26028
                   }
                 ],
                 "returnType": "TApp ({ Name = \"unit\"\n        Module = []\n        ParamKinds = []\n        Layout = Inline (0, 1)\n        NTUKind = Some NTUunit\n        FieldCount = 0\n        CaseCount = 0\n        Qualifiers = None\n        FieldPinAttributes = map [] }, [])",

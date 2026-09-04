@@ -1,4 +1,4 @@
-; solver scope 6
+; solver scope 10
 (set-logic QF_LIA)
 (declare-const storage_hello Bool)
 (assert (let ((tmp (+ 5 1)))

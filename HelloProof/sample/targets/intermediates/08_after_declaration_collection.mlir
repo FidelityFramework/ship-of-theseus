@@ -1,29 +1,7 @@
 module @main {
-  func.func private @read(i64, i64, i64) -> i64
   func.func private @write(i64, i64, i64) -> i64
   func.func private @memcpy(i64, i64, i64) -> i64
-  func.func @Console.readln(%arg0: i32) -> memref<?xi8> {
-    %v1 = arith.constant 0 : i64
-    %v11 = arith.constant 1024 : index
-    %v2 = memref.alloc(%v11) : memref<?xi8>
-    %v3 = memref.extract_aligned_pointer_as_index %v2 : memref<?xi8> -> index
-    %v4 = index.casts %v3 : index to i64
-    %v5 = arith.constant 1024 : i64
-    %v6 = func.call @read(%v1, %v4, %v5) : (i64, i64, i64) -> i64
-    %v7 = index.casts %v6 : i64 to index
-    %v8 = arith.constant 1 : index
-    %v9 = arith.subi %v7, %v8 : index
-    %v12 = arith.constant 0 : index
-    %v10_sv = memref.subview %v2[%v12] [%v9] [1] : memref<?xi8> to memref<?xi8, strided<[1], offset: ?>>
-    %v10 = memref.alloc(%v9) : memref<?xi8>
-    %v10_c0 = arith.constant 0 : index
-    %v10_c1 = arith.constant 1 : index
-    scf.for %v10_iv = %v10_c0 to %v9 step %v10_c1 {
-      %v10_ld = memref.load %v10_sv[%v10_iv] : memref<?xi8, strided<[1], offset: ?>>
-      memref.store %v10_ld, %v10[%v10_iv] : memref<?xi8>
-    }
-    func.return %v10 : memref<?xi8>
-}
+  func.func private @read(i64, i64, i64) -> i64
   func.func @Console.write(%arg0: memref<?xi8>) -> i32 {
     %v1 = arith.constant 1 : i64
     %v4 = memref.extract_aligned_pointer_as_index %arg0 : memref<?xi8> -> index
@@ -119,18 +97,44 @@ module @main {
 }
   memref.global "private" constant @str_4116459851 : memref<6xi8> = dense<[72, 101, 108, 108, 111, 0]>
   memref.global "private" constant @str_231668709 : memref<18xi8> = dense<[69, 110, 116, 101, 114, 32, 121, 111, 117, 114, 32, 110, 97, 109, 101, 58, 32, 0]>
+  func.func @Console.readln(%arg0: i32) -> memref<?xi8> {
+    %v1 = arith.constant 0 : i64
+    %v11 = arith.constant 1024 : index
+    %v2 = memref.alloc(%v11) : memref<?xi8>
+    %v3 = memref.extract_aligned_pointer_as_index %v2 : memref<?xi8> -> index
+    %v4 = index.casts %v3 : index to i64
+    %v5 = arith.constant 1024 : i64
+    %v6 = func.call @read(%v1, %v4, %v5) : (i64, i64, i64) -> i64
+    %v7 = index.casts %v6 : i64 to index
+    %v8 = arith.constant 1 : index
+    %v9 = arith.subi %v7, %v8 : index
+    %v12 = arith.constant 0 : index
+    %v10_sv = memref.subview %v2[%v12] [%v9] [1] : memref<?xi8> to memref<?xi8, strided<[1], offset: ?>>
+    %v10 = memref.alloc(%v9) : memref<?xi8>
+    %v10_c0 = arith.constant 0 : index
+    %v10_c1 = arith.constant 1 : index
+    scf.for %v10_iv = %v10_c0 to %v9 step %v10_c1 {
+      %v10_ld = memref.load %v10_sv[%v10_iv] : memref<?xi8, strided<[1], offset: ?>>
+      memref.store %v10_ld, %v10[%v10_iv] : memref<?xi8>
+    }
+    func.return %v10 : memref<?xi8>
+}
+  memref.global "private" @__clef_module_value_helloGreeter_26020 : memref<1xmemref<2xindex>> = uninitialized
   func.func @main(%arg0: memref<?xi8>) -> i64 {
-    %v26 = memref.get_global @str_231668709 : memref<18xi8>
-    %v27 = memref.reinterpret_cast %v26 to offset: [0], sizes: [17], strides: [1] : memref<18xi8> to memref<17xi8>
-    %v28 = memref.cast %v27 : memref<17xi8> to memref<?xi8>
-    %v29 = func.call @Console.write(%v28) : (memref<?xi8>) -> i32
-    %v50 = arith.constant 0 : i32
-    %v51 = func.call @Console.readln(%v50) : (i32) -> memref<?xi8>
-    %v2 = memref.get_global @str_4116459851 : memref<6xi8>
-    %v3 = memref.reinterpret_cast %v2 to offset: [0], sizes: [5], strides: [1] : memref<6xi8> to memref<5xi8>
-    %v4 = memref.cast %v3 : memref<5xi8> to memref<?xi8>
-    %v74 = func.call @Examples.HelloWorldFullCurried.greet(%v4, %v51) : (memref<?xi8>, memref<?xi8>) -> i32
-    %v77 = arith.constant 0 : i64
-    func.return %v77 : i64
+    %v4097 = memref.get_global @str_231668709 : memref<18xi8>
+    %v4098 = memref.reinterpret_cast %v4097 to offset: [0], sizes: [17], strides: [1] : memref<18xi8> to memref<17xi8>
+    %v4099 = memref.cast %v4098 : memref<17xi8> to memref<?xi8>
+    %v4100 = func.call @Console.write(%v4099) : (memref<?xi8>) -> i32
+    %v4121 = arith.constant 0 : i32
+    %v4122 = func.call @Console.readln(%v4121) : (i32) -> memref<?xi8>
+    %v4141 = memref.get_global @__clef_module_value_helloGreeter_26020 : memref<1xmemref<2xindex>>
+    %v4142 = arith.constant 0 : index
+    %v4143 = memref.load %v4141[%v4142] : memref<1xmemref<2xindex>>
+    %v4070 = memref.get_global @str_4116459851 : memref<6xi8>
+    %v4071 = memref.reinterpret_cast %v4070 to offset: [0], sizes: [5], strides: [1] : memref<6xi8> to memref<5xi8>
+    %v4072 = memref.cast %v4071 : memref<5xi8> to memref<?xi8>
+    %v4146 = func.call @Examples.HelloWorldFullCurried.greet(%v4072, %v4122) : (memref<?xi8>, memref<?xi8>) -> i32
+    %v4149 = arith.constant 0 : i64
+    func.return %v4149 : i64
 }
 }

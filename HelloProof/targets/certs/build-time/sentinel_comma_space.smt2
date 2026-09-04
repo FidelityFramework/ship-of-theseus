@@ -1,4 +1,4 @@
-; solver scope 2
+; solver scope 6
 (set-logic QF_BV)
 (declare-const sentinel_comma_space Bool)
 (assert (let ((tmp (= #x00 #x00)))

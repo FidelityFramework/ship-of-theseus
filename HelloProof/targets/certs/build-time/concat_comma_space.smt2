@@ -1,4 +1,4 @@
-; solver scope 16
+; solver scope 20
 (set-logic QF_LIA)
 (declare-const len_l Int)
 (declare-const len_r Int)

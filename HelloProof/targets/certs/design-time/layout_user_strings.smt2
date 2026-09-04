@@ -1,5 +1,5 @@
-; layout_user_strings: the 5 reachable string storages, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly 31 bytes
-; origin: all reachable string literals, entry unit and platform library
+; layout_user_strings: the 5 reachable string storages, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly 31 bytes, within the 4096-byte capacity of the declared space rodata
+; origin: cpu-linux-x86_64:rodata
 (set-logic QF_LIA)
 (declare-const layout_user_strings Bool)
 (declare-const b0 Int)
@@ -12,6 +12,6 @@
 (assert (= b2 (+ b1 2)))
 (assert (= b3 (+ b2 6)))
 (assert (= b4 (+ b3 18)))
-(assert (= layout_user_strings (and (or (<= (+ b0 3) b1) (<= (+ b1 2) b0)) (or (<= (+ b0 3) b2) (<= (+ b2 6) b0)) (or (<= (+ b0 3) b3) (<= (+ b3 18) b0)) (or (<= (+ b0 3) b4) (<= (+ b4 2) b0)) (or (<= (+ b1 2) b2) (<= (+ b2 6) b1)) (or (<= (+ b1 2) b3) (<= (+ b3 18) b1)) (or (<= (+ b1 2) b4) (<= (+ b4 2) b1)) (or (<= (+ b2 6) b3) (<= (+ b3 18) b2)) (or (<= (+ b2 6) b4) (<= (+ b4 2) b2)) (or (<= (+ b3 18) b4) (<= (+ b4 2) b3)) (= (+ b4 2) (+ b0 31)))))
+(assert (= layout_user_strings (and (or (<= (+ b0 3) b1) (<= (+ b1 2) b0)) (or (<= (+ b0 3) b2) (<= (+ b2 6) b0)) (or (<= (+ b0 3) b3) (<= (+ b3 18) b0)) (or (<= (+ b0 3) b4) (<= (+ b4 2) b0)) (or (<= (+ b1 2) b2) (<= (+ b2 6) b1)) (or (<= (+ b1 2) b3) (<= (+ b3 18) b1)) (or (<= (+ b1 2) b4) (<= (+ b4 2) b1)) (or (<= (+ b2 6) b3) (<= (+ b3 18) b2)) (or (<= (+ b2 6) b4) (<= (+ b4 2) b2)) (or (<= (+ b3 18) b4) (<= (+ b4 2) b3)) (= (+ b4 2) (+ b0 31)) (<= 31 4096))))
 (assert (not layout_user_strings))
 (check-sat)

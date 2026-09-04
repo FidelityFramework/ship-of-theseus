@@ -1,0 +1,13 @@
+unsat
+(
+(assume a0 (! (= capacity_positive_consolereadln (! (> 1024 0) :named @p_1)) :named @p_2))
+(assume a1 (! (not capacity_positive_consolereadln) :named @p_3))
+(step t0 (cl (not (! (= @p_2 capacity_positive_consolereadln) :named @p_4)) (not @p_2) capacity_positive_consolereadln) :rule equiv_pos2)
+(step t1 (cl (= capacity_positive_consolereadln capacity_positive_consolereadln)) :rule refl)
+(step t2 (cl (= @p_1 true)) :rule rare_rewrite :args ("evaluate"))
+(step t3 (cl (= @p_2 (! (= capacity_positive_consolereadln true) :named @p_5))) :rule cong :premises (t1 t2))
+(step t4 (cl (= @p_5 capacity_positive_consolereadln)) :rule rare_rewrite :args ("bool-eq-true" capacity_positive_consolereadln))
+(step t5 (cl @p_4) :rule trans :premises (t3 t4))
+(step t6 (cl capacity_positive_consolereadln) :rule resolution :premises (t0 t5 a0))
+(step t7 (cl) :rule resolution :premises (t6 a1))
+)

@@ -1,9 +1,8 @@
 ﻿=== Entry Point 0 ===
 Module Examples.HelloWorldFullCurried:
   Let greet =
-    Lambda(prefix) ->
-      Lambda(name) [enclosing: greet] ->
-        App(Var(Console.writeln -> 25385), [App(Intrinsic
+    Lambda(prefix, name) ->
+      App(Var(Console.writeln -> 26696), [App(Intrinsic
   ({ Module = String
      Operation = "concat2"
      Category = StringOp
@@ -102,16 +101,16 @@ Module Examples.HelloWorldFullCurried:
                  FieldCount = 0
                  CaseCount = 0
                  Qualifiers = None
-                 FieldPinAttributes = map [] }, [])))), [Var(prefix -> 25994), Literal(String ", ")]), Var(name -> 25995)]), Literal(String "!")])])
+                 FieldPinAttributes = map [] }, [])))), [Var(prefix -> 27444), Literal(String ", ")]), Var(name -> 27445)]), Literal(String "!")])])
   Let helloGreeter =
-    App(Var(greet -> 26016), [Literal(String "Hello")])
+    App(Var(greet -> 27466), [Literal(String "Hello")])
   Let main =
     Lambda(argv) ->
       Seq:
-        App(Var(Console.write -> 25368), [Literal(String "Enter your name: ")])
+        App(Var(Console.write -> 26679), [Literal(String "Enter your name: ")])
         Seq:
           Let name =
-            App(Var(Console.readln -> 25355), [Literal(Unit)])
+            App(Var(Console.readln -> 26666), [Literal(Unit)])
           Seq:
-            App(Var(helloGreeter -> 26020), [Var(name -> 26028)])
+            App(Var(helloGreeter -> 27470), [Var(name -> 27478)])
             Literal(Int (0L, NTUint (Resolved Register)))

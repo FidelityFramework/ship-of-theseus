@@ -1,5 +1,5 @@
 ; rodata_map [layout]: the 5 emitted string globals, laid out consecutively, occupy pairwise-disjoint ranges spanning exactly 31 bytes (layout schema; the concrete linker addresses are audited by the Rocq coda)
-; origin: 07_output.mlir lines 16,32,33,98,99
+; origin: 07_output.mlir lines 17,34,35,100,101
 (set-logic QF_LIA)
 (declare-const rodata_map Bool)
 (declare-const b_newline Int)

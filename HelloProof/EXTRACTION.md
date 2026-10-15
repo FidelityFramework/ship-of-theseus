@@ -66,7 +66,7 @@ its row is settled.
 Ordered by dependency; no step strikes scaffold whose value has not landed upstream.
 
 1. **Readln residency.** `[<Literal>]` capacity plus a Clef body in
-   `Fidelity.Platform/CPU/Linux/x86_64/Console.clef`; delete `pSysReadline`'s decision
+   `Fidelity.Platform/Environments/Linux/x86_64/Console.clef`; delete `pSysReadline`'s decision
    content. The read pair becomes graph-born with build-time twins.
 2. **Observer totality.** DONE — `ProofObligations.analyze` observes every reachable
    string literal and concatenation site (entry unit and platform library). The

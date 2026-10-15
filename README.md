@@ -83,6 +83,7 @@ as the *quality* argument, one slide before you point at the horizon.
 - `slide-materials.md`: per-slide: code to show, diagrams to draw, captures to pre-render
 - `timing-and-contingency.md`: the 60-minute budget and the pre-agreed cut lines
 - `qa-preparation.md`: anticipated questions with answers already worked out
+- [qa-proofs-geometry-and-engineering.md](scaffold/qa-proofs-geometry-and-engineering.md): October follow-up on Urschel, Karwowski et al., training, compilation, security and safety, with software-engineering and PLT answers
 
 **`visuals/`**: the ship diagram and its slide sequence.
 - `README.md`: why the ship is generated **once** and every label is deck text

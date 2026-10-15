@@ -6,7 +6,7 @@ source_filename = "LLVMDialectModule"
 @str_604802540 = private constant [2 x i8] c"!\00"
 @str_4116459851 = private constant [6 x i8] c"Hello\00"
 @str_231668709 = private constant [18 x i8] c"Enter your name: \00"
-@__clef_module_value_helloGreeter_26020 = private global [1 x { ptr, ptr, i64, [1 x i64], [1 x i64] }] undef
+@__clef_module_value_helloGreeter_27470 = private global [1 x { ptr, ptr, i64, [1 x i64], [1 x i64] }] undef
 
 declare ptr @malloc(i64)
 

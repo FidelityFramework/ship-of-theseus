@@ -2,7 +2,7 @@
 
 HelloProof compiles a simple Clef command line program to a native binary and carries proof obligations all the way to the binary. The compiler authors the obligations — once, in the Program Semantic Graph — and emits them in two forms: solver-ready SMT-LIB at design time, and `smt` dialect MLIR carried through the middle end. cvc5 discharges both forms, and emits a certificate for every proof. A reconciliation pass then checks the emitted program and the linked ELF against the compiler's ledger, entry by entry, and Rocq re-proves the results against the binary's **actual memory map**. Every obligation dispatched here is the compiler's own artifact: the sidecar script authors nothing that has a graph-side account. The demo runs the gauntlet, including full compilation, execution of the app, and the full proof exercise in about seven seconds.
 
-```fsharp
+```clef
 module Examples.HelloWorldFullCurried
 
 open Console
